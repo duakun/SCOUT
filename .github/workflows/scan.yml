@@ -93,6 +93,12 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Checkout uses the commit that triggered the run, which may be behind main
+          # (e.g. an earlier run already pushed its summary), so rebase onto the latest main.
+          cp last_scan.json "$RUNNER_TEMP/last_scan.json"
+          git fetch --depth=1 origin "$GITHUB_REF_NAME"
+          git reset --hard FETCH_HEAD
+          cp "$RUNNER_TEMP/last_scan.json" last_scan.json
           git add last_scan.json
           git commit -m "Scan $(date -u +%Y-%m-%d)" || exit 0
-          git push
+          git push origin "HEAD:$GITHUB_REF_NAME"
