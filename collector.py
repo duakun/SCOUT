@@ -44,6 +44,7 @@ DEFAULT_CONFIG={
   'preferred_countries':['US','VN','JP','KR','BR','ID','IN','TH','PH','GB','DE','FR','ES','TR','MX','CA','AU','SA','AE','NG','ZA','EG','AR','CO','PK','BD','MY','SG','TW','PL'],
   'invidious_instance':'',
   'invidious_enabled':False,
+  'hot_games':False,
   'max_invidious_countries_per_run':30,
   'youtube_search_results_per_country':20,
   'max_videos':1500,
@@ -535,6 +536,30 @@ def run_sources(registry,conf,started,import_error=None):
   return videos,lives,status,errs
 
 
+def collect_hot_games(conf,prev,started,fetcher=None):
+  """Top casual games on the App Store (real icons, hotlinked). Falls back to the previous list, marked stale.
+  -> (hot_games dict|None, status)."""
+  old=prev.get('hot_games') if isinstance(prev.get('hot_games'),dict) else None
+  status={'ok':None,'count':0,'error':None,'checked_at':started,'platform':'appstore','kind':'chart','enabled':bool(conf.get('hot_games'))}
+  if not conf.get('hot_games'):
+    status['error']='disabled in config'
+    return old,status
+  try:
+    if fetcher is None:
+      from sources import appstore
+      fetcher=appstore.fetch
+    res=fetcher(dict(conf),classify=classify_genres)
+    games=[g for g in (res or {}).get('games',[]) if isinstance(g,dict) and g.get('id') and g.get('icon')]
+    if not games:raise ValueError('no casual games found in the App Store charts')
+    status.update(ok=True,count=len(games),error=('; '.join(res.get('errors') or [])[:200] or None))
+    status['checked_at']=now_iso()
+    return {'games':games,'countries':res.get('countries') or [],'captured_at':res.get('captured_at') or started,'stale':False},status
+  except Exception as exc:
+    status.update(ok=False,error=error_message(exc),checked_at=now_iso())
+    if old:old=dict(old,stale=True)
+    return old,status
+
+
 def is_recent(v,now=None,days=RECENT_DAYS):
   dt=date_parse(v.get('published_at')) or date_parse(v.get('first_seen'))
   return bool(dt and dt>=(now or datetime.now(timezone.utc))-timedelta(days=days))
@@ -588,8 +613,9 @@ def daily_views(videos,now=None,days=RECENT_DAYS):
   return daily
 
 
-def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtube_chart,fetch_search=fetch_youtube_search,fetch_regions=fetch_youtube_regions,fetch_invid=fetch_invidious,api_key=None,source_registry=None):
-  """source_registry: dict name -> module (KIND, PLATFORM, fetch(config)). None loads sources.ALL."""
+def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtube_chart,fetch_search=fetch_youtube_search,fetch_regions=fetch_youtube_regions,fetch_invid=fetch_invidious,api_key=None,source_registry=None,fetch_hot_games=None):
+  """source_registry: dict name -> module (KIND, PLATFORM, fetch(config)). None loads sources.ALL.
+  fetch_hot_games(config, classify) -> {'games':[...],...}; None uses sources.appstore when config hot_games is on."""
   conf=dict(DEFAULT_CONFIG)
   if config:conf.update(config)
   catalog=country_catalog()
@@ -737,6 +763,9 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
   sources_status.update(src_status)
   errors.extend(src_errors)
   for row in src_videos:merge_video(videos,row)
+  hot_games,hot_status=collect_hot_games(conf,prev,started,fetch_hot_games)
+  sources_status['appstore']=hot_status
+  if hot_status.get('error') and hot_status.get('enabled'):errors.append({'source':'appstore','country':'GLOBAL','error':hot_status['error']})
   # Retain recent history for genuine longitudinal comparisons; old observations are marked stale.
   history=read_json(DATA_DIR/'history.json',{})
   previous_observations=history.get('videos',{})
@@ -798,6 +827,7 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
    'countries_successful_this_run':len(scan_success),
    'countries':list(coverage.values()),'videos':sorted_videos,'signals':sorted_signals,
    'lives':sorted_lives,
+   'hot_games':hot_games,
    'daily':daily_views(sorted_videos,now),
    'platform_counts':platform_counts,
    'sources_status':sources_status,

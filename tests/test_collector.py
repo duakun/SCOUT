@@ -269,4 +269,33 @@ class SourceCollectTests(unittest.TestCase):
   try:self.assertEqual(s.error_info('YouTube search','US',err,key)['error'],'HTTP 403')
   finally:err.close()
 
+class HotGamesTests(unittest.TestCase):
+ GAME={'id':'1','name':'Tidy Room!','icon':'https://is1-ssl.mzstatic.com/a/256x256bb.png','ranks':{'us':1}}
+ def test_off_by_default_and_no_network(self):
+  def never(*a,**k):raise AssertionError('must not fetch when hot_games is off')
+  with temp_data():
+   st=s.collect(config=BASE,api_key='',source_registry={},fetch_hot_games=never)
+  self.assertIsNone(st['hot_games'])
+  self.assertEqual((st['sources_status']['appstore']['enabled'],st['sources_status']['appstore']['ok']),(False,None))
+ def test_success_passes_classifier(self):
+  seen={}
+  def fetch(conf,classify):
+   seen['cls']=classify;return {'games':[self.GAME,{'id':'2'}],'countries':['us'],'errors':[]}
+  with temp_data():
+   st=s.collect(config={**BASE,'hot_games':True},api_key='',source_registry={},fetch_hot_games=fetch)
+  self.assertIs(seen['cls'],s.classify_genres)
+  self.assertEqual([g['id'] for g in st['hot_games']['games']],['1'])  # rows without an icon are dropped
+  self.assertFalse(st['hot_games']['stale'])
+  self.assertEqual((st['sources_status']['appstore']['ok'],st['sources_status']['appstore']['count'],st['sources_status']['appstore']['kind']),(True,1,'chart'))
+ def test_failure_keeps_previous_list_marked_stale(self):
+  def boom(conf,classify):raise OSError('apple down')
+  prev={'run_number':1,'hot_games':{'games':[self.GAME],'countries':['us'],'captured_at':'2026-12-12T02:00:00+00:00','stale':False}}
+  with temp_data(prev):
+   st=s.collect(config={**BASE,'hot_games':True},api_key='',source_registry={},fetch_hot_games=boom)
+  self.assertTrue(st['hot_games']['stale'])
+  self.assertEqual(st['hot_games']['games'][0]['id'],'1')
+  self.assertFalse(st['sources_status']['appstore']['ok'])
+  self.assertIn('apple down',st['sources_status']['appstore']['error'])
+
+
 if __name__=='__main__':unittest.main()

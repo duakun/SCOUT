@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 import sources  # noqa: E402
-from sources import acfun, bilibili, chzzk, douyu, huya, soop  # noqa: E402
+from sources import acfun, appstore, bilibili, chzzk, douyu, huya, soop  # noqa: E402
 from sources import http as shttp  # noqa: E402
 from sources.common import clean_text, https_url, parse_count, parse_duration  # noqa: E402
 
@@ -243,6 +243,55 @@ class DouyuTest(SourceCase):
     self.assertEqual(first['url'], 'https://www.douyu.com/9263298')
     self.assertEqual(first['viewers'], 4965921)
     self.assertEqual(first['game'], '和平精英')
+
+
+class AppStoreTest(unittest.TestCase):
+  def test_chart_fixture(self):
+    rows = appstore.parse_chart(load('appstore_chart_us.json'), 'us')
+    self.assertEqual(len(rows), 6)
+    self.assertEqual([r['rank'] for r in rows], [1, 2, 3, 4, 5, 6])
+    for r in rows:
+      self.assertTrue(r['id'].isdigit())
+      self.assertTrue(r['icon'].startswith('https://') and 'mzstatic.com/' in r['icon'])
+      self.assertTrue(r['icon'].endswith('/256x256bb.png'), r['icon'])
+      self.assertTrue(r['url'].startswith('https://apps.apple.com/'))
+
+  def test_chart_rejects_garbage(self):
+    with self.assertRaises(ValueError):
+      appstore.parse_chart({'nope': 1}, 'us')
+
+  def test_resize_only_apple_cdn(self):
+    self.assertIsNone(appstore.resize('https://evil.example/x/100x100bb.png', 512))
+    self.assertIsNone(appstore.resize('javascript:alert(1)', 512))
+    self.assertEqual(appstore.resize('https://is1-ssl.mzstatic.com/a/b.png/100x100bb.png', 512),
+                     'https://is1-ssl.mzstatic.com/a/b.png/512x512bb.png')
+
+  def test_lookup_and_merge(self):
+    chart = appstore.parse_chart(load('appstore_chart_us.json'), 'us')
+    details = appstore.parse_lookup(load('appstore_lookup_us.json'))
+    self.assertEqual(len(details), 6)
+    for d in details.values():
+      self.assertNotIn('Games', d['store_genres'])
+      self.assertTrue(d['icon_lg'].endswith('/512x512bb.png'))
+    kr = [dict(chart[3], country='kr', rank=1)]  # same app charting in a second storefront
+    games = appstore.merge({'us': chart, 'kr': kr}, details, lambda t, e: ([], False))
+    ids = [g['id'] for g in games]
+    self.assertEqual(ids[0], chart[3]['id'])  # two storefronts beat a single #1
+    self.assertEqual(games[0]['ranks'], {'us': 4, 'kr': 1})
+    self.assertEqual(games[0]['countries'], ['kr', 'us'])
+    self.assertEqual(len(games), 6)  # Chess.com stays: Board is a casual store genre
+
+  def test_merge_filters_non_casual_and_unknown(self):
+    chart = [{'id': '1', 'name': 'Shooter', 'artist': '', 'icon': 'x', 'url': 'u', 'rank': 1, 'country': 'us'},
+             {'id': '2', 'name': 'Solver', 'artist': '', 'icon': 'x', 'url': 'u', 'rank': 2, 'country': 'us'},
+             {'id': '3', 'name': 'Mystery', 'artist': '', 'icon': 'x', 'url': 'u', 'rank': 3, 'country': 'us'},
+             {'id': '4', 'name': 'Idle Hero', 'artist': '', 'icon': 'x', 'url': 'u', 'rank': 4, 'country': 'us'}]
+    details = {'1': {'store_genres': ['Action', 'Strategy']}, '2': {'store_genres': ['Puzzle', 'Education']},
+               '4': {'store_genres': ['Role-Playing']}}
+    cls = lambda t, e: (['hybrid_casual'], True) if 'Idle' in t else ([], False)
+    games = appstore.merge({'us': chart}, details, cls)
+    self.assertEqual([g['id'] for g in games], ['4'])
+    self.assertEqual(games[0]['genres'], ['hybrid_casual'])
 
 
 if __name__ == '__main__':

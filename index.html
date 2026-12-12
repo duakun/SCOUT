@@ -98,6 +98,22 @@ img{display:block}
  .mascot.jelly .eye{animation-delay:-1.1s}.mascot.bolt .eye{animation-delay:-2.7s}.mascot.cube .eye{animation-delay:-3.6s}.mascot.bean .eye{animation-delay:-.4s}
  .onair::before{animation:pulse 1.6s ease-in-out infinite}
 }
+.mascot.real{aspect-ratio:1}
+.mascot.real img{width:100%;height:100%;object-fit:cover;border-radius:23%;border:4px solid var(--ink);box-shadow:0 0 0 3px var(--chalk),6px 8px 0 3px var(--bubble);background:var(--deck-2)}
+.mascot.real:nth-child(2n) img{transform:rotate(5deg)}.mascot.real:nth-child(2n+1) img{transform:rotate(-4deg)}
+.mascot.real b{position:absolute;left:-6%;top:-8%;background:var(--lime);color:var(--ink);font:900 clamp(13px,1.5vw,18px)/1 var(--display);padding:6px 9px;border-radius:999px;border:3px solid var(--ink);transform:rotate(-8deg)}
+.hot{list-style:none;margin:0;padding:4px 2px 14px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.hot li{scroll-snap-align:start;min-width:0}
+.hot a{display:flex;flex-direction:column;gap:8px;height:100%;background:var(--deck);border:1px solid var(--rim);border-radius:var(--r-card);padding:12px;transition:transform .15s,border-color .15s}
+.hot a:hover{transform:translateY(-3px);border-color:var(--rim-2)}
+.hot .ic{position:relative;aspect-ratio:1;border-radius:22%;overflow:hidden;background:var(--deck-2)}
+.hot .ic img{width:100%;height:100%;object-fit:cover}
+.hot .ic b{position:absolute;left:6px;top:6px;background:var(--ink);color:var(--lime);font:800 13px/1 var(--display);padding:4px 7px;border-radius:999px}
+.hot h3{margin:0;font-size:14px;line-height:1.25;font-weight:700}
+.hot .ranks{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.hot .ranks span{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--deck-2);color:var(--chalk-2)}
+.hot .ranks span.top{background:rgba(198,255,61,.16);color:var(--lime)}
+.hot .gen{font-size:12px;color:var(--chalk-3)}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
 @keyframes hop{50%{transform:translateY(-6px)}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
@@ -430,6 +446,10 @@ img{display:block}
     <div class="sec-head"><div><h2 id="boardTitle">Top 10 video</h2><p id="boardSub" aria-live="polite"></p></div></div>
     <div id="board"></div>
    </section>
+   <section class="sec" aria-labelledby="hotTitle" id="hotSec" hidden>
+    <div class="sec-head"><div><h2 id="hotTitle">Game casual đang top App Store</h2><p id="hotSub">Bảng xếp hạng miễn phí, gộp Mỹ, Hàn, Nhật, Việt Nam, Trung Quốc. Bấm để mở trang App Store.</p></div></div>
+    <ul class="hot" id="hotGames"></ul>
+   </section>
    <section class="sec" aria-labelledby="chartsTitle">
     <div class="sec-head"><div><h2 id="chartsTitle">Bức tranh lượt xem</h2><p>Tỷ lệ theo nền tảng và theo thể loại đổi theo bộ lọc. Biểu đồ theo ngày luôn tính trên toàn bộ dữ liệu.</p></div></div>
     <div class="charts">
@@ -508,8 +528,8 @@ const PLAT={youtube:{n:'YouTube',c:'#F25546'},bilibili:{n:'Bilibili',c:'#2FA3DB'
 const VPLATS=['youtube','bilibili','acfun','chzzk'],LPLATS=['huya','douyu','soop','chzzk'];
 const LIVE_SRC={huya:'huya',douyu:'douyu',soop:'soop',chzzk:'chzzk_live'};
 const REG={global:'Global',cn:'Trung Quốc',kr:'Hàn Quốc'};
-const SRC_NAMES={sources_package:'Gói nguồn',youtube:'YouTube',google_trends:'Google Trends',bilibili:'Bilibili',acfun:'AcFun',chzzk:'CHZZK',chzzk_live:'CHZZK Live',soop:'SOOP',huya:'Huya',douyu:'Douyu'};
-const SRC_ORDER=['youtube','bilibili','acfun','chzzk','chzzk_live','soop','huya','douyu','google_trends'];
+const SRC_NAMES={sources_package:'Gói nguồn',appstore:'App Store',youtube:'YouTube',google_trends:'Google Trends',bilibili:'Bilibili',acfun:'AcFun',chzzk:'CHZZK',chzzk_live:'CHZZK Live',soop:'SOOP',huya:'Huya',douyu:'Douyu'};
+const SRC_ORDER=['youtube','bilibili','acfun','chzzk','chzzk_live','soop','huya','douyu','appstore','google_trends'];
 const GENRE={casual:{n:'Casual',c:'#C6FF3D'},hyper_casual:{n:'Hyper casual',c:'#FF4FA3'},hybrid_casual:{n:'Hybrid casual',c:'#9B7BFF'},other:{n:'Khác',c:'#6A5E86'}};
 const RAMP=['#C6FF3D','#9DC936','#76962F','#566C27','#3F4D21'];
 const WIN={'24h':864e5,'7d':6048e5,'30d':2592e6};
@@ -791,7 +811,7 @@ function renderSignals(){const q=$('signalSearch').value.toLowerCase(),c=$('sign
 function renderCreators(){const by={};for(const v of VIDS){const key=v.platform+':'+(v.creator_id||v.creator||'?');if(!by[key])by[key]={name:v.creator||'Không rõ kênh',platform:v.platform,videos:0,views:0,examples:[]};const x=by[key];x.videos++;x.views+=v.views;x.examples.push(v)}const a=Object.values(by).sort((a,b)=>b.views-a.views).slice(0,40);$('creatorGrid').innerHTML=a.length?a.map((c,i)=>`<article class="help-card"><div class="card-group"><span class="tag ok">Hạng ${i+1}</span>${pbadge(c.platform)}<span style="color:var(--chalk-3);font-size:13px">${c.videos} video</span></div><h3 style="margin-top:10px">${esc(c.name)}</h3><p>${esc(vn(c.views))} lượt xem cộng dồn từ các video đã quét.</p><div style="margin-top:8px">${c.examples.sort((x,y)=>y.views-x.views).slice(0,2).map(v=>`<p style="margin:4px 0"><a style="color:var(--lime)" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${esc(String(v.title||'').slice(0,90))}</a></p>`).join('')}</div></article>`).join(''):emptyBox('Chưa có creator','Danh sách tự hình thành khi có video được quét.')}
 function renderSettings(){
  const s=sources(),keys=[...SRC_ORDER.filter(k=>s[k]),...Object.keys(s).filter(k=>!SRC_ORDER.includes(k))];
- $('sourceRows').innerHTML=keys.length?keys.map(k=>{const x=s[k]||{},st=srcState(x),ok=st==='ok';return `<tr><td><strong>${esc(SRC_NAMES[k]||k)}</strong>${x.kind?` <span style="color:var(--chalk-3)">${x.kind==='live'?'live':x.kind==='signal'?'tìm kiếm':'video'}</span>`:''}</td><td><span class="tag ${ok?'ok':st==='off'?'':'bad'}">${ok?'Hoạt động':SRC_WHY[st]}</span></td><td class="num">${esc(x.count??'—')}</td><td>${x.checked_at?esc(clock(x.checked_at)):'—'}</td><td>${esc(x.error||'')}</td></tr>`}).join(''):'<tr><td colspan="5">Chưa có thông tin nguồn. Bảng sẽ có sau lần quét đầu tiên.</td></tr>';
+ $('sourceRows').innerHTML=keys.length?keys.map(k=>{const x=s[k]||{},st=srcState(x),ok=st==='ok';return `<tr><td><strong>${esc(SRC_NAMES[k]||k)}</strong>${x.kind?` <span style="color:var(--chalk-3)">${x.kind==='live'?'live':x.kind==='signal'?'tìm kiếm':x.kind==='chart'?'xếp hạng app':'video'}</span>`:''}</td><td><span class="tag ${ok?'ok':st==='off'?'':'bad'}">${ok?'Hoạt động':SRC_WHY[st]}</span></td><td class="num">${esc(x.count??'—')}</td><td>${x.checked_at?esc(clock(x.checked_at)):'—'}</td><td>${esc(x.error||'')}</td></tr>`}).join(''):'<tr><td colspan="5">Chưa có thông tin nguồn. Bảng sẽ có sau lần quét đầu tiên.</td></tr>';
  const rows=[['Lần quét',String(state.run_number||0)],['Cập nhật',state.updated_at?clock(state.updated_at):'Chưa quét'],['Chế độ',state.mode||'—'],['Video trong dữ liệu',String(VIDS.length)],['Phòng live',String(LIVES.length)],['Quốc gia quét thành công',String(state.countries_successful_this_run||0)+' / '+(state.countries_catalog_total||catalog.length)],['YouTube key cá nhân',state.has_personal_youtube_key?'Đã cấu hình (không công khai)':'Chưa cấu hình'],['Lượt gọi Google Trends',String(state.request_counts?.google_trends||0)],['Lượt gọi YouTube chart',String(state.request_counts?.youtube_chart||0)]];
  $('settingsStats').innerHTML=rows.map(([k,v])=>`<div><span style="color:var(--chalk-3)">${esc(k)}:</span> <strong>${esc(v)}</strong></div>`).join('');
  const errors=state.errors||[];$('errorLog').innerHTML=errors.length?errors.slice(0,40).map(x=>`<div><span style="color:#FF9ACB">${esc(x.country||'GLOBAL')}</span> ${esc(x.source)}: ${esc(x.error)}</div>`).join(''):'<div>Không có lỗi nào được ghi nhận.</div>';
@@ -828,8 +848,33 @@ function brush(x1,y1,x2,y2,w,seed){const r=rng(seed),n=28,dx=x2-x1,dy=y2-y1,len=
 function splat(cx,cy,R,seed){const r=rng(seed),k=22,pts=[];for(let i=0;i<k;i++){const a=i/k*Math.PI*2,rr=R*(i%3===0&&r()>.35?1.25+r()*.45:.72+r()*.24);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}let d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';let drops='';for(let i=0;i<7;i++){const a=r()*Math.PI*2,dd=R*(1.6+r()*1.1),s=R*(.05+r()*.1);drops+=`<circle cx="${(cx+Math.cos(a)*dd).toFixed(1)}" cy="${(cy+Math.sin(a)*dd).toFixed(1)}" r="${s.toFixed(1)}"/>`}return `<path d="${d}"/>${drops}`}
 function paintHero(){
  $('splash').innerHTML=`<g fill="#9B7BFF" opacity=".55">${splat(1010,120,70,7)}</g><path d="${brush(560,430,1180,170,120,3)}" fill="#C6FF3D"/><path d="${brush(620,180,1150,330,46,11)}" fill="#FF4FA3"/><g fill="#FF4FA3">${splat(760,420,48,19)}</g><g fill="#4CC9F0">${splat(1120,460,26,29)}</g><g fill="#C6FF3D">${splat(980,60,16,37)}</g><g fill="#FFD23F" opacity=".9">${splat(700,90,12,41)}</g>`;
- $('mascots').innerHTML=MASCOT.bolt('bolt')+MASCOT.jelly('jelly')+MASCOT.cube('cube')+MASCOT.bean('bean')+MASCOT.capy('capy');
+ paintMascots();
  $('liveMascot').innerHTML=MASCOT.bean('live');
+}
+
+/* ---------- real game art: App Store top casual games (icons hotlinked from Apple) ---------- */
+const FLAG={us:'Mỹ',kr:'Hàn',jp:'Nhật',vn:'VN',cn:'Trung'};
+const appIcon=u=>typeof u==='string'&&/^https:\/\/[a-z0-9-]+\.mzstatic\.com\//.test(u)?u:'';
+const appUrl=u=>typeof u==='string'&&/^https:\/\/apps\.apple\.com\//.test(u)?u:'';
+function hotGames(){const h=state.hot_games;return h&&Array.isArray(h.games)?h.games.filter(g=>g&&appIcon(g.icon)):[]}
+function paintMascots(){
+ const games=hotGames().slice(0,5),slots=['capy','jelly','bolt','bean','cube'];
+ if(games.length<3){$('mascots').innerHTML=MASCOT.bolt('bolt')+MASCOT.jelly('jelly')+MASCOT.cube('cube')+MASCOT.bean('bean')+MASCOT.capy('capy');return}
+ $('mascots').innerHTML=games.map((g,i)=>`<div class="mascot real ${slots[i]}"><img src="${esc(appIcon(g.icon_lg)||appIcon(g.icon))}" alt="" referrerpolicy="no-referrer" decoding="async"><b>#${i+1}</b></div>`).join('');
+ // If Apple's CDN is unreachable, fall back to the drawn mascots rather than show broken images.
+ let failed=0;$('mascots').querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{if(++failed===1)$('mascots').innerHTML=MASCOT.bolt('bolt')+MASCOT.jelly('jelly')+MASCOT.cube('cube')+MASCOT.bean('bean')+MASCOT.capy('capy')}));
+}
+const GEN_VI={Casual:'Casual',Puzzle:'Giải đố',Board:'Board',Card:'Bài',Word:'Chữ',Family:'Gia đình',Trivia:'Đố vui',Arcade:'Arcade',Simulation:'Mô phỏng',Strategy:'Chiến thuật','Role-Playing':'Nhập vai',Action:'Hành động',Adventure:'Phiêu lưu',Music:'Âm nhạc',Racing:'Đua xe',Sports:'Thể thao',Entertainment:'Giải trí'};
+function renderHot(){
+ const games=hotGames(),sec=$('hotSec');
+ sec.hidden=!games.length;if(!games.length)return;
+ const h=state.hot_games;
+ $('hotSub').textContent=`Bảng xếp hạng miễn phí ${(h.countries||[]).map(c=>FLAG[c]||c.toUpperCase()).join(', ')}, chỉ giữ game casual, hyper và hybrid. Game lọt top ở nhiều nước đứng trước.`+(h.stale?` Đang dùng số liệu ${relative(h.captured_at)} vì lần quét này không đọc được App Store.`:'');
+ $('hotGames').innerHTML=games.map((g,i)=>{
+  const ranks=Object.entries(g.ranks||{}).sort((a,b)=>a[1]-b[1]).map(([c,r])=>`<span class="${r<=10?'top':''}">${esc(FLAG[c]||c.toUpperCase())} #${esc(r)}</span>`).join('');
+  const gen=(g.store_genres||[]).filter(x=>x!=='Entertainment').slice(0,2).map(x=>GEN_VI[x]||x).join(' · ');
+  const url=appUrl(g.url);
+  return `<li><a ${url?`href="${esc(url)}" target="_blank" rel="noopener noreferrer"`:''} aria-label="Hạng ${i+1}: ${esc(g.name)}"><div class="ic"><img src="${esc(appIcon(g.icon))}" alt="" loading="lazy" referrerpolicy="no-referrer" width="256" height="256"><b>#${i+1}</b></div><h3 class="clamp2">${esc(g.name)}</h3>${gen?`<span class="gen">${esc(gen)}</span>`:''}<div class="ranks">${ranks}</div></a></li>`}).join('');
 }
 
 /* ---------- routing ---------- */
@@ -878,9 +923,9 @@ $('syncBtn').onclick=sync;
 if(!LOCAL)$('syncBtn').remove();
 
 /* ---------- boot ---------- */
-function boot(){normalize();buildRankFilters();buildLiveFilters();renderHero();repaintMap();setView(readHash())}
+function boot(){normalize();buildRankFilters();buildLiveFilters();renderHero();paintMascots();renderHot();repaintMap();setView(readHash())}
 async function start(){
- if(/[?&]sample=1\b/.test(location.search)){try{const r=await fetch('data/state.sample.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);Object.assign(state,{lives:[],daily:null,sources_status:null},await r.json())}catch(e){toast('Không đọc được data/state.sample.json ('+e.message+')',true)}}
+ if(/[?&]sample=1\b/.test(location.search)){try{const r=await fetch('data/state.sample.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);Object.assign(state,{lives:[],daily:null,sources_status:null,hot_games:null},await r.json())}catch(e){toast('Không đọc được data/state.sample.json ('+e.message+')',true)}}
  paintHero();fillCountrySelect();drawMap();boot();
  if(LOCAL){
   let lastAutoScan=state.updated_at||null;

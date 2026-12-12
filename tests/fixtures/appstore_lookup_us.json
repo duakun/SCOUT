@@ -1,0 +1,127 @@
+{
+ "resultCount": 6,
+ "results": [
+  {
+   "trackId": 6831317859,
+   "trackName": "Tidy Room!",
+   "genres": [
+    "Games",
+    "Puzzle",
+    "Casual"
+   ],
+   "genreIds": [
+    "6014",
+    "7012",
+    "7003"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/26/79/43/26794367-1567-e316-b643-0ae8206f236b/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a3/16/4e/a3164e0d-9f42-d532-c1d5-7c7aa1d31baf/1.jpg/320x480bb.jpg"
+   ],
+   "averageUserRating": 4.72423,
+   "userRatingCount": 36719
+  },
+  {
+   "trackId": 6829605223,
+   "trackName": "Tidy House: Clean Room Sort",
+   "genres": [
+    "Games",
+    "Casual",
+    "Puzzle"
+   ],
+   "genreIds": [
+    "6014",
+    "7003",
+    "7012"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d3/ab/87/d3ab8749-a719-4209-8a1e-24ad4f38ed7d/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/00/51/37/0051372f-2166-0de3-7868-86fde8c507d1/5.png/320x480bb.jpg"
+   ],
+   "averageUserRating": 4.84731,
+   "userRatingCount": 3386
+  },
+  {
+   "trackId": 329218549,
+   "trackName": "Chess.com - Play and Learn",
+   "genres": [
+    "Games",
+    "Strategy",
+    "Board",
+    "Entertainment"
+   ],
+   "genreIds": [
+    "6014",
+    "7017",
+    "7004",
+    "6016"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/3f/46/bb3f460a-584c-323f-f054-cf0a05dc8adc/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f4/6e/65/f46e6532-6907-499a-b295-e3e391c6a63c/app_screenshot_1320x2868_1_cover_ribbon.png/320x480bb.jpg"
+   ],
+   "averageUserRating": 4.81181,
+   "userRatingCount": 961449
+  },
+  {
+   "trackId": 6752672568,
+   "trackName": "Block Out! - Color Sort Puzzle",
+   "genres": [
+    "Games",
+    "Puzzle",
+    "Casual"
+   ],
+   "genreIds": [
+    "6014",
+    "7012",
+    "7003"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/85/2f/a5852f29-81e0-a655-fff6-8bfa5a83cc0f/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/38/e5/7038e5dc-5fcf-26ab-6b29-69547f7a46aa/CLEARTHEBOARD.jpg/320x480bb.jpg"
+   ],
+   "averageUserRating": 4.71784,
+   "userRatingCount": 421554
+  },
+  {
+   "trackId": 6761760135,
+   "trackName": "Meowdoku!",
+   "genres": [
+    "Games",
+    "Casual",
+    "Puzzle"
+   ],
+   "genreIds": [
+    "6014",
+    "7003",
+    "7012"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/4a/cc/29/4acc29b5-307e-78e9-39e1-c08a2d176aa5/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/61/fb/9f61fba0-1abe-8afa-4fee-98d9d4844126/1.png/320x480bb.jpg"
+   ],
+   "averageUserRating": 4.80816,
+   "userRatingCount": 499324
+  },
+  {
+   "trackId": 6499209744,
+   "trackName": "Magic Sort!",
+   "genres": [
+    "Games",
+    "Casual",
+    "Puzzle"
+   ],
+   "genreIds": [
+    "6014",
+    "7003",
+    "7012"
+   ],
+   "artworkUrl512": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/81/92/5b/81925b34-4870-6a2d-e2fe-37dc06725062/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+   "screenshotUrls": [
+    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8c/af/c7/8cafc7f9-20d1-1ab3-fef2-bf5afd329a8f/MS_Store_1242x2208_StoreUI01_sort__U00281_U0029.png/392x696bb.png"
+   ],
+   "averageUserRating": 4.71637,
+   "userRatingCount": 783945
+  }
+ ]
+}
