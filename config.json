@@ -1,0 +1,15 @@
+{
+  "public_trends": true,
+  "youtube_enabled": true,
+  "youtube_chart": true,
+  "youtube_search": true,
+  "max_public_countries_per_run": 80,
+  "max_youtube_countries_per_run": 0,
+  "max_youtube_search_countries_per_run": 30,
+  "youtube_results_per_country": 30,
+  "request_delay_seconds": 0.2,
+  "preferred_countries": ["US", "VN", "JP", "KR", "BR", "ID", "IN", "TH", "PH", "GB", "DE", "FR", "ES", "TR", "MX", "CA", "AU", "SA", "AE", "NG", "ZA", "EG", "AR", "CO", "PK", "BD", "MY", "SG", "TW", "PL"],
+  "invidious_enabled": false,
+  "invidious_instance": "",
+  "max_invidious_countries_per_run": 30
+}

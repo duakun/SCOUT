@@ -1,0 +1,7 @@
+_site/
+__pycache__/
+*.pyc
+.DS_Store
+data/history.json
+data/scan.lock
+last_scan.json.tmp

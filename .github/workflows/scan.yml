@@ -1,0 +1,98 @@
+name: SCOUT daily scan
+
+on:
+  schedule:
+    - cron: '0 2 * * *'   # 02:00 UTC = 09:00 Viet Nam
+  workflow_dispatch:        # "Run workflow" button for a manual scan
+
+permissions:
+  contents: write   # commit last_scan.json (keeps the schedule from being disabled)
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scout-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      # The previous scan lives on the published site, not in git, so the repo stays small.
+      # It carries run_number (country rotation) and view history (velocity).
+      - name: Restore previous scan from the live site
+        env:
+          BASE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          for f in state.json history.json; do
+            code=$(curl -sS -o "/tmp/$f" -w '%{http_code}' "$BASE/data/$f?t=$(date +%s)") || code=000
+            if [ "$code" = 200 ]; then
+              python -c "import json,sys; json.load(open(sys.argv[1]))" "/tmp/$f"
+              cp "/tmp/$f" "data/$f"
+              echo "Restored $f"
+            elif [ "$code" = 404 ]; then
+              echo "No previous $f (first run)"
+            else
+              echo "Could not read previous $f (HTTP $code); stopping so history is not reset."
+              exit 1
+            fi
+          done
+
+      - name: Scan public sources
+        env:
+          SCOUT_YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python collector.py
+
+      - name: Build static site
+        env:
+          SCOUT_YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          rm -rf _site
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/bootstrap.js data/countries.js data/map_paths.js data/state.json data/history.json _site/data/
+          touch _site/.nojekyll
+          if [ -n "$SCOUT_YOUTUBE_API_KEY" ] && grep -rqF "$SCOUT_YOUTUBE_API_KEY" _site; then
+            echo "The API key appeared in the site output; refusing to publish."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          s = json.load(open('data/state.json', encoding='utf-8'))
+          summary = {k: s.get(k) for k in ('updated_at', 'run_number', 'mode', 'countries_successful_this_run', 'request_counts')}
+          summary.update(videos=len(s['videos']), signals=len(s['signals']), errors=len(s['errors']))
+          json.dump(summary, open('last_scan.json', 'w'), indent=1)
+          print(summary)
+          PY
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # GitHub disables schedules in public repos after 60 days without activity; this small commit counts.
+      - name: Record run summary
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add last_scan.json
+          git commit -m "Scan $(date -u +%Y-%m-%d)" || exit 0
+          git push
