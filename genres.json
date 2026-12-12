@@ -1,0 +1,29 @@
+{
+  "_note": "Editable keyword lists (case-insensitive). Latin tokens match whole words only (a trailing plural 's' is allowed); CJK/Hangul/kana tokens match as plain substrings. 'mobile_signals' sets is_mobile; a match in 'exclude' clears genres and is_mobile.",
+  "hyper_casual": [
+    "hyper casual", "hypercasual", "hyper-casual", "runner", "run 3d", "merge", "stack", "sort", "screw", "pin puzzle", "pull the pin",
+    ".io", "io game", "satisfying", "asmr game", "idle tap",
+    "解压", "跑酷", "合成", "小游戏",
+    "하이퍼캐주얼", "하이퍼 캐주얼",
+    "ハイパーカジュアル"
+  ],
+  "casual": [
+    "casual game", "puzzle", "match 3", "match-3", "block blast", "block puzzle", "solitaire", "word game", "hidden object", "coloring",
+    "giải đố",
+    "消除", "益智", "休闲", "休閒", "三消",
+    "퍼즐", "캐주얼",
+    "パズル", "カジュアル"
+  ],
+  "hybrid_casual": [
+    "hybrid casual", "hybridcasual", "hybrid-casual", "survivor", "survivors", "roguelike", "roguelite", "idle rpg", "merge rpg", "tower defense",
+    "割草", "放置", "肉鸽", "塔防",
+    "방치형", "로그라이크", "디펜스"
+  ],
+  "mobile_signals": [
+    "mobile", "android", "ios", "iphone", "app store", "google play", "playable ad", "mobile game", "game mobile",
+    "手游", "手遊", "手机游戏", "手機遊戲",
+    "모바일", "모바일게임",
+    "スマホゲーム", "スマホ"
+  ],
+  "exclude": []
+}

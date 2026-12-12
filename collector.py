@@ -44,13 +44,49 @@ DEFAULT_CONFIG={
   'preferred_countries':['US','VN','JP','KR','BR','ID','IN','TH','PH','GB','DE','FR','ES','TR','MX','CA','AU','SA','AE','NG','ZA','EG','AR','CO','PK','BD','MY','SG','TW','PL'],
   'invidious_instance':'',
   'invidious_enabled':False,
-  'max_invidious_countries_per_run':30
+  'max_invidious_countries_per_run':30,
+  'youtube_search_results_per_country':20,
+  'max_videos':1500,
+  'max_lives':200,
+  'min_videos_per_platform':150,
+  'min_lives_per_platform':30,
+  'source_timeout_seconds':300,
+  'sources':{'bilibili':True,'acfun':True,'chzzk':True,'chzzk_live':True,'soop':True,'huya':True,'douyu':True}
 }
 GAMES=['roblox','minecraft','fortnite','free fire','pubg','bgmi','mobile legends','mlbb','brawl stars','clash royale','clash of clans','subway surfers','pokemon','pokémon','genshin','honkai','fnaf','five nights at freddy','among us','valorant','league of legends','lol worlds','esports','e-sports','gta','grand theft auto','call of duty','dota','counter strike','cs2','steam deck','nintendo','playstation','xbox','gameplay','videogame','video game','game streamer','streamer','streaming game','gaming','game jam','mobile game','game thủ','trò chơi','game online','trò chơi điện tử','เกม','เกมมือถือ','เกมมิ่ง','ゲーム','ゲーマー','実況','ゲーム実況','ゲーム配信','手游','游戏','游戏主播','电竞','電競','遊戲','игра','игры','стример','киберспорт','게임','게임방송','e스포츠','모바일게임','jogos','jogo','jogador','juegos','juego','videojuegos','streamers','jeu vidéo','jeux vidéo','videospiele','videogioco','gameplay','bermain game','permainan','lanzamiento videojuego','ألعاب','العاب','ألعاب فيديو','الستريمر','ستريمر','الألعاب الإلكترونية','गेमिंग','गेमप्ले','वीडियो गेम','গেমিং','গেমপ্লে','oyun yayıncısı','oyun videoları','videogiochi','jogos eletrônicos','gry komputerowe','gier','геймер','стримера','משחקי מחשב','גיימינג','بازی ویدیویی','بازی رایانه ای']
 GAME_LABELS=[('Roblox',['roblox']),('Minecraft',['minecraft']),('Free Fire',['free fire']),('Fortnite',['fortnite']),('PUBG / BGMI',['pubg','bgmi']),('Mobile Legends',['mobile legends','mlbb']),('Brawl Stars',['brawl stars']),('Clash Royale',['clash royale']),('Valorant',['valorant']),('GTA',['gta','grand theft auto']),('Pokémon',['pokemon','pokémon']),('Call of Duty',['call of duty','cod']),('Genshin Impact',['genshin']),('Among Us',['among us']),('League of Legends',['league of legends','lol worlds'])]
 REACTION_TOKENS=['reaction','reacts','reacting','rage','screaming','shocked','omg','facecam','streamer','実況','リアクション','реакция','반응','reação','reaksi','reaccion','реагирует','reagindo','khóc thét','hoảng hốt']
 COMEDY_TOKENS=['funny','comedy','meme','troll','prank','hilarious','fails','fail','ضحك','gracioso','humor','hài','komedi','engraçado','웃긴']
 CHALLENGE_TOKENS=['challenge','speedrun','world record','noob vs','pro vs','impossible','thử thách','전설','挑战','挑戦','desafio','desafío','задание']
+GENRES_FILE=ROOT/'genres.json'
+GENRE_KEYS=('hyper_casual','casual','hybrid_casual')
+# Used only when genres.json is missing or unreadable; genres.json is the editable source of truth.
+DEFAULT_GENRES={
+  'hyper_casual':['hyper casual','hypercasual','runner','run 3d','merge','stack','sort','screw','pin puzzle','pull the pin','.io','io game','satisfying','asmr game','idle tap','解压','跑酷','合成','小游戏','하이퍼캐주얼','하이퍼 캐주얼'],
+  'casual':['casual game','puzzle','match 3','match-3','block blast','block puzzle','solitaire','word game','hidden object','coloring','消除','益智','休闲','三消','퍼즐','캐주얼','パズル','カジュアル'],
+  'hybrid_casual':['hybrid casual','hybridcasual','survivor','survivors','roguelike','roguelite','idle rpg','merge rpg','tower defense','割草','放置','肉鸽','塔防','방치형','로그라이크','디펜스'],
+  'mobile_signals':['mobile','android','ios','iphone','app store','google play','playable ad','mobile game','game mobile','手游','手机游戏','手機遊戲','모바일','모바일게임','スマホゲーム','スマホ'],
+  'exclude':[]}
+RECENT_DAYS=30
+YOUTUBE_CATEGORIES={'1':'Film & Animation','10':'Music','17':'Sports','20':'Gaming','22':'People & Blogs','23':'Comedy','24':'Entertainment','26':'Howto & Style','27':'Education','28':'Science & Technology'}
+# Casual-focused YouTube search rotation. Each market cycles through its localized queries plus the global ones.
+YOUTUBE_GLOBAL_QUERIES=['hyper casual game','satisfying mobile game','puzzle game mobile','mobile game ads','hybrid casual game','idle mobile game','casual mobile game','merge game mobile','sort puzzle game','block puzzle game']
+YOUTUBE_LOCAL_QUERIES={
+  'VN':['game mobile giải trí','game giải đố mobile','game mobile hay nhất'],
+  'KR':['모바일 캐주얼 게임','모바일 퍼즐 게임','방치형 모바일 게임'],
+  'JP':['スマホ パズルゲーム','スマホゲーム 広告','カジュアルゲーム スマホ'],
+  'CN':['休闲手游','解压小游戏','益智手游'],
+  'TW':['休閒手遊','手機遊戲 解壓','益智手遊'],
+  'HK':['休閒手遊','手機遊戲 解壓','益智手遊'],
+  'TH':['เกมมือถือ แคชชวล','เกมพัซเซิล มือถือ'],
+  'ID':['game santai android','game puzzle android','game hyper casual'],
+  'BR':['jogo casual celular','jogo de quebra-cabeça celular'],
+  'PT':['jogo casual celular'],
+  'ES':['juegos casuales móvil','juego de puzzle móvil'],
+  'MX':['juegos casuales celular','juego de puzzle celular'],
+  'AR':['juegos casuales celular'],'CO':['juegos casuales celular'],
+  'RU':['казуальные игры на телефон','головоломки на андроид'],
+  'TR':['mobil bulmaca oyunu','hyper casual oyun']}
 
 
 def read_json(path, default):
@@ -114,6 +150,81 @@ def game_name(title):
 
 
 def gaming_signal(title):return any(token in title.casefold() for token in GAMES)
+
+
+_GENRE_RULES=None
+_CJK=re.compile('[぀-ヿ㐀-䶿一-鿿豈-﫿ᄀ-ᇿ㄰-㆏가-힯]')
+
+
+def keyword_pattern(token):
+  """Latin tokens match whole words (optional plural 's'); CJK/Hangul/kana tokens match as substrings."""
+  t=str(token).casefold().strip()
+  if not t:return None
+  if _CJK.search(t):return re.escape(t)
+  word='0-9a-z' if t.isascii() else r'^\W_'
+  pat=re.escape(t)
+  if t[-1].isalnum():pat+=r'(?:s)?(?![%s])'%word
+  if t[0].isalnum():pat=r'(?<![%s])'%word+pat
+  return pat
+
+
+def genre_rules(path=None):
+  """Compile genres.json once (cached). Pass a path to reload from another file."""
+  global _GENRE_RULES
+  if _GENRE_RULES is not None and path is None:return _GENRE_RULES
+  raw=read_json(path or GENRES_FILE,None)
+  if not isinstance(raw,dict):raw={}
+  rules={}
+  for name,default in DEFAULT_GENRES.items():
+    tokens=raw.get(name,default)
+    if not isinstance(tokens,list):tokens=default
+    pats=[p for p in (keyword_pattern(x) for x in tokens if isinstance(x,str)) if p]
+    rules[name]=re.compile('|'.join(pats)) if pats else None
+  _GENRE_RULES=rules
+  return rules
+
+
+def classify_genres(title,extra=''):
+  """-> (genres, is_mobile). extra is the category and tags joined (e.g. Bilibili '手机游戏')."""
+  rules=genre_rules()
+  text=(str(title or '')+' \n '+str(extra or '')).casefold()
+  if rules.get('exclude') and rules['exclude'].search(text):return [],False
+  genres=[g for g in GENRE_KEYS if rules.get(g) and rules[g].search(text)]
+  return genres,bool(rules.get('mobile_signals') and rules['mobile_signals'].search(text))
+
+
+def genre_extra(item):
+  tags=item.get('tags') or []
+  if not isinstance(tags,list):tags=[str(tags)]
+  return ' '.join([str(item.get('category') or '')]+[str(t) for t in tags])
+
+
+def apply_genres(item,title_key='title',extra=None):
+  genres,mobile=classify_genres(item.get(title_key),genre_extra(item) if extra is None else extra)
+  item['genres']=genres
+  item['is_mobile']=mobile
+  return item
+
+
+def migrate_video(v):
+  """Bring a saved or third-party video record up to the multi-platform shape."""
+  platform=str(v.get('platform') or 'youtube').strip().lower() or 'youtube'
+  v['platform']=platform
+  if not v.get('region_group'):v['region_group']='global' if platform=='youtube' else ''
+  if v.get('views') is None:v['views']=v.get('views_global')
+  if v.get('views_global') is None and v.get('views') is not None:v['views_global']=v['views']
+  if v.get('is_short') is None:
+    dur=v.get('duration_seconds')
+    v['is_short']=bool(dur<=180) if isinstance(dur,(int,float)) else bool(v.get('short_length_candidate'))
+  v.setdefault('short_length_candidate',v['is_short'])
+  for k,default in (('sources',[]),('markets',[]),('market_ranks',{}),('tags',[])):
+    if not isinstance(v.get(k),type(default)):v[k]=type(default)()
+  v.setdefault('source_type','video')
+  v.setdefault('is_live',False)
+  title=normalize_title(v.get('title'))
+  v.setdefault('format',classification(title))
+  v.setdefault('game',game_name(title))
+  return apply_genres(v)
 
 
 def iso_duration(raw):
@@ -209,16 +320,21 @@ def parse_youtube_video(row,country,rank,source='YouTube regional chart'):
   thumbnails=snippet.get('thumbnails') or {}
   thumb=((thumbnails.get('high') or thumbnails.get('medium') or thumbnails.get('default') or {}).get('url') or f'https://i.ytimg.com/vi/{vid}/hqdefault.jpg')
   dur=iso_duration(info.get('duration'))
-  return {'id':'yt-'+vid,'video_id':vid,'url':'https://www.youtube.com/watch?v='+vid,
+  views=parse_int(stats.get('viewCount'))
+  tags=[normalize_title(t) for t in (snippet.get('tags') or []) if isinstance(t,str)][:8]
+  category=YOUTUBE_CATEGORIES.get(str(snippet.get('categoryId') or ''),'')
+  return apply_genres({'id':'yt-'+vid,'video_id':vid,'url':'https://www.youtube.com/watch?v='+vid,
    'title':title,'creator':snippet.get('channelTitle') or 'Unknown channel','creator_id':snippet.get('channelId') or '',
-   'published_at':snippet.get('publishedAt'),'thumbnail':thumb,'description':(snippet.get('description') or '')[:300],
-   'views_global':parse_int(stats.get('viewCount')),'likes_global':parse_int(stats.get('likeCount')),
+   'published_at':snippet.get('publishedAt'),'thumbnail':thumb,'description':(snippet.get('description') or '')[:200],
+   'views':views,'views_global':views,'likes_global':parse_int(stats.get('likeCount')),
    'comments_global':parse_int(stats.get('commentCount')),'duration_seconds':dur,
+   'is_short':bool(dur is not None and dur<=180),
    'short_length_candidate': bool(dur is not None and dur<=180),
+   'category':category,'tags':tags,
    'format':classification(title),'game':game_name(title),
    'human_presence':'Not verified from metadata',
    'markets':[country],'market_ranks':{country:rank if source=='YouTube regional chart' else None},
-   'sources':[source],'source_type':'video','platform':'YouTube','is_live':False}
+   'sources':[source],'source_type':'video','platform':'youtube','region_group':'global','is_live':False})
 
 
 def merge_video(saved,video):
@@ -227,7 +343,7 @@ def merge_video(saved,video):
     saved[key]=video;return
   old=saved[key]
   # Keep the most recently obtained public global stats; merge independent countries.
-  for k in ['title','thumbnail','creator','creator_id','views_global','likes_global','comments_global','duration_seconds','description','published_at','short_length_candidate','format','game']:
+  for k in ['title','thumbnail','creator','creator_id','views','views_global','likes_global','comments_global','duration_seconds','description','published_at','short_length_candidate','is_short','format','game','genres','is_mobile','platform','region_group','category','tags','url']:
     if video.get(k) is not None:old[k]=video[k]
   old['markets']=sorted(set(old.get('markets',[])+video.get('markets',[])))
   for region,rank in video.get('market_ranks',{}).items():
@@ -248,31 +364,24 @@ def fetch_youtube_chart(code,key,maxresults=30):
   return [x for rank,row in enumerate(payload.get('items',[]),1) if (x:=parse_youtube_video(row,code,rank))]
 
 
-def youtube_search_query(code):
-  localized={'JP':'ゲーム実況 リアクション','KR':'게임 스트리머 반응','CN':'游戏 主播 反应',
-    'TW':'遊戲 實況 精華','HK':'遊戲 實況 精華','VN':'game streamer reaction hài',
-    'TH':'เกม streamer reaction','ID':'game lucu streamer','MY':'mobile gaming streamer reaction',
-    'BR':'jogos reação streamer','MX':'juegos streamer reacción','ES':'videojuegos streamer reacción',
-    'FR':'jeux vidéo réaction streamer','DE':'Gaming Streamer Reaktion','RU':'игры стример реакция',
-    'IN':'gaming reaction shorts india','TR':'oyun yayıncı tepki','PH':'mobile game funny streamer',
-    'SA':'ستريمر العاب ردة فعل','PK':'gaming streamer reaction pakistan','BD':'গেমিং স্ট্রিমার',
-    'PL':'gry streamer reakcja','IT':'videogiochi streamer reazione','UA':'ігри стрімер реакція'}
-  if code in localized:return localized[code]
-  sets=[('videojuegos streamer reacción',{'AR','CO','CL','PE','VE','UY','PY','BO','EC','DO','CR','GT','HN','NI','PA','SV','CU','PR'}),
-    ('jogos streamer reação',{'PT','AO','MZ','CV'}),
-    ('jeux vidéo streamer réaction',{'BE','CH','SN','CI','CM','CD','TN','DZ','MA'}),
-    ('ستريمر ألعاب رد فعل',{'AE','EG','IQ','KW','QA','OM','BH','JO','LB','YE','LY','SD'}),
-    ('игры стример реакция',{'BY','KZ','KG','UZ','TJ','MD'}),
-    ('game stream reaction',{'NG','GH','ZA','KE','UG','TZ','ZM','ZW','RW'}),
-    ('gaming streamer reaction shorts',{'US','GB','CA','AU','NZ','IE','SG'})]
-  for query,codes in sets:
-    if code in codes:return query
-  return 'gaming streamer reaction shorts'
+def youtube_search_plan(code,run_number=0):
+  """Deterministic (query, videoDuration) for a market and run: different runs cover different casual queries.
+  The query advances by one each run; the duration alternates short/any and flips phase after every full cycle,
+  so every query is eventually tried with both durations."""
+  pool=YOUTUBE_LOCAL_QUERIES.get(code,[])+YOUTUBE_GLOBAL_QUERIES
+  seed=sum(ord(ch)*(i+1) for i,ch in enumerate(str(code)))
+  step=int(run_number)+seed
+  query=pool[step%len(pool)]
+  duration='short' if (step+step//len(pool))%2==0 else 'any'
+  return query,duration
 
 
-def fetch_youtube_search(code,key,after,maxresults=20):
-  search_params={'part':'snippet','type':'video','order':'viewCount','q':youtube_search_query(code),
-   'publishedAfter':after,'regionCode':code,'maxResults':str(max(1,min(50,maxresults))),'videoDuration':'short'}
+def youtube_search_query(code,run_number=0):return youtube_search_plan(code,run_number)[0]
+
+
+def fetch_youtube_search(code,key,after,maxresults=20,query=None,duration='short'):
+  search_params={'part':'snippet','type':'video','order':'viewCount','q':query or youtube_search_query(code),
+   'publishedAfter':after,'regionCode':code,'maxResults':str(max(1,min(50,maxresults))),'videoDuration':duration if duration in ('short','medium','long','any') else 'any'}
   js=get_json(api_url('search',search_params,key))
   ids=[r.get('id',{}).get('videoId') for r in js.get('items',[]) if isinstance(r.get('id'),dict)]
   ids=[x for x in ids if isinstance(x,str)]
@@ -310,8 +419,8 @@ def fetch_invidious(code,base_url):
       'duration_seconds':duration,'short_length_candidate':bool(duration is not None and duration<=180),
       'format':classification(title),'game':game_name(title),'human_presence':'Not verified from metadata',
       'markets':[code],'market_ranks':{code:rank},'sources':['Invidious gaming trending (third-party)'],
-      'source_type':'video','platform':'YouTube','is_live':False})
-  return out
+      'source_type':'video','platform':'youtube','is_live':False})
+  return [migrate_video(v) for v in out]
 
 
 def estimate_score(video):
@@ -329,13 +438,158 @@ def estimate_score(video):
   return round(min(100,max(0,rank_score+reach+recency+global_views_score+velocity_score)),1)
 
 
-def error_info(source,code,exc):
-  if isinstance(exc,urllib.error.HTTPError):msg=f'HTTP {exc.code}'
-  else:msg=str(exc)[:150]
-  return {'source':source,'country':code,'error':msg}
+def scrub_secret(msg,secret=None):
+  """Remove API keys from any error text: the literal secret and any key=/api_key= URL parameter."""
+  msg=str(msg)
+  if secret:msg=msg.replace(secret,'[redacted]')
+  return re.sub(r'(?i)((?:api_?)?key=)[^&\s\'"]+',r'\1[redacted]',msg)
 
 
-def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtube_chart,fetch_search=fetch_youtube_search,fetch_regions=fetch_youtube_regions,fetch_invid=fetch_invidious,api_key=None):
+def error_message(exc,secret=None):
+  if isinstance(exc,urllib.error.HTTPError):return f'HTTP {exc.code}'
+  text=str(exc) or type(exc).__name__
+  return scrub_secret(text,secret)[:150]
+
+
+def error_info(source,code,exc,secret=None):
+  return {'source':source,'country':code,'error':error_message(exc,secret)}
+
+
+def load_source_registry():
+  """-> (registry, import_error). The collector must keep working (YouTube only) if `sources` is missing or broken."""
+  try:
+    import sources
+    registry=getattr(sources,'ALL',None)
+    if not isinstance(registry,dict):return {},'sources.ALL missing or not a dict'
+    return registry,None
+  except Exception as exc:
+    return {},'import failed: '+type(exc).__name__+': '+scrub_secret(str(exc))[:150]
+
+
+def normalize_source_video(item,platform):
+  if not isinstance(item,dict):return None
+  vid=item.get('id');title=normalize_title(item.get('title'))
+  if not vid or not title:return None
+  v=dict(item)
+  v['id']=str(vid);v['title']=title
+  v.setdefault('platform',platform)
+  for k in ('views','views_global','likes_global','comments_global','duration_seconds'):
+    if v.get(k) is not None:v[k]=parse_int(v[k])
+  if v.get('views') is None:v['views']=v.get('views_global')
+  if not v.get('sources'):v['sources']=[str(v.get('platform') or platform)]
+  v.setdefault('human_presence','Not verified from metadata')
+  migrate_video(v)
+  v['format']=classification(title);v['game']=game_name(title)
+  return v
+
+
+def normalize_live(item,platform):
+  if not isinstance(item,dict) or not item.get('id'):return None
+  v=dict(item)
+  v['id']=str(v['id'])
+  v['platform']=str(v.get('platform') or platform).lower()
+  v['title']=normalize_title(v.get('title'))
+  v['viewers']=parse_int(v.get('viewers')) or 0
+  v.setdefault('is_live',True)
+  v.setdefault('source_type','live')
+  return apply_genres(v,extra=str(v.get('game') or ''))
+
+
+def run_sources(registry,conf,started,import_error=None):
+  """Fetch every enabled platform source in parallel; one failure never affects the others.
+  -> (videos, lives, status, errors)."""
+  enabled=conf.get('sources') if isinstance(conf.get('sources'),dict) else {}
+  status={};videos=[];lives=[];errs=[]
+  if import_error:
+    status['sources_package']={'ok':False,'count':0,'error':import_error,'checked_at':started,'platform':'','kind':'package','enabled':True}
+    errs.append({'source':'sources package','country':'GLOBAL','error':import_error})
+  jobs={}
+  for name,mod in (registry or {}).items():
+    platform=str(getattr(mod,'PLATFORM',name) or name).lower()
+    kind='live' if getattr(mod,'KIND','video')=='live' else 'video'
+    if not enabled.get(name,True):
+      status[name]={'ok':None,'count':0,'error':'disabled in config','checked_at':started,'platform':platform,'kind':kind,'enabled':False}
+      continue
+    jobs[name]=(mod,platform,kind)
+  if not jobs:return videos,lives,status,errs
+  timeout=max(10,float(conf.get('source_timeout_seconds',300)))
+  pool=concurrent.futures.ThreadPoolExecutor(max_workers=min(4,len(jobs)))
+  futures={name:pool.submit(job[0].fetch,dict(conf)) for name,job in jobs.items()}
+  for name,(mod,platform,kind) in jobs.items():
+    entry={'ok':False,'count':0,'error':None,'checked_at':started,'platform':platform,'kind':kind,'enabled':True}
+    try:
+      rows=futures[name].result(timeout=timeout)
+      rows=rows if isinstance(rows,list) else []
+      norm=normalize_live if kind=='live' else normalize_source_video
+      good=[x for x in (norm(r,platform) for r in rows) if x]
+      (lives if kind=='live' else videos).extend(good)
+      entry['ok']=True;entry['count']=len(good)
+    except concurrent.futures.TimeoutError:
+      entry['error']=f'timed out after {int(timeout)}s'
+    except Exception as exc:
+      entry['error']=error_message(exc)
+    entry['checked_at']=now_iso()
+    if entry['error']:errs.append({'source':name,'country':'GLOBAL','error':entry['error']})
+    status[name]=entry
+  pool.shutdown(wait=False)
+  return videos,lives,status,errs
+
+
+def is_recent(v,now=None,days=RECENT_DAYS):
+  dt=date_parse(v.get('published_at')) or date_parse(v.get('first_seen'))
+  return bool(dt and dt>=(now or datetime.now(timezone.utc))-timedelta(days=days))
+
+
+def is_relevant(v):
+  return bool(v.get('genres') or v.get('is_mobile') or 'YouTube localized search' in (v.get('sources') or []))
+
+
+def cap_with_reserve(ranked,limit,min_per_platform=0):
+  """Keep the first `limit` items of an already-ranked list, but first give every platform up to
+  min_per_platform slots (shrunk so the reservations fit) so one platform cannot crowd out the rest."""
+  if limit<=0 or len(ranked)<=limit:return list(ranked)
+  platforms={v.get('platform') for v in ranked}
+  reserve=min(max(0,int(min_per_platform)),limit//max(1,len(platforms)))
+  chosen=[];taken=set();per={}
+  for i,v in enumerate(ranked):
+    p=v.get('platform')
+    if per.get(p,0)<reserve:chosen.append(v);taken.add(i);per[p]=per.get(p,0)+1
+  for i,v in enumerate(ranked):
+    if len(chosen)>=limit:break
+    if i not in taken:chosen.append(v)
+  return chosen
+
+
+def select_videos(videos,max_videos,min_per_platform=0,now=None):
+  """Drop videos published more than 30 days ago, then cap: recent first, then casual/mobile-relevant, then views desc.
+  Each platform first gets up to min_per_platform slots so high-view YouTube charts cannot crowd out
+  smaller platforms. Result is sorted by views desc (the dashboard ranking rule)."""
+  now=now or datetime.now(timezone.utc)
+  cutoff=now-timedelta(days=RECENT_DAYS)
+  # Strict 30-day window by published_at (e.g. CHZZK relevance search returns videos from years ago).
+  # Videos without a parseable published_at fall back to first_seen inside is_recent.
+  videos=[v for v in videos if not ((dt:=date_parse(v.get('published_at'))) and dt<cutoff)]
+  ranked=sorted(videos,key=lambda v:(not is_recent(v,now),not is_relevant(v),-(v.get('views') or 0)))
+  ranked=cap_with_reserve(ranked,max_videos,min_per_platform)
+  return sorted(ranked,key=lambda v:-(v.get('views') or 0))
+
+
+def daily_views(videos,now=None,days=RECENT_DAYS):
+  """{published date (UTC): {platform: total current views of videos published that day}} for the last `days` days."""
+  today=(now or datetime.now(timezone.utc)).date()
+  daily={(today-timedelta(days=i)).isoformat():{} for i in range(days-1,-1,-1)}
+  for v in videos:
+    dt=date_parse(v.get('published_at'))
+    if not dt:continue
+    day=daily.get(dt.date().isoformat())
+    if day is None:continue
+    p=v.get('platform') or 'youtube'
+    day[p]=day.get(p,0)+(v.get('views') or 0)
+  return daily
+
+
+def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtube_chart,fetch_search=fetch_youtube_search,fetch_regions=fetch_youtube_regions,fetch_invid=fetch_invidious,api_key=None,source_registry=None):
+  """source_registry: dict name -> module (KIND, PLATFORM, fetch(config)). None loads sources.ALL."""
   conf=dict(DEFAULT_CONFIG)
   if config:conf.update(config)
   catalog=country_catalog()
@@ -346,6 +600,7 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
   key=youtube_key() if api_key is None else api_key
   has_api=bool(key) and bool(conf['youtube_enabled'])
   started=now_iso()
+  now=datetime.now(timezone.utc)
   errors=[];videos={};signals=[]
   coverage={x['code']:{'code':x['code'],'name':x['name'],'region':x['region'],'status':'Not scanned','videos':0,'signals':0,'last_scan':None,'sources':[]} for x in catalog}
   for x in prev.get('countries',[]):
@@ -363,8 +618,10 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
   country_signal_sets={c:set() for c in desired_codes}
   scan_success=set()
   attempted=set()
+  sources_status={}
   public_candidates=desired_codes
   public_codes=round_robin(public_candidates,int(conf['max_public_countries_per_run']),prev_run,preferred)
+  trends_ok=0;trends_errors=[]
   if conf['public_trends']:
     trend_rate_limit_errors=0
     for i,code in enumerate(public_codes):
@@ -377,12 +634,13 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
           signals.append(row)
           country_signal_sets[code].add(row['id'])
         scan_success.add(code)
+        trends_ok+=1
         coverage[code]['status']='OK — Google Trends'
         coverage[code]['last_scan']=started
         coverage[code]['sources']=['Google Trends RSS']
         trend_rate_limit_errors=0
       except Exception as exc:
-        errors.append(error_info('Google Trends',code,exc))
+        errors.append(error_info('Google Trends',code,exc));trends_errors.append(errors[-1]['error'])
         coverage[code]['status']='Unsupported' if isinstance(exc,urllib.error.HTTPError) and exc.code==400 else 'Source error'
         coverage[code]['last_scan']=started
         if isinstance(exc,urllib.error.HTTPError) and exc.code==429:
@@ -390,13 +648,17 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
           if trend_rate_limit_errors>=3:
             errors.append({'source':'Google Trends','country':'GLOBAL','error':'Stopped RSS scan after 3 consecutive HTTP 429 responses; remaining markets left unscanned to respect rate limits.'})
             break
+  sources_status['google_trends']={'ok':(trends_ok>0) if conf['public_trends'] else None,'count':len(signals),
+    'error':(None if not trends_errors else f'{len(trends_errors)} market(s) failed, e.g. {trends_errors[0]}') if conf['public_trends'] else 'disabled in config',
+    'checked_at':now_iso(),'platform':'google_trends','kind':'signal','enabled':bool(conf['public_trends'])}
   supported_codes=set()
+  yt_ok=0;yt_errors=[];search_plan=[]
   if has_api:
     try:
       supported_codes={c for c in fetch_regions(key) if c in countries}
       total_requests['youtube_metadata']+=1
     except Exception as exc:
-      errors.append(error_info('YouTube region list','GLOBAL',exc))
+      errors.append(error_info('YouTube region list','GLOBAL',exc,key));yt_errors.append(errors[-1]['error'])
   if supported_codes:
     # every supported chart can be fetched every run, unless a max is explicitly provided
     chart_codes=round_robin(sorted(supported_codes),int(conf['max_youtube_countries_per_run']),prev_run,preferred)
@@ -410,30 +672,36 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
           for row in rows:
             merge_video(videos,row)
             country_video_sets[code].add(row['id'])
+          yt_ok+=1
           coverage[code]['last_scan']=started
           coverage[code]['status']='OK — YouTube regional chart'
           coverage[code]['sources']=sorted(set(coverage[code]['sources']+['YouTube regional chart']))
           scan_success.add(code)
         except Exception as exc:
-          errors.append(error_info('YouTube chart',code,exc))
+          errors.append(error_info('YouTube chart',code,exc,key));yt_errors.append(errors[-1]['error'])
           if code not in scan_success:coverage[code]['status']='Source error'
     if conf.get('youtube_search'):
       short_codes=round_robin(sorted(supported_codes),int(conf['max_youtube_search_countries_per_run']),prev_run,preferred)
       after=(datetime.now(timezone.utc)-timedelta(days=7)).isoformat(timespec='seconds').replace('+00:00','Z')
+      per_country=int(conf.get('youtube_search_results_per_country',20))
       for i,code in enumerate(short_codes):
         if conf.get('request_delay_seconds',0)>0 and i:time.sleep(max(0,min(2,float(conf['request_delay_seconds']))))
         total_requests['youtube_search']+=1  # country queries attempted; second details request depends on results
         attempted.add(code)
+        query,duration=youtube_search_plan(code,run_num)
+        search_plan.append({'country':code,'query':query,'duration':duration})
         try:
-          rows=fetch_search(code,key,after,20)
+          rows=fetch_search(code,key,after,per_country,query=query,duration=duration)
           for row in rows:
             merge_video(videos,row)
             country_video_sets[code].add(row['id'])
+          yt_ok+=1
           coverage[code]['last_scan']=started
           coverage[code]['status']='OK — YouTube market'
           coverage[code]['sources']=sorted(set(coverage[code]['sources']+['YouTube localized search']))
           scan_success.add(code)
-        except Exception as exc:errors.append(error_info('YouTube search',code,exc))
+        except Exception as exc:
+          errors.append(error_info('YouTube search',code,exc,key));yt_errors.append(errors[-1]['error'])
   elif not has_api and conf['youtube_enabled']:
     # This is an expected configuration, not a false assertion that a scan happened.
     pass
@@ -454,6 +722,21 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
         scan_success.add(code)
       except Exception as exc:
         errors.append(error_info('Invidious instance',code,exc))
+  yt_count=sum(1 for v in videos.values() if v.get('platform')=='youtube')
+  if has_api:
+    yt_error=None if not yt_errors else (f'{len(yt_errors)} request(s) failed, e.g. {yt_errors[0]}')
+    sources_status['youtube']={'ok':yt_ok>0,'count':yt_count,'error':scrub_secret(yt_error,key) if yt_error else None,'checked_at':now_iso(),'platform':'youtube','kind':'video','enabled':True}
+  else:
+    sources_status['youtube']={'ok':None if not conf['youtube_enabled'] else False,'count':yt_count,
+      'error':'disabled (public-only run)' if not conf['youtube_enabled'] else 'YouTube API key absent',
+      'checked_at':now_iso(),'platform':'youtube','kind':'video','enabled':bool(conf['youtube_enabled'])}
+  # Other platforms (Bilibili, AcFun, CHZZK, SOOP, Huya, Douyu, ...), each isolated.
+  import_error=None
+  if source_registry is None:source_registry,import_error=load_source_registry()
+  src_videos,lives,src_status,src_errors=run_sources(source_registry,conf,started,import_error)
+  sources_status.update(src_status)
+  errors.extend(src_errors)
+  for row in src_videos:merge_video(videos,row)
   # Retain recent history for genuine longitudinal comparisons; old observations are marked stale.
   history=read_json(DATA_DIR/'history.json',{})
   previous_observations=history.get('videos',{})
@@ -472,13 +755,14 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
     v['first_seen']=seen.get('first_seen',started) if isinstance(seen,dict) else started
     if keyv in current_snapshot:current_snapshot[keyv]['first_seen']=v['first_seen']
     v['last_seen']=started
-  # Merge old videos only for short-term historical discovery, never imply a market is currently trending.
+  # Keep older videos for the 30-day ranking/daily chart (published within 30 days) or short-term discovery
+  # (seen within 7 days). They are marked stale: never imply a market is currently trending.
   for old in prev.get('videos',[]):
-    if old.get('id') in videos:continue
+    if not isinstance(old,dict) or not old.get('id') or old.get('id') in videos:continue
     age=sec_age(old.get('last_seen'))
-    if age is not None and age<7*86400:
+    if (age is not None and age<7*86400) or is_recent(old,now):
       old['stale']=True
-      videos[old['id']]=old
+      videos[old['id']]=migrate_video(old)
   new_signals={s['id']:s for s in signals}
   for old in prev.get('signals',[]):
     if old.get('id') not in new_signals and (sec_age(old.get('published_at')) or 1e9)<3*86400:
@@ -487,30 +771,54 @@ def collect(config=None,fetch_trends=fetch_google_trends,fetch_chart=fetch_youtu
   for code in attempted:
     coverage[code]['videos']=len(country_video_sets[code])
     coverage[code]['signals']=len(country_signal_sets[code])
-  sorted_videos=sorted(videos.values(),key=lambda x:(x.get('stale',False),-x.get('trend_score',0),-(x.get('views_global') or 0)))[:4500]
+  sorted_videos=select_videos(videos.values(),int(conf.get('max_videos',1500)),int(conf.get('min_videos_per_platform',150)),now)
   sorted_signals=sorted(new_signals.values(),key=lambda x:x.get('published_at') or '',reverse=True)[:3000]
   sorted_signals.sort(key=lambda x:x.get('stale',False))
+  fresh_lives={}
+  for lv in lives:
+    if lv['id'] not in fresh_lives or lv['viewers']>fresh_lives[lv['id']]['viewers']:fresh_lives[lv['id']]=lv
+  # Viewer numbers are not comparable across platforms (Huya/Douyu report popularity "heat" in the millions),
+  # so each platform keeps up to min_lives_per_platform slots before the rest is filled by viewers.
+  sorted_lives=sorted(fresh_lives.values(),key=lambda x:-(x.get('viewers') or 0))
+  sorted_lives=sorted(cap_with_reserve(sorted_lives,max(0,int(conf.get('max_lives',200))),int(conf.get('min_lives_per_platform',30))),key=lambda x:-(x.get('viewers') or 0))
+  if int(conf.get('max_lives',200))<=0:sorted_lives=[]
+  platform_counts={}
+  for v in sorted_videos:platform_counts[v.get('platform')]=platform_counts.get(v.get('platform'),0)+1
+  ok_platforms=sorted({x['platform'] for n,x in sources_status.items() if x.get('ok') and x.get('kind') in ('video','live') and n!='youtube'})
+  mode='Regional videos + public search signals' if has_api else ('Third-party gaming video results + search signals (unofficial)' if conf.get('invidious_enabled') and conf.get('invidious_instance') else 'Public country search signals only (YouTube API key absent)')
+  if ok_platforms:mode+=' + '+', '.join(ok_platforms)
   state={
-   'schema':2,'name':'SCOUT Global Country Radar','updated_at':started,'run_number':run_num,
-   'mode':'Regional videos + public search signals' if has_api else ('Third-party gaming video results + search signals (unofficial)' if conf.get('invidious_enabled') and conf.get('invidious_instance') else 'Public country search signals only (YouTube API key absent)'),
+   'schema':3,'name':'SCOUT Global Country Radar','updated_at':started,'run_number':run_num,
+   'mode':mode,
    'has_personal_youtube_key':has_api,'video_views_are_global':True,
+   'ranking_rule':'views_desc',
+   'genre_keys':list(GENRE_KEYS),
    'regions_supported_by_youtube':len(supported_codes),
    'countries_catalog_total':len(countries),
    'countries_successful_this_run':len(scan_success),
    'countries':list(coverage.values()),'videos':sorted_videos,'signals':sorted_signals,
+   'lives':sorted_lives,
+   'daily':daily_views(sorted_videos,now),
+   'platform_counts':platform_counts,
+   'sources_status':sources_status,
+   'youtube_search_plan':search_plan,
    'request_counts':total_requests,'errors':errors[:300],
    'quality_notes':['Country rank is a market-level chart/search observation, not country-specific view count.',
     'YouTube view/like/comment statistics are global totals.',
+    'Views are platform totals (play counts) and are not directly comparable across platforms.',
+    'Live viewer numbers are a snapshot at scan time; some platforms report a popularity score rather than unique viewers.',
+    'Genre and mobile tags are keyword guesses from titles, categories and tags (genres.json).',
     'Google Trends approximate search traffic is not video views.',
     'Human/facecam presence and Shorts format are not visually verified.',
     'No data or unsupported region does not mean there are no gaming trends.'],
-   'sources_active':['Google Trends public RSS']*(bool(conf['public_trends'])) + (['YouTube Data API (personal key)'] if has_api else []) + (['Invidious (third-party best effort)'] if conf.get('invidious_enabled') else []),
+   'sources_active':['Google Trends public RSS']*(bool(conf['public_trends'])) + (['YouTube Data API (personal key)'] if has_api else []) + (['Invidious (third-party best effort)'] if conf.get('invidious_enabled') else []) + ok_platforms,
   }
   save_json(STATE_FILE,state)
   serial=json.dumps(state,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
   atomic_text(BOOTSTRAP,'window.SCOUT_BOOTSTRAP='+serial+';\n')
   save_json(DATA_DIR/'history.json',{'videos':{**{k:v for k,v in previous_observations.items() if sec_age(v.get('time')) is not None and sec_age(v.get('time'))<30*86400},**current_snapshot}})
-  status={'run_number':run_num,'regions_scanned':len(scan_success),'videos':len(sorted_videos),'signals':len(sorted_signals),'errors':len(errors),'mode':state['mode']}
+  status={'run_number':run_num,'regions_scanned':len(scan_success),'videos':len(sorted_videos),'lives':len(sorted_lives),'signals':len(sorted_signals),'errors':len(errors),'mode':state['mode'],
+    'sources':{n:x.get('count') if x.get('ok') else ('off' if x.get('ok') is None else 'ERROR') for n,x in sources_status.items()}}
   print(json.dumps(status,ensure_ascii=False),flush=True)
   return state
 

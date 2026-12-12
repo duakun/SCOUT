@@ -1,0 +1,360 @@
+{
+ "code": 200,
+ "message": null,
+ "content": {
+  "size": 20,
+  "page": {
+   "next": {
+    "offset": 20
+   },
+   "prev": null
+  },
+  "data": [
+   {
+    "video": {
+     "videoNo": 5242545,
+     "videoId": "4AC57023A1FEDB93AC7E094D0787416655BF",
+     "videoTitle": "게임빌프로야구2020_2020-07-23-20-41-32.mp4",
+     "videoType": "UPLOAD",
+     "publishDate": "2025-01-11 04:18:50",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20250111_104/1736522794316U0h2K_JPEG/LTrngDCbE5_01.jpg?type=o500x280_blur",
+     "duration": 68,
+     "readCount": 185,
+     "channelId": "a9afc91e750604a0bd35679e8510bbb6",
+     "publishDateAt": 1736536730084,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Gamevil_Professional_baseball_Superstars",
+     "videoCategoryValue": "게임빌프로야구 슈퍼스타즈 2024",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 0,
+     "tags": [],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "a9afc91e750604a0bd35679e8510bbb6",
+     "channelName": "hoding34",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNTAxMTBfMjE0/MDAxNzM2NTE5NzI0NTQy.1H37cM5_Xz7UfQmjalVmXuLJtttBEIM5wGPuQZN4NFEg.egywm1d1NCQN1gEINvfJ8CC855-3iF7qnF8Nl-kbnzcg.JPEG/KakaoTalk_20191230_103355023.jpg",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 6560496,
+     "videoId": "AB2E8A049A2FE3BB5E6465658F729F54D8F0",
+     "videoTitle": "컴프야v25",
+     "videoType": "UPLOAD",
+     "publishDate": "2025-03-31 11:44:46",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20250331_251/1743388938388OWVAf_JPEG/52oMCdySN6_02.jpg?type=o500x280_blur",
+     "duration": 462,
+     "readCount": 589,
+     "channelId": "663c5e377cc3383ced46876467589a0f",
+     "publishDateAt": 1743389085638,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Gamevil_Professional_baseball_Superstars",
+     "videoCategoryValue": "게임빌프로야구 슈퍼스타즈 2024",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 0,
+     "tags": [],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "663c5e377cc3383ced46876467589a0f",
+     "channelName": "후이즈시네마",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNDAxMjFfMTE2/MDAxNzA1ODIwMzYyODA3.BDWqxywMIkbRqQwtV4hsiCFjJFdq8Aur9YdwZOfMrkEg.qQB-6cmhOjQEXc8hMUSdSa-II7eQ2ybzeGlJD5xtcP4g.JPEG/NNG-17058203612692260843480663017563.jpg",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16624602,
+     "videoId": "6160D22B6EB51C231BCC4F0EBD55E148C7BF",
+     "videoTitle": "1부 오늘의 게임소식[TGA] 2부 애니모 3부 마비노기 모바일 공방 같이보기 4부 애니모 5부 일숙맨[아주르 프로밀리아/명일방주:엔드필드/리버스:1999]",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-12 15:57:04",
+     "thumbnailImageUrl": "https://livecloud-thumb.akamaized.net/chzzk/kr/live-rewind-image/record/62748807/represent/thumbnail/image_22695326_720_0.jpg",
+     "duration": 38569,
+     "readCount": 6,
+     "channelId": "bfa51aac5f124dde0e32e56ccfe88ca3",
+     "publishDateAt": 1797058623953,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 130,
+     "tags": [
+      "명일방주엔드필드",
+      "애니모",
+      "아주르프로밀리아"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "bfa51aac5f124dde0e32e56ccfe88ca3",
+     "channelName": "망랑",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNTAzMTZfMzUg/MDAxNzQyMTMzNTMzMzkw.Y_whg39y2PS09w03rashVUX7iVy8V-fL8DSjXpvQKiQg.u9wNVFsCe-gIgHb0K638g_zanGMBaIQP5AWqjSriZTwg.PNG/210126_2.png",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16637823,
+     "videoId": "5EEAC7CDF4AB24B8A0E0EAEEFB71A5BD30BF",
+     "videoTitle": "308점 시작! ) 여유롭게 게임하기",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-13 00:28:17",
+     "thumbnailImageUrl": "https://livecloud-thumb.akamaized.net/chzzk/kr/live-rewind-image/record/62768850/represent/thumbnail/image_22709033_720_0.jpg",
+     "duration": 59021,
+     "readCount": 0,
+     "channelId": "a3d9b46964abec8e6e5dbeb993bc34fb",
+     "publishDateAt": 1797089297107,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 543,
+     "tags": [
+      "깅중밍",
+      "tft19오픈런"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "a3d9b46964abec8e6e5dbeb993bc34fb",
+     "channelName": "김준민1",
+     "channelImageUrl": "",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16631990,
+     "videoId": "ACABC049B8591814A8DD1D95C81052D44594",
+     "videoTitle": "운으로 게임을 하는 게 이렇게 재미있는 거였구나",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-12 21:44:12",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20261212_251/1797068420378kmwwk_JPEG/6NWOA2yT65_09.jpg",
+     "duration": 16544,
+     "readCount": 0,
+     "channelId": "685410fb308a80c80a354df10a843d94",
+     "publishDateAt": 1797079452407,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 4,
+     "tags": [],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "685410fb308a80c80a354df10a843d94",
+     "channelName": "나흐므레",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNjExMTdfMzkg/MDAxNzk0ODk5MzY0NzA4.-dR1lAeFJLaMYi6w7qf_R_YoyJ1-u_iE1Vk2_Hgvnpcg.668NhZTmEFPQtCSBjjHYKrJZhQfDOVgH3tgrUL408_Yg.PNG/image.png",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16619655,
+     "videoId": "C7D82AF48B1A6F733F79D96732A009E527A9",
+     "videoTitle": "에매도착! 롤체 광물런. 티어 떨어지면 게임이 재밌고 티어 올라가면 상금 타고 럭키 비키자너",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-12 07:09:29",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20261211_27/1797000314563xf11e_JPEG/lLm58YB4V6_02.jpg",
+     "duration": 34856,
+     "readCount": 0,
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "publishDateAt": 1797026969223,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 19,
+     "tags": [
+      "tft19오픈런"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "channelName": "치크펑",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNjExMjhfNjYg/MDAxNzk1ODU5MDgxNzM2.EN1ZW034SeRosRaInyE4-SrCdKx_D68Mh7YT8u-4hT8g.36JG9lTn0JTxM5ZcPaoxeyT5zl_8K2eDHX6kNEcg4CYg.GIF/image.gif",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16624864,
+     "videoId": "83B4A72B744AC961171A3E447E69D3CF19E3",
+     "videoTitle": "내가 잘하는 그 게임. 지금 시작합니다. 5시전까지 다이아가기",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-12 03:28:44",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20261212_163/1797013734850KaObx_JPEG/R1JW8wG4gj_09.jpg",
+     "duration": 32559,
+     "readCount": 672,
+     "channelId": "732f6f16d20991243ec3f2d7afed8821",
+     "publishDateAt": 1797013724360,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 24716,
+     "tags": [],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "732f6f16d20991243ec3f2d7afed8821",
+     "channelName": "0영듀0",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNTA1MDhfMTkx/MDAxNzQ2NjUxOTMwNTA5.0IZFiN74Bcxr09XsU0Cst2WBBavOK029uYyBhjbQ7Dgg.oo95MAim7eYDPtBAy_zzuoQFC8-Wxdu8NImMU_4y12Eg.PNG/IMG_0890.png",
+     "verifiedMark": true,
+     "verifiedMarkType": "PARTNER",
+     "officialChannel": false,
+     "activatedChannelBadgeIds": [
+      "chraksil_snowbros_5"
+     ]
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16614289,
+     "videoId": "E7D4115A4876C75F84F28BA325F733CBC248",
+     "videoTitle": "355점 시작! ) 절대 감정을 빼고 게임 하지마",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-11 18:10:33",
+     "thumbnailImageUrl": "https://livecloud-thumb.akamaized.net/chzzk/kr/live-rewind-image/record/62740381/represent/thumbnail/image_22689657_720_0.jpg",
+     "duration": 51731,
+     "readCount": 8,
+     "channelId": "a3d9b46964abec8e6e5dbeb993bc34fb",
+     "publishDateAt": 1796980233378,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 727,
+     "tags": [
+      "깅중밍",
+      "tft19오픈런"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "a3d9b46964abec8e6e5dbeb993bc34fb",
+     "channelName": "김준민1",
+     "channelImageUrl": "",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false,
+     "activatedChannelBadgeIds": []
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16598277,
+     "videoId": "D2C6269E66F404D5A3EB5BBE085B48293413",
+     "videoTitle": "2026년 12월 10일 1부 에매도착! 롤체 광물런. 티어 떨어지면 게임이 재밌고 티어 올라가면 상금 타고 럭키 비키자너",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-11 14:00:00",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20261210_138/1796894535791se61I_JPEG/ENdU3y6SRb_03.jpg",
+     "duration": 61199,
+     "readCount": 1,
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "publishDateAt": 1796965200072,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 48,
+     "tags": [
+      "tft19오픈런"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "channelName": "치크펑",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNjExMjhfNjYg/MDAxNzk1ODU5MDgxNzM2.EN1ZW034SeRosRaInyE4-SrCdKx_D68Mh7YT8u-4hT8g.36JG9lTn0JTxM5ZcPaoxeyT5zl_8K2eDHX6kNEcg4CYg.GIF/image.gif",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false
+    }
+   },
+   {
+    "video": {
+     "videoNo": 16610519,
+     "videoId": "FD9CB82794A1416B5C029B4AE236E28DA6E2",
+     "videoTitle": "에매도착! 롤체 광물런. 티어 떨어지면 게임이 재밌고 티어 올라가면 상금 타고 럭키 비키자너",
+     "videoType": "REPLAY",
+     "publishDate": "2026-12-11 13:59:59",
+     "thumbnailImageUrl": "https://video-phinf.pstatic.net/20261211_95/1796940671935YAmA8_JPEG/Jo6R21Ue4E_07.jpg",
+     "duration": 21599,
+     "readCount": 1,
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "publishDateAt": 1796965199177,
+     "adult": false,
+     "categoryType": "GAME",
+     "videoCategory": "Teamfight_Tactics",
+     "videoCategoryValue": "전략적 팀 전투",
+     "blindType": null,
+     "watchTimeline": null,
+     "paidProductId": null,
+     "livePv": 13,
+     "tags": [
+      "tft19오픈런"
+     ],
+     "tvAppViewingPolicyType": "ALLOWED"
+    },
+    "channel": {
+     "channelId": "67dc282fb237c10bec120dc817142133",
+     "channelName": "치크펑",
+     "channelImageUrl": "https://nng-phinf.pstatic.net/MjAyNjExMjhfNjYg/MDAxNzk1ODU5MDgxNzM2.EN1ZW034SeRosRaInyE4-SrCdKx_D68Mh7YT8u-4hT8g.36JG9lTn0JTxM5ZcPaoxeyT5zl_8K2eDHX6kNEcg4CYg.GIF/image.gif",
+     "verifiedMark": false,
+     "verifiedMarkType": null,
+     "officialChannel": false
+    }
+   }
+  ]
+ }
+}

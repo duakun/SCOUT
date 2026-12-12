@@ -67,6 +67,7 @@ jobs:
           mkdir -p _site/data
           cp index.html _site/
           cp data/bootstrap.js data/countries.js data/map_paths.js data/state.json data/history.json _site/data/
+          if [ -d assets ]; then cp -R assets _site/; fi
           touch _site/.nojekyll
           if [ -n "$SCOUT_YOUTUBE_API_KEY" ] && grep -rqF "$SCOUT_YOUTUBE_API_KEY" _site; then
             echo "The API key appeared in the site output; refusing to publish."

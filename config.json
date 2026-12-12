@@ -11,5 +11,11 @@
   "preferred_countries": ["US", "VN", "JP", "KR", "BR", "ID", "IN", "TH", "PH", "GB", "DE", "FR", "ES", "TR", "MX", "CA", "AU", "SA", "AE", "NG", "ZA", "EG", "AR", "CO", "PK", "BD", "MY", "SG", "TW", "PL"],
   "invidious_enabled": false,
   "invidious_instance": "",
-  "max_invidious_countries_per_run": 30
+  "max_invidious_countries_per_run": 30,
+  "max_videos": 1500,
+  "max_lives": 200,
+  "min_videos_per_platform": 150,
+  "min_lives_per_platform": 30,
+  "youtube_search_results_per_country": 20,
+  "sources": {"bilibili": true, "acfun": true, "chzzk": true, "chzzk_live": true, "soop": true, "huya": true, "douyu": true}
 }

@@ -2,145 +2,894 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="description" content="SCOUT Global Radar — personal, free, country-by-country gaming influence trend research.">
-<title>SCOUT / Global Gaming Radar</title>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#140A24">
+<meta name="description" content="SCOUT: bảng xếp hạng video game mobile casual, hyper casual, hybrid casual đang nổ nhất trên YouTube, Bilibili, AcFun, CHZZK, cùng các phòng live đông người xem.">
+<title>SCOUT · Video game casual đang nổ nhất</title>
 <style>
-:root{--bg:#080c14;--panel:#0e1725;--panel2:#111d2e;--panel3:#162338;--line:#263247;--line2:#202c3e;--text:#eef4ff;--muted:#899bb3;--dim:#61748e;--mint:#5ff3cf;--violet:#a88dff;--orange:#ffc38c;--red:#ff8898;--blue:#7eb6ff;--radius:16px;--shadow:0 14px 55px #0005}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1.55}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:3px}::selection{background:#1e776d;color:white}.app{display:flex;min-height:100vh}.sidebar{width:232px;flex:0 0 232px;position:sticky;top:0;height:100vh;padding:29px 17px;display:flex;flex-direction:column;background:linear-gradient(160deg,#0f1a2a,#0a0e18 78%);border-right:1px solid var(--line2);z-index:3}.brand{display:flex;gap:11px;align-items:center;padding:0 12px 30px}.logo{width:39px;height:39px;background:radial-gradient(circle at 66% 31%,#2f7f73,#123039 55%,#101c2c);border:1px solid #286d61;border-radius:12px;color:var(--mint);display:grid;place-items:center;position:relative}.logo:before,.logo:after{content:"";position:absolute;border:1px solid #73f7d77f;width:24px;height:24px;border-radius:50%}.logo:after{width:12px;height:12px;background:var(--mint);border:0;top:6px;right:5px}.brand b{font-size:17px;letter-spacing:3px}.brand small{display:block;font-size:8.5px;letter-spacing:1.2px;color:#768da3;font-weight:750;margin-top:2px}.nav-title{color:#65758d;font-size:10px;letter-spacing:1.6px;font-weight:800;padding:0 14px;margin:15px 0 11px}.nav{display:grid;gap:5px}.nav button{width:100%;border:1px solid transparent;background:transparent;color:#98abc4;padding:12px;display:flex;align-items:center;gap:12px;border-radius:11px;text-align:left;font-weight:650;font-size:12px}.nav button:hover{background:#1b2a3c}.nav button.active{background:#153039;color:var(--mint);border-color:#245b56}.nav svg{width:17px;height:17px}.nav span{margin-left:auto;background:#283449;color:#a9bfd7;border-radius:6px;padding:1px 7px;font-size:10px}.sidenav-bottom{margin-top:auto;border:1px solid #25483f;background:linear-gradient(140deg,#132a2a,#112032);padding:15px;border-radius:12px}.sidenav-bottom b{display:flex;align-items:center;gap:8px;color:#9be6ce;font-size:11px}.sidenav-bottom p{color:#88a29e;font-size:10px;line-height:1.7;margin:8px 0 0}.sidenav-bottom svg{width:16px;height:16px}.version{color:#55677d;font-size:10px;margin:18px 9px 0}.main{flex:1;min-width:0;padding:26px clamp(20px,3.2vw,54px) 70px;max-width:1790px;margin:0 auto}.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.crumb{display:flex;align-items:center;gap:9px;color:#7a8fa9;font-size:11px;font-weight:650}.crumb b{color:#e3eeff}.right-top{display:flex;align-items:center;gap:11px}.live-marker{font-size:10px;color:#98b1c6;display:flex;gap:8px;align-items:center}.pulse{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px #59ecd324}.avatar{width:35px;height:35px;background:#294056;border:1px solid #4d5d73;border-radius:11px;display:grid;place-items:center;color:#b3eadc;font-size:10px;font-weight:850}.hero{overflow:hidden;background:radial-gradient(ellipse at 76% 30%,#154f4c 0%,transparent 42%),linear-gradient(120deg,#14283a,#121e30 65%,#111b2b);border:1px solid #2b4a50;border-radius:19px;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:209px;padding:32px 37px}.hero:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 85px,#ffffff05 86px 87px);opacity:.45}.hero .intro{position:relative;z-index:1;max-width:700px}.eyebrow{color:var(--mint);font-size:10px;letter-spacing:2.2px;font-weight:850}.hero h1{font-size:clamp(30px,3.5vw,47px);letter-spacing:-1.3px;line-height:1.04;margin:12px 0}.hero h1 em{color:var(--mint);font-style:normal}.hero p{color:#aac0cd;max-width:680px;line-height:1.65;font-size:12px;margin:0}.orb{width:210px;height:160px;flex:none;display:grid;place-items:center;position:relative;opacity:.95}.orb i{position:absolute;border-radius:50%;border:1px solid #69f9d94f;width:68px;height:68px}.orb i:nth-child(2){width:123px;height:123px}.orb i:nth-child(3){width:180px;height:180px}.orb b{width:25px;height:25px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 10px #5cf3cf24,0 0 35px #5cf3cfad}.orb:before{content:"";position:absolute;width:85px;height:85px;background:conic-gradient(from 210deg,transparent 0 30%,#68f4d625 55%,transparent 56%);border-radius:50%;transform:rotate(-28deg)}.toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:23px;margin-bottom:15px}.section-title{display:flex;flex-direction:column;gap:3px}.section-title h2{font-size:18px;letter-spacing:-.4px;margin:0;line-height:1.3}.section-title p{font-size:11px;color:var(--muted);margin:0}.controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 13px;background:#17273a;color:#ceddec;border:1px solid #32465c;border-radius:10px;font-weight:750;font-size:11px;white-space:nowrap;transition:.18s}.btn:hover{background:#25364e;transform:translateY(-1px)}.btn.primary{background:var(--mint);border-color:var(--mint);color:#09251f}.btn.primary:hover{background:#83ffe2}.btn.small{padding:8px 10px;font-size:10px}.btn svg{width:15px;height:15px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 22px}.metric{background:linear-gradient(130deg,#111e30,#111827);border:1px solid #25354a;border-radius:15px;min-height:112px;padding:18px 19px;position:relative;overflow:hidden}.metric:after{position:absolute;content:"";width:75px;height:75px;right:-24px;bottom:-37px;background:radial-gradient(circle,#5cf3cf1c,transparent 70%)}.metric-label{color:#91a5bd;font-size:10px;font-weight:700}.metric-value{font-size:32px;letter-spacing:-1px;font-weight:800;line-height:1.2;margin-top:10px}.metric-note{color:#5ddaba;font-size:10px;margin-top:5px}.metric .purple{color:#a48aff}.metric .orange{color:#ffbc83}.grid-overview{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(265px,.85fr);gap:16px}.panel{background:linear-gradient(135deg,#121e30,#111928);border:1px solid #26374c;border-radius:15px;min-width:0;overflow:hidden}.panel-heading{padding:19px 21px 11px;display:flex;align-items:start;justify-content:space-between;gap:12px}.panel-heading h3{font-size:14px;margin:0;letter-spacing:-.1px}.panel-heading p{font-size:10px;color:#7f93ad;margin:4px 0 0}.tag{padding:4px 8px;border-radius:6px;background:#253349;color:#bdcbe0;font-size:9px;letter-spacing:.5px;font-weight:800;white-space:nowrap}.tag.mint{background:#164239;color:#78e3c9}.tag.warning{background:#412f27;color:#ffc38c}.tag.violet{background:#372c50;color:#c5b7ff}.map{width:100%;aspect-ratio:2.12/1;display:block;max-height:366px;padding:0 16px 2px;overflow:visible}.map .country{fill:#263447;stroke:#121e2e;stroke-width:.6;cursor:pointer;transition:fill .18s,stroke .18s}.map .country:hover{fill:#518578!important;stroke:#b0ffeb;stroke-width:1.2}.map .country.signal{fill:#406878}.map .country.video{fill:#30947f}.map .country.selected{fill:#76f6d8!important;stroke:#ffffff;stroke-width:1.5}.map .country-dot{fill:#334b5b;cursor:pointer}.map .gridline{stroke:#33475a;stroke-width:.5;opacity:.5;stroke-dasharray:3 6}.map-legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:2px 22px 17px;color:#8ea0b6;font-size:10px}.dot{width:8px;height:8px;border-radius:3px;display:inline-block;margin-right:6px}.map-bottom{font-size:10px;color:#738ba3;padding:0 22px 17px}.rank-list{padding:3px 17px 17px;max-height:385px;overflow:auto}.rank-row{border-radius:9px;padding:10px 8px;display:flex;align-items:center;gap:9px;width:100%;border:0;background:transparent;color:#d8e6fa;text-align:left}.rank-row:hover{background:#1c2d40}.rank-row .index{font-size:11px;color:#6b7e97;min-width:19px;font-weight:750}.rank-row .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}.rank-row .counter{font-size:10px;color:#8da4ba;white-space:nowrap}.barwrap{width:55px;height:5px;background:#21344b;border-radius:10px;overflow:hidden;flex:none}.barwrap i{height:100%;display:block;border-radius:9px;background:var(--mint)}.strip{display:flex;gap:12px;flex-wrap:wrap;margin:17px 0 0}.strip>div{display:flex;gap:9px;align-items:center;border:1px solid #2c3c52;background:#111b2a;border-radius:9px;padding:9px 12px;color:#8fa5bd;font-size:10px}.strip strong{color:#dbecff}.strip .status-ok{color:var(--mint)}.grid-research{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:20px;margin-top:26px}.searchbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}.filter-input,.filter-select{height:38px;background:#121d2d;color:#e4edfb;border:1px solid #2b3d51;border-radius:9px;padding:0 11px;font-size:11px;min-width:0}.filter-input::placeholder{color:#748aa1}.filter-input{flex:1;min-width:160px}.filter-select{max-width:190px}.toggle{display:inline-flex;gap:7px;align-items:center;color:#9db0c7;font-size:11px;cursor:pointer}.toggle input{accent-color:#5cf3cf}.video-grid{display:grid;gap:12px}.video-card{display:flex;gap:0;overflow:hidden;min-height:166px;border:1px solid #29394e;border-radius:13px;background:#121e30}.video-card:hover{border-color:#417968}.video-thumb{position:relative;width:192px;min-height:165px;flex:0 0 192px;background:linear-gradient(120deg,#254660,#343051);overflow:hidden}.video-thumb img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}.video-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060c16a8,transparent 60%);pointer-events:none}.video-thumb .length{position:absolute;bottom:9px;right:9px;padding:4px 5px;background:#02060bc0;border-radius:5px;color:white;font-size:10px;z-index:1}.video-thumb .sourcechip{position:absolute;top:9px;left:9px;background:#13372fdb;border:1px solid #397d69;border-radius:5px;padding:4px 7px;font-size:9px;letter-spacing:.4px;font-weight:850;color:#89f2d7;z-index:1}.video-content{padding:15px 17px;min-width:0;flex:1}.video-over{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}.tiny{font-size:9px;color:#94a7bc;font-weight:700;letter-spacing:.45px}.video-content h3{font-size:13px;line-height:1.4;margin:0 0 9px;font-weight:750;letter-spacing:-.1px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.video-content h3 a:hover{color:var(--mint)}.video-info{display:flex;gap:10px;flex-wrap:wrap;color:#8197af;font-size:10px}.video-info strong{color:#bed6e5}.market-badges{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.market-badges button{border:1px solid #334657;background:#23374a;border-radius:6px;padding:4px 6px;color:#c5d7e8;font-size:9px;font-weight:800}.market-badges button:hover{color:#6df5d4}.video-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.video-actions{display:flex;gap:6px}.iconbtn{border:1px solid #32475a;background:#19293b;color:#b7cde1;border-radius:8px;height:31px;padding:0 9px;display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700}.iconbtn:hover,.iconbtn.saved{color:var(--mint);border-color:#377c69}.score{color:#dbe8f5;font-size:11px;font-weight:800}.score b{color:var(--mint);font-size:18px}.side-mini{display:grid;gap:14px}.notice{border:1px solid #354759;border-radius:11px;background:#111f2d;padding:15px;color:#a1b4ca;font-size:11px;line-height:1.65}.notice h4{margin:0 0 6px;color:#e3ebf7;font-size:12px}.notice p{margin:0}.small-label{color:var(--mint);font-size:10px;letter-spacing:.6px;font-weight:850}.empty{border:1px dashed #375067;border-radius:13px;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:25px;background:radial-gradient(circle at center,#142838,transparent 68%)}.empty b{font-size:14px}.empty p{margin:0;max-width:420px;font-size:11px;color:#8aa1b9}.empty svg{color:#6bbaa9;width:32px;height:32px}.signal-list{display:grid;gap:10px}.signal-card{padding:17px;border:1px solid #2a3c50;border-radius:13px;background:linear-gradient(140deg,#131f30,#131a2b)}.signal-card h3{font-size:14px;margin:7px 0 7px}.signal-card p{font-size:10px;color:#8ea5bb;margin:0 0 10px;line-height:1.5}.signal-meta{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.signal-meta .tag{border:1px solid #385067}.card-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.market-table{width:100%;border-collapse:collapse;font-size:11px}.market-table th{text-align:left;color:#889bb4;font-size:10px;letter-spacing:.5px;font-weight:700;border-bottom:1px solid #2b3a4d;padding:12px}.market-table td{border-bottom:1px solid #202e41;padding:12px;color:#bdcce0}.market-table tbody tr{cursor:pointer}.market-table tbody tr:hover{background:#19283a}.market-table strong{color:#e8f2ff}.market-table .status{border-radius:6px;padding:3px 7px;background:#202f44;font-size:9px;color:#99aec6;white-space:nowrap}.market-table .status.ok{background:#164439;color:#83efd1}.market-table .status.error{background:#462c31;color:#f4a1a6}.tablewrap{overflow:auto;max-height:540px}.overview-top{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:16px}.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:16px}.help-card{border:1px solid #2b3b50;border-radius:13px;background:#111d2e;padding:19px}.help-card h3{font-size:13px;margin:0 0 9px}.help-card p{font-size:11px;color:#96acc2;line-height:1.7;margin:0}.help-card code{background:#1b2b3c;color:#9ce7d8;border-radius:5px;padding:2px 4px;font-size:11px;word-break:break-all}.help-card a{color:var(--mint);text-decoration:underline}.help-card li{margin:8px 0;color:#a8b9cb}.setting-badges{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.source-log{max-height:220px;overflow:auto;font-size:10px;color:#8fb0c6}.source-log div{border-bottom:1px solid #24354a;padding:7px 4px}.badge-count{display:inline-block;color:#a5ebd7;font-size:11px;font-weight:750;background:#15372e;padding:4px 7px;border-radius:6px}.hidden{display:none!important}.modal{position:fixed;inset:0;display:none;place-items:center;background:#030811cf;backdrop-filter:blur(7px);z-index:10;padding:20px}.modal.show{display:grid}.modal-body{width:min(680px,95vw);max-height:90vh;overflow:auto;background:#142235;border:1px solid #426276;border-radius:17px;box-shadow:var(--shadow);padding:24px}.modal h2{font-size:20px;margin:0 0 10px}.modal p{font-size:11px;color:#9db5c9}.modal-content{white-space:pre-wrap;background:#0e1928;color:#d8eaf4;border:1px solid #2d4256;border-radius:11px;padding:17px;max-height:52vh;overflow:auto;font-size:12px}.modal-actions{display:flex;justify-content:end;gap:9px;margin-top:14px}.toast{position:fixed;bottom:24px;right:22px;max-width:420px;color:#cbffea;background:#163a35;border:1px solid #397763;border-radius:11px;padding:13px 17px;box-shadow:var(--shadow);font-size:12px;font-weight:680;z-index:15;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.toast.error{color:#ffd4d9;background:#432831;border-color:#7b414b}.footer{color:#62758b;font-size:10px;line-height:1.8;margin-top:30px;padding-top:18px;border-top:1px solid #212f43}.pagination{display:flex;gap:8px;align-items:center;margin-top:14px;color:#91a4ba;font-size:11px}.pagination button{padding:7px 11px;border-radius:7px;background:#1c2a3b;border:1px solid #304154;color:#d1e0ed}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-@media(max-width:1180px){.grid-research{grid-template-columns:1fr}.side-mini{grid-template-columns:1fr 1fr}.grid-overview{grid-template-columns:1fr}.rank-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none}.overview-top{grid-template-columns:1fr}}@media(max-width:800px){.sidebar{width:74px;flex-basis:74px;padding:24px 10px}.brand{padding:0 7px 30px}.brand>div:last-child,.nav-title,.nav button .nav-label,.nav button span,.sidenav-bottom,.version{display:none}.nav button{justify-content:center;padding:13px}.main{padding:19px 17px 45px}.hero{padding:25px}.orb{display:none}.metrics{grid-template-columns:1fr 1fr}.side-mini,.help-grid,.two-cols{grid-template-columns:1fr}.video-thumb{width:150px;flex-basis:150px}.video-info{gap:6px}.right-top .live-marker{display:none}}@media(max-width:530px){.sidebar{width:0;display:none}.main{padding:15px 12px 40px}.header{margin-bottom:16px}.hero h1{font-size:31px}.hero{min-height:190px}.metrics{gap:8px}.metric{min-height:105px;padding:15px}.metric-value{font-size:27px}.video-card{flex-direction:column}.video-thumb{width:100%;height:176px;flex:none;min-height:176px}.toolbar{align-items:start}.rank-list{grid-template-columns:1fr}.map{aspect-ratio:2/1;padding:0}.map-legend{gap:9px}.controls{width:100%}.filter-select{max-width:100%}}
+:root{
+ --night:#140A24;--deck:#1E1233;--deck-2:#281A42;--well:#100720;--ink:#1A0B2E;
+ --rim:rgba(255,255,255,.09);--rim-2:rgba(255,255,255,.18);
+ --chalk:#F7F2FF;--chalk-2:#D3C8E8;--chalk-3:#A99BC6;--chalk-4:#7D7098;
+ --lime:#C6FF3D;--bubble:#FF4FA3;--grape:#9B7BFF;--sky:#4CC9F0;--sun:#FFD23F;
+ --yt:#F25546;--bili:#2FA3DB;--acfun:#D08A10;--chzzk:#20B585;--soop:#6F7CFF;--huya:#E0A500;--douyu:#F0682A;
+ --display:"Avenir Next Condensed","Futura","Bahnschrift","Roboto Condensed","Arial Narrow",Impact,system-ui,sans-serif;
+ --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+ --r-card:20px;--r-row:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--chalk);font:400 15px/1.5 var(--body);min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:6px}
+::selection{background:var(--bubble);color:#fff}
+img{display:block}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--lime);color:var(--ink);padding:10px 14px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+[hidden]{display:none!important}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;padding-right:8px}
+.logo svg{width:36px;height:36px}
+.logo b{font:900 26px/1 var(--display);font-stretch:condensed;letter-spacing:.02em}
+.tabs{display:flex;gap:4px;background:var(--deck);border:1px solid var(--rim);padding:4px;border-radius:999px}
+.tabs a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;font-weight:700;color:var(--chalk-2)}
+.tabs a:hover{color:var(--chalk);background:var(--deck-2)}
+.tabs a[aria-current=page]{background:var(--lime);color:var(--ink)}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--bubble);box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+.tabs a[aria-current=page] .livedot{background:var(--ink);box-shadow:none}
+.more{position:relative}
+.more summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--chalk-2);font-weight:600;cursor:pointer;border:1px solid transparent}
+.more summary::-webkit-details-marker{display:none}
+.more summary:hover,.more[open] summary,.more.here summary{background:var(--deck);border-color:var(--rim);color:var(--chalk)}
+.more summary svg{width:14px;height:14px;transition:transform .15s}
+.more[open] summary svg{transform:rotate(180deg)}
+.more nav{position:absolute;z-index:30;top:calc(100% + 6px);left:0;min-width:230px;background:var(--deck-2);border:1px solid var(--rim-2);border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:grid}
+.more nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--chalk-2);font-weight:600}
+.more nav a:hover{background:rgba(255,255,255,.06);color:var(--chalk)}
+.more nav a[aria-current=page]{color:var(--lime)}
+.actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rim-2);background:transparent;color:var(--chalk);font-weight:700;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--deck-2)}
+.btn.go{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.go:hover{background:#d8ff74}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn svg{width:16px;height:16px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 78% 40%,#2A1450 0%,var(--night) 62%);min-height:430px;display:flex;align-items:center;isolation:isolate}
+.splash{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero-copy{position:relative;z-index:2;padding-top:36px;padding-bottom:64px;width:100%}
+.hero-copy>*{max-width:600px}
+.hero-copy>h1{max-width:none}
+.hero h1{margin:0;font:900 clamp(46px,7.4vw,98px)/.86 var(--display);font-stretch:condensed;text-transform:uppercase;letter-spacing:-.01em;color:var(--chalk);text-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--bubble)}
+.hero h1 span{display:block}
+@media (min-width:761px){.hero h1{font-size:clamp(46px,5.8vw,86px)}.hero h1 span{white-space:nowrap}}
+.hero-sub{margin:22px 0 0;color:var(--chalk-2);font-size:16px;max-width:470px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px;color:var(--chalk-2);font-size:14px}
+.stamp{display:inline-flex;align-items:center;gap:8px;background:var(--ink);border:1px solid var(--rim-2);border-radius:999px;padding:6px 12px;font-weight:600}
+.stamp i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.stamp.old i{background:var(--sun)}
+.health{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.src{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:rgba(16,7,32,.72);border:1px solid var(--rim);font-size:13px;color:var(--chalk-2);cursor:default}
+.src i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.src b{font-weight:600;color:var(--chalk-3)}
+.src.down{opacity:.5;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.4)}
+.src.down i{background:transparent;border:1.5px solid var(--chalk-3)}
+.mascots{position:absolute;z-index:1;right:max(0px,calc((100vw - 1360px)/2));top:0;bottom:0;width:min(640px,54%);pointer-events:none}
+.mascot{position:absolute;overflow:visible;filter:drop-shadow(0 10px 0 rgba(10,3,22,.45))}
+.mascot.capy{width:38%;right:22%;bottom:12%}
+.mascot.jelly{width:27%;right:52%;top:10%}
+.mascot.bean{width:28%;right:58%;bottom:16%}
+.mascot.bolt{width:22%;right:4%;top:8%}
+.mascot.cube{width:24%;right:2%;bottom:20%}
+@media (prefers-reduced-motion:no-preference){
+ .mascot{animation:bob 3.2s ease-in-out infinite}
+ .mascot.jelly{animation-duration:2.6s;animation-delay:-.6s}
+ .mascot.bean{animation-name:hop;animation-duration:.9s}
+ .mascot.bolt{animation-duration:3.8s;animation-delay:-1.4s}
+ .mascot.cube{animation-duration:3s;animation-delay:-2s}
+ .eye{animation:blink 4.6s infinite}
+ .mascot.jelly .eye{animation-delay:-1.1s}.mascot.bolt .eye{animation-delay:-2.7s}.mascot.cube .eye{animation-delay:-3.6s}.mascot.bean .eye{animation-delay:-.4s}
+ .onair::before{animation:pulse 1.6s ease-in-out infinite}
+}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+@keyframes hop{50%{transform:translateY(-6px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes pulse{50%{opacity:.35}}
+.torn{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;z-index:3;display:block}
+
+/* filter bar */
+.filterbar{position:sticky;top:0;z-index:20;background:rgba(20,10,36,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rim)}
+.filterbar .wrap{display:flex;flex-direction:column;gap:0;padding-top:10px;padding-bottom:10px}
+.filter-toggle{display:none}
+.filters{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.fgroup{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.flabel{font-size:13px;color:var(--chalk-3);font-weight:600;margin-right:2px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:1}
+.chip input:disabled{cursor:not-allowed}
+.chip span{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:999px;background:var(--well);border:1px solid var(--rim);color:var(--chalk-2);font-weight:600;font-size:14px;white-space:nowrap}
+.chip:hover input:not(:disabled):not(:checked)+span{border-color:var(--rim-2);color:var(--chalk)}
+.chip input:checked+span{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.chip input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.chip input:disabled+span{opacity:.42;text-decoration:line-through}
+.chip .pdot{width:9px;height:9px;border-radius:50%;flex:none}
+.chip small{font-size:12px;opacity:.75;font-variant-numeric:tabular-nums}
+.switch span::before{content:"";width:28px;height:16px;border-radius:999px;background:var(--chalk-4);box-shadow:inset -12px 0 0 2px var(--chalk-4),inset -12px 0 0 6px var(--chalk-2);flex:none}
+.switch input:checked+span::before{background:var(--ink);box-shadow:inset 12px 0 0 2px var(--ink),inset 12px 0 0 6px var(--lime)}
+.fnote{font-size:13px;color:var(--chalk-3);margin:8px 0 0}
+@media (pointer:coarse){.chip span{min-height:44px}}
+
+/* sections */
+.sec{padding-top:34px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-head h2,.page-head h1{margin:0;font:800 clamp(28px,3.2vw,38px)/1 var(--display);font-stretch:condensed;letter-spacing:-.01em}
+.sec-head p,.page-head p{margin:6px 0 0;color:var(--chalk-3);font-size:14px}
+.page-head{padding:30px 0 18px}
+.page-head p{max-width:720px}
+
+/* thumbnails */
+.thumb{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--well);flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.broken{background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 10px,transparent 10px 20px),linear-gradient(135deg,var(--pc,#3a2b5c),var(--deck-2))}
+.thumb.broken::after{content:attr(data-fallback);position:absolute;inset:0;display:grid;place-items:center;font:800 15px/1 var(--display);font-stretch:condensed;color:rgba(255,255,255,.85);letter-spacing:.04em}
+.pbadge{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(16,7,32,.82);border:1px solid var(--rim-2);font-size:12px;font-weight:700;color:var(--chalk);white-space:nowrap}
+.pbadge i{width:8px;height:8px;border-radius:50%;background:var(--pc)}
+.tshort{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:var(--sun);color:var(--ink);font-size:12px;font-weight:800}
+.region{font-size:13px;color:var(--chalk-3)}
+
+/* podium */
+.podium{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1.42fr 1fr 1fr;gap:16px;align-items:start}
+.pod a{display:flex;flex-direction:column;height:100%;background:var(--deck);border:1px solid var(--rim);border-radius:var(--r-card);padding:10px;position:relative}
+.pod a:hover{border-color:var(--rim-2);background:var(--deck-2)}
+.pod .thumb{border-radius:14px}
+.pod .ttags{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:2}
+.pod-media{position:relative}
+.region-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:rgba(16,7,32,.82);border:1px solid var(--rim-2);font-size:12px;font-weight:600;color:var(--chalk-2)}
+.medal{position:absolute;left:14px;bottom:-26px;z-index:2;font:900 74px/1 var(--display);font-stretch:condensed;color:var(--mc);text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),6px 6px 0 rgba(10,3,22,.6)}
+.pod-1{--mc:var(--lime)}.pod-2{--mc:var(--bubble)}.pod-3{--mc:var(--sky)}
+.pod-1 .medal{font-size:96px;bottom:-34px}
+.crown{position:absolute;left:-6px;top:-20px;width:44px;transform:rotate(-14deg)}
+.pod-body{padding:34px 8px 6px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pod-1 .pod-body{padding-top:44px}
+.pod h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.pod-1 h3{font-size:21px}
+.clamp2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.pod-meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--chalk-2);font-size:14px}
+.pod-meta .creator{font-weight:600}
+.pod-stats{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pod-stats b{font:900 34px/1 var(--display);font-stretch:condensed;color:var(--chalk);font-variant-numeric:tabular-nums}
+.pod-1 .pod-stats b{font-size:44px;color:var(--lime)}
+.pod-stats span{color:var(--chalk-3);font-size:13px}
+.pod-stats .ago{margin-left:auto}
+
+/* rows */
+.rows{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.row a{display:grid;grid-template-columns:48px 136px minmax(0,1fr) 128px;align-items:center;gap:16px;padding:8px 16px 8px 8px;background:var(--deck);border:1px solid var(--rim);border-radius:var(--r-row)}
+.row a:hover{border-color:var(--rim-2);background:var(--deck-2)}
+.rk{font:900 34px/1 var(--display);font-stretch:condensed;color:var(--chalk-3);text-align:center;font-variant-numeric:tabular-nums}
+.row .thumb{border-radius:9px}
+.row h3{margin:0 0 5px;font-size:15px;line-height:1.35;font-weight:650}
+.row-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--chalk-3)}
+.row-meta .pbadge{background:transparent;border:0;padding:0;color:var(--chalk-2)}
+.row-views{text-align:right}
+.row-views b{display:block;font:800 24px/1 var(--display);font-stretch:condensed;font-variant-numeric:tabular-nums}
+.row-views small{color:var(--chalk-3);font-size:12px}
+.meter{grid-column:3/5;height:8px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:-6px}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--lime)}
+.row.extra .meter i{background:#8FB72E}
+.morebar{display:flex;justify-content:center;margin-top:16px}
+.morebar .btn{min-width:220px}
+
+/* empty */
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 20px;border:2px dashed var(--rim-2);border-radius:var(--r-card)}
+.empty .mascot{position:static;width:96px;height:96px;filter:none}
+.empty b{font:800 24px/1.1 var(--display);font-stretch:condensed}
+.empty p{margin:0;color:var(--chalk-2);max-width:520px}
+.relax{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:4px}
+
+/* charts */
+.charts{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--deck);border:1px solid var(--rim);border-radius:var(--r-card);padding:20px;min-width:0}
+.card h3{margin:0;font:800 22px/1.1 var(--display);font-stretch:condensed}
+.card .sub{margin:4px 0 14px;color:var(--chalk-3);font-size:13px}
+.area{height:240px;position:relative}
+.area svg{display:block;width:100%;height:100%;overflow:visible}
+.area svg:focus-visible{outline:3px solid var(--sky)}
+.axis text{fill:var(--chalk-3);font-size:11px;font-variant-numeric:tabular-nums}
+.axis line{stroke:rgba(255,255,255,.07)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--rim);background:var(--well);color:var(--chalk-2);font-size:13px;font-weight:600}
+.legend button i{width:10px;height:10px;border-radius:3px;background:var(--pc)}
+.legend button[aria-pressed=false]{opacity:.5}
+.legend button[aria-pressed=false] i{background:transparent;border:1.5px solid var(--pc)}
+@media (pointer:coarse){.legend button{min-height:44px}}
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;gap:6px;border-radius:8px}
+.bar-top{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.bar-top span{display:inline-flex;align-items:center;gap:7px;color:var(--chalk-2);font-weight:600}
+.bar-top span i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.bar-top b{font-variant-numeric:tabular-nums}
+.bar-track{height:16px;border-radius:999px;background:rgba(255,255,255,.05);overflow:hidden}
+.bar-track i{display:block;height:100%;border-radius:999px;min-width:16px}
+.bar-foot{margin-top:14px;font-size:13px;color:var(--chalk-3)}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{width:190px;height:190px;position:relative}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.donut circle.seg{cursor:pointer;transition:stroke-width .15s}
+.donut circle.seg:hover,.donut circle.seg.on{stroke-width:30}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.donut-center b{font:900 44px/1 var(--display);font-stretch:condensed;font-variant-numeric:tabular-nums}
+.donut-center span{font-size:13px;color:var(--chalk-2);max-width:110px}
+.dlegend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:100%}
+.dlegend li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--chalk-2)}
+.dlegend li i{width:10px;height:10px;border-radius:3px;background:var(--pc);flex:none}
+.dlegend li b{margin-left:auto;color:var(--chalk);font-variant-numeric:tabular-nums}
+.tip{position:fixed;left:0;top:0;z-index:60;pointer-events:none;background:#0C0518;border:1px solid var(--rim-2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--chalk);box-shadow:0 12px 34px rgba(0,0,0,.5);max-width:280px}
+.tip .tr{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tip .tr span{display:inline-flex;align-items:center;gap:6px;color:var(--chalk-2)}
+.tip .tr i{width:8px;height:8px;border-radius:2px;background:var(--pc)}
+.tip b{font-variant-numeric:tabular-nums}
+.tip .th{font-weight:700;margin-bottom:4px}
+
+/* live */
+.live-head{position:relative;overflow:hidden;padding:34px 0 46px;background:radial-gradient(90% 120% at 90% 0%,#3A0F3C 0%,var(--night) 60%)}
+.live-head h1{margin:0;font:900 clamp(40px,5.6vw,74px)/1 var(--display);font-stretch:condensed;text-transform:uppercase;text-shadow:4px 4px 0 var(--ink),7px 7px 0 var(--grape);max-width:760px}
+.live-head p{margin:14px 0 0;color:var(--chalk-2)}
+.live-head .mascot{position:absolute;width:150px;right:6%;top:18px}
+.live-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lv a{display:flex;flex-direction:column;gap:10px;height:100%;background:var(--deck);border:1px solid var(--rim);border-radius:18px;padding:8px}
+.lv a:hover{border-color:var(--rim-2);background:var(--deck-2)}
+.onair{position:absolute;top:8px;left:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;background:var(--bubble);color:var(--ink);font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px;letter-spacing:.04em}
+.onair::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.watch{position:absolute;right:8px;bottom:8px;z-index:2;background:rgba(12,5,24,.86);border-radius:999px;padding:3px 9px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.watch.heat{color:var(--sun)}
+.lv-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:0 6px 6px}
+.lv-rank{grid-row:span 2;font:900 30px/1 var(--display);font-stretch:condensed;color:var(--chalk-3);font-variant-numeric:tabular-nums}
+.lv-1 .lv-rank{color:var(--lime)}.lv-2 .lv-rank{color:var(--bubble)}.lv-3 .lv-rank{color:var(--sky)}
+.lv h3{margin:0;font-size:15px;line-height:1.35;font-weight:650}
+.lv-meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--chalk-3)}
+.lv-meta .pbadge{background:transparent;border:0;padding:0;color:var(--chalk-2)}
+
+/* secondary views */
+.panel{background:var(--deck);border:1px solid var(--rim);border-radius:var(--r-card);min-width:0;overflow:hidden}
+.panel-heading{padding:18px 20px 10px;display:flex;align-items:start;justify-content:space-between;gap:12px}
+.panel-heading h3{font:800 20px/1.1 var(--display);font-stretch:condensed;margin:0}
+.panel-heading p{font-size:13px;color:var(--chalk-3);margin:4px 0 0}
+.tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:var(--deck-2);color:var(--chalk-2);font-size:12px;font-weight:700;white-space:nowrap}
+.tag.ok{background:rgba(198,255,61,.14);color:var(--lime)}
+.tag.bad{background:rgba(255,79,163,.16);color:#FF9ACB}
+.tag.violet{background:rgba(155,123,255,.18);color:#C9B8FF}
+.grid-markets{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px}
+.map{width:100%;aspect-ratio:2.12/1;display:block;max-height:420px;padding:0 12px 6px}
+.map .country{fill:#2E2148;stroke:var(--night);stroke-width:.6;cursor:pointer;transition:fill .15s}
+.map .country:hover{fill:#6B55A8}
+.map .country.signal{fill:#5A3F8F}
+.map .country.video{fill:#8FB72E}
+.map .country.selected{fill:var(--lime)!important;stroke:#fff;stroke-width:1.4}
+.map .gridline{stroke:rgba(255,255,255,.06);stroke-dasharray:3 6}
+.map-legend{display:flex;gap:14px;flex-wrap:wrap;padding:2px 20px 16px;color:var(--chalk-3);font-size:13px}
+.dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:6px}
+.rank-list{padding:2px 12px 14px;max-height:440px;overflow:auto}
+.rank-row{border-radius:10px;padding:0 8px;min-height:44px;display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--chalk);text-align:left}
+.rank-row:hover{background:var(--deck-2)}
+.rank-row .index{font-size:13px;color:var(--chalk-3);min-width:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.rank-row .name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.rank-row .counter{font-size:12px;color:var(--chalk-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.barwrap{width:56px;height:6px;background:rgba(255,255,255,.07);border-radius:9px;overflow:hidden;flex:none}
+.barwrap i{height:100%;display:block;border-radius:9px;background:var(--lime)}
+.searchbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filter-input,.filter-select{min-height:44px;background:var(--well);color:var(--chalk);border:1px solid var(--rim-2);border-radius:12px;padding:0 12px;font-size:14px;min-width:0}
+.filter-input::placeholder{color:var(--chalk-3)}
+.filter-input{flex:1;min-width:200px}
+.filter-select{max-width:220px}
+.market-table{width:100%;border-collapse:collapse;font-size:14px}
+.market-table th{text-align:left;color:var(--chalk-3);font-size:13px;font-weight:600;border-bottom:1px solid var(--rim);padding:12px;position:sticky;top:0;background:var(--deck)}
+.market-table td{border-bottom:1px solid var(--rim);padding:11px 12px;color:var(--chalk-2);vertical-align:top}
+.market-table tbody tr[data-country]{cursor:pointer}
+.market-table tbody tr:hover{background:var(--deck-2)}
+.market-table strong{color:var(--chalk)}
+.tablewrap{overflow:auto;max-height:560px}
+.signal-list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.signal-card{padding:18px;border:1px solid var(--rim);border-radius:var(--r-row);background:var(--deck)}
+.signal-card h3{font-size:18px;margin:8px 0}
+.signal-card p{font-size:13px;color:var(--chalk-3);margin:0 0 12px}
+.card-group{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.signal-meta{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--chalk-3)}
+.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.help-card{border:1px solid var(--rim);border-radius:var(--r-row);background:var(--deck);padding:18px}
+.help-card h3{font-size:16px;margin:0 0 8px}
+.help-card p,.help-card li{font-size:14px;color:var(--chalk-2);margin:0}
+.help-card ul{margin:8px 0 0;padding-left:18px}
+.help-card code{background:var(--well);color:var(--lime);border-radius:5px;padding:1px 5px;font-size:13px}
+.help-card a{color:var(--lime);text-decoration:underline}
+.help-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.source-log{max-height:260px;overflow:auto;font-size:13px;color:var(--chalk-2)}
+.source-log div{border-bottom:1px solid var(--rim);padding:7px 2px}
+.mv-list{list-style:none;margin:0;padding:0 12px 14px;display:grid;gap:6px}
+.mv-list a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:10px}
+.mv-list a:hover{background:var(--deck-2)}
+.mv-list .thumb{border-radius:7px}
+.mv-list b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.mv-list span{font-size:12px;color:var(--chalk-3)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+@media (pointer:coarse){.btn.small{min-height:44px}}
+
+.footer{color:var(--chalk-3);font-size:13px;margin-top:56px;padding-top:20px;padding-bottom:40px;border-top:1px solid var(--rim)}
+.toast{position:fixed;bottom:22px;right:22px;max-width:420px;color:var(--ink);background:var(--lime);border-radius:14px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px;font-weight:700;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.toast.error{background:var(--bubble);color:var(--ink)}
+
+@media (max-width:1180px){
+ .charts{grid-template-columns:1fr 1fr}.charts .card:first-child{grid-column:1/-1}
+ .grid-markets{grid-template-columns:1fr}
+}
+@media (max-width:980px){
+ .podium{grid-template-columns:1fr 1fr}.pod-1{grid-column:1/-1}
+ .mascots{width:52%}
+}
+@media (max-width:760px){
+ .topbar{gap:8px}
+ .actions{margin-left:0}
+ .hero{min-height:0;align-items:flex-start}
+ .hero-copy{padding-top:150px;padding-bottom:56px}
+ .mascots{left:0;right:0;width:auto;height:170px;bottom:auto}
+ .mascot.capy{width:118px;right:8px;bottom:auto;top:24px}
+ .mascot.jelly{width:86px;right:auto;left:8px;top:40px}
+ .mascot.bean{width:84px;right:auto;left:30%;bottom:auto;top:58px}
+ .mascot.bolt{width:66px;right:auto;left:56%;top:12px}
+ .mascot.cube{display:none}
+ .splash{height:250px;bottom:auto}
+ .filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;background:var(--deck);border:1px solid var(--rim-2);border-radius:14px;padding:0 14px;font-weight:700;text-align:left}
+ .filter-toggle b{flex:none}
+ .filter-toggle span{font-weight:500;color:var(--chalk-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .filters.collapsible{display:none}
+ .filters.collapsible.open{display:flex;padding-top:12px;max-height:68vh;overflow:auto}
+ .filters{gap:12px}
+ .fgroup{width:100%}
+ .flabel{width:100%}
+ .row a{grid-template-columns:34px 104px minmax(0,1fr);gap:10px;padding-right:12px}
+ .rk{font-size:26px}
+ .row-views{grid-column:3;text-align:left;display:flex;align-items:baseline;gap:6px}
+ .row-views b{display:inline;font-size:20px}
+ .row h3{font-size:14px}
+ .meter{grid-column:1/-1;margin:0 4px 2px}
+ .row-meta .region,.row-meta .ago{display:none}
+ .charts{grid-template-columns:1fr}
+ .two-cols,.help-grid{grid-template-columns:1fr}
+ .live-head .mascot{width:96px;right:10px;top:10px}
+ .live-head{padding-top:110px}
+}
+@media (max-width:520px){
+ .podium{gap:10px}
+ .pod-2 .medal,.pod-3 .medal{font-size:56px;bottom:-20px}
+ .pod-2 h3,.pod-3 h3{font-size:14px}
+ .pod-2 .pod-body,.pod-3 .pod-body{padding:26px 2px 2px}
+ .pod-2 .pod-stats b,.pod-3 .pod-stats b{font-size:26px}
+ .pod-2 .pod-meta,.pod-3 .pod-meta{font-size:12px}
+ .pod-2 .pod-stats .ago,.pod-3 .pod-stats .ago,.pod-2 .pod-stats span,.pod-3 .pod-stats span{display:none}
+ .pod-2 .region-chip,.pod-3 .region-chip{display:none}
+ .pod a{padding:6px}
+ .tabs a{padding:0 14px}
+ .logo b{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
- <aside class="sidebar">
-  <div class="brand"><div class="logo">◉</div><div><b>SCOUT</b><small>GLOBAL TREND RADAR</small></div></div>
-  <div class="nav-title">WORKSPACE</div>
-  <nav class="nav">
-   <button data-view="overview" class="active"><span class="nav-label">◉&nbsp; Tổng quan toàn cầu</span></button>
-   <button data-view="videos"><span class="nav-label">▣&nbsp; Video Radar</span><span id="sideVideoCount">0</span></button>
-   <button data-view="countries"><span class="nav-label">◎&nbsp; Quốc gia</span><span id="sideCountryCount">249</span></button>
-   <button data-view="signals"><span class="nav-label">⌁&nbsp; Search Signals</span><span id="sideSignalCount">0</span></button>
-   <button data-view="creators"><span class="nav-label">♙&nbsp; Creator Radar</span></button>
+<a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
+<header class="wrap topbar">
+ <a class="logo" href="#rank" aria-label="SCOUT, về bảng xếp hạng"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="34" height="31" rx="12" fill="#C6FF3D" stroke="#1A0B2E" stroke-width="3"/><circle cx="15" cy="20" r="5.5" fill="#fff" stroke="#1A0B2E" stroke-width="2.5"/><circle cx="26" cy="20" r="5.5" fill="#fff" stroke="#1A0B2E" stroke-width="2.5"/><circle cx="16" cy="21" r="2.6" fill="#1A0B2E"/><circle cx="27" cy="21" r="2.6" fill="#1A0B2E"/><path d="M16 29q4.5 3 9 0" fill="none" stroke="#1A0B2E" stroke-width="2.5" stroke-linecap="round"/></svg><b>SCOUT</b></a>
+ <nav class="tabs" aria-label="Chế độ xem chính">
+  <a href="#rank" data-view="rank" id="tabRank">Bảng xếp hạng</a>
+  <a href="#live" data-view="live" id="tabLive"><span class="livedot" aria-hidden="true"></span>Live</a>
+ </nav>
+ <details class="more" id="moreMenu">
+  <summary>Công cụ khác <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+  <nav aria-label="Công cụ khác">
+   <a href="#markets" data-view="markets">Bản đồ thị trường</a>
+   <a href="#signals" data-view="signals">Tín hiệu tìm kiếm</a>
+   <a href="#creators" data-view="creators">Creator nổi bật</a>
+   <a href="#sources" data-view="sources">Nguồn dữ liệu &amp; lỗi</a>
   </nav>
-  <div class="nav-title">SYSTEM</div>
-  <nav class="nav"><button data-view="settings"><span class="nav-label">⚙&nbsp; Nguồn dữ liệu & Cài đặt</span></button></nav>
-  <div class="sidenav-bottom"><b>✓ Public & Read-only</b><p>Không cần tài khoản hay API key để xem. Dữ liệu tự cập nhật mỗi ngày lúc 09:00 (giờ VN).</p></div>
-  <div class="version">SCOUT v3.0 • WORLDWIDE</div>
- </aside>
- <main class="main">
-  <div class="header"><div class="crumb"><span>SCOUT</span> / <b id="crumbTitle">Tổng quan toàn cầu</b></div><div class="right-top"><div class="live-marker"><span class="pulse"></span><span id="topUpdated">Chưa đồng bộ</span></div><div class="avatar">ME</div></div></div>
-  <section class="hero"><div class="intro"><div class="eyebrow">● GLOBAL GAMING INFLUENCER INTELLIGENCE</div><h1>Săn trend gaming.<br><em>Không giới hạn kênh.</em></h1><p>Dò theo quốc gia và thị trường: regional gaming charts, tìm kiếm gaming địa phương và tín hiệu Google Trends. Phân biệt rõ video thật, dữ liệu toàn cầu và tín hiệu tìm kiếm.</p></div><div class="orb"><i></i><i></i><i></i><b></b></div></section>
-  <div class="toolbar"><div class="section-title"><h2 id="sectionTitle">World Radar</h2><p id="sectionSub">Xu hướng theo quốc gia — chỉ hiển thị dữ liệu từ nguồn đã quét thật.</p></div><div class="controls"><span class="tag" id="sourceMode">CHƯA QUÉT</span><button class="btn" id="exportBtn">↓ Xuất CSV</button><button class="btn primary" id="syncBtn">↻ Quét dữ liệu mới</button></div></div>
-  <section class="metrics">
-    <article class="metric"><div class="metric-label">THỊ TRƯỜNG ĐÃ QUÉT / LẦN GẦN NHẤT</div><div class="metric-value" id="metricCountries">0</div><div class="metric-note" id="metricCountriesSub">249 mã thị trường trong danh mục</div></article>
-    <article class="metric"><div class="metric-label">VIDEO CÓ NGUỒN</div><div class="metric-value" id="metricVideos">0</div><div class="metric-note">Đếm video duy nhất, không cộng dồn quốc gia</div></article>
-    <article class="metric"><div class="metric-label">TÍN HIỆU TÌM KIẾM GAMING</div><div class="metric-value purple" id="metricSignals">0</div><div class="metric-note">Không phải lượt xem video</div></article>
-    <article class="metric"><div class="metric-label">VIDEO XUẤT HIỆN NHIỀU THỊ TRƯỜNG</div><div class="metric-value orange" id="metricCross">0</div><div class="metric-note">Trùng xuất hiện trên chart / tìm kiếm</div></article>
-  </section>
-  <section data-pane="overview">
-   <div class="grid-overview">
-    <div class="panel"><div class="panel-heading"><div><h3>Bản đồ quan sát theo quốc gia</h3><p>Màu xanh: có tín hiệu được quét; xanh sáng: có video trong thị trường. Quốc gia xám: chưa có dữ liệu.</p></div><span class="tag" id="mapStatus">249 thị trường</span></div><svg class="map" viewBox="0 0 960 485" aria-label="Bản đồ tương tác các thị trường" id="worldMap" role="img"></svg><div class="map-legend"><span><i class="dot" style="background:#30947f"></i>Video theo thị trường</span><span><i class="dot" style="background:#406878"></i>Search signal</span><span><i class="dot" style="background:#263447"></i>Chưa có dữ liệu</span></div><div class="map-bottom">Bản đồ minh hoạ theo mã ISO; lãnh thổ thiếu hình vẫn xem được trong bảng quốc gia.</div></div>
-    <div class="panel"><div class="panel-heading"><div><h3>Top markets — lần quét này</h3><p>Số video/tín hiệu thu thập, không phải số lượt xem trong nước.</p></div></div><div id="topCountries" class="rank-list"></div></div>
+ </details>
+ <div class="actions">
+  <button class="btn" id="exportBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.5-3.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Xuất CSV</button>
+  <button class="btn go" id="syncBtn" type="button">Quét dữ liệu mới</button>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+ <!-- Home: ranking -->
+ <section data-pane="rank" aria-labelledby="heroTitle">
+  <div class="hero">
+   <svg class="splash" id="splash" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+   <div class="mascots" id="mascots" aria-hidden="true"></div>
+   <div class="wrap hero-copy">
+    <h1 id="heroTitle"><span>Video game casual</span><span>đang nổ nhất</span></h1>
+    <p class="hero-sub">Xếp theo lượt xem, gom từ YouTube, Bilibili, AcFun và CHZZK. Bấm vào video để mở trang gốc.</p>
+    <div class="hero-meta"><span class="stamp" id="heroUpdated"><i></i>Chưa có lần quét nào</span></div>
+    <ul class="health" id="health" aria-label="Tình trạng nguồn dữ liệu"></ul>
    </div>
-   <div class="strip"><div><span class="pulse"></span><strong id="healthStatus">Sẵn sàng cấu hình</strong><span id="healthDetails">Không dữ liệu demo</span></div><div>🔐 <strong>Public data</strong> Không cần tài khoản hay API key để xem</div><div>⏱ <strong>Daily scan</strong> 09:00 (giờ VN), tự động</div></div>
-   <div class="grid-research"><div><div class="section-title"><h2>Video phát hiện mới</h2><p>Được phát hiện từ thị trường, không phải từ danh sách kênh mặc định.</p></div><div id="overviewVideos" class="video-grid" style="margin-top:14px"></div><div style="margin-top:14px"><button class="btn small" data-jump="videos">Xem toàn bộ Video Radar →</button></div></div><div class="side-mini"><div class="notice"><h4>Đọc số liệu chính xác</h4><p><b>Lượt xem:</b> tổng toàn cầu của video. <b>Region rank:</b> video xuất hiện trong bảng xếp hạng quốc gia. Hai số liệu này không thể thay thế nhau.</p></div><div class="notice"><h4>Gaming influencer có người thật?</h4><p>SCOUT tìm bằng metadata và từ khoá reaction/streamer. Chưa có AI thị giác để xác minh facecam, danh tính, lip sync hay tỷ lệ giữ chân.</p></div><div class="notice"><h4 id="dailyHeader">Nguồn còn thiếu</h4><p id="dailyInfo">Để có video & views thực từ nhiều thị trường, cấu hình YouTube Data API key cá nhân miễn phí. Không dùng key công ty.</p></div></div></div>
-  </section>
-  <section data-pane="videos" class="hidden"><div class="searchbar"><input id="videoSearch" class="filter-input" placeholder="Tìm game, video, influencer, ngôn ngữ..."><select class="filter-select" id="videoCountry"><option value="ALL">Tất cả quốc gia</option></select><select class="filter-select" id="videoFormat"><option value="ALL">Tất cả format</option><option>Reaction</option><option>Comedy</option><option>Challenge</option><option>Satisfying</option><option>Gameplay / Other</option></select><select class="filter-select" id="videoSort"><option value="score">SCOUT Priority</option><option value="recent">Mới đăng</option><option value="cross">Phủ nhiều thị trường</option><option value="views">Global Views</option><option value="velocity">Velocity (nếu có)</option></select><label class="toggle"><input type="checkbox" id="shortOnly"> Video ngắn ≤ 3 phút (ước lượng)</label><label class="toggle"><input type="checkbox" id="hideStale" checked> Ẩn lượt quét cũ</label><label class="toggle"><input type="checkbox" id="savedOnly"> Đã lưu</label></div><div id="fullVideos" class="video-grid"></div><div class="pagination" id="videosPagination"></div></section>
-  <section data-pane="countries" class="hidden"><div class="help-card" style="margin-bottom:15px"><h3>World country coverage</h3><p><b>249</b> mã quốc gia và lãnh thổ ISO có trong bộ lọc, nhưng không phải 249 nơi đều được YouTube/Google Trends hỗ trợ. Trạng thái <b>Not scanned</b> có nghĩa là chưa quan sát được, không phải không có trend.</p></div><div class="searchbar"><input class="filter-input" id="countrySearch" placeholder="Tìm United States, Vietnam, Japan, VN..."><select class="filter-select" id="regionFilter"><option value="ALL">Tất cả khu vực</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option><option>Other</option></select><select id="countrySort" class="filter-select"><option value="activity">Hoạt động</option><option value="name">Tên quốc gia</option><option value="recent">Quét gần nhất</option></select></div><div class="panel"><div class="tablewrap"><table class="market-table"><thead><tr><th>QUỐC GIA / MÃ</th><th>VÙNG</th><th>VIDEO</th><th>SEARCH SIGNAL</th><th>NGUỒN / TRẠNG THÁI</th><th>QUÉT LÚC</th></tr></thead><tbody id="countryRows"></tbody></table></div></div></section>
-  <section data-pane="signals" class="hidden"><div class="help-card" style="margin-bottom:17px"><h3>Gaming Search Signals</h3><p>Google Trends RSS phản ánh đợt tăng đột biến tìm kiếm theo quốc gia, không phải video đang viral. Mỗi trend có link tìm video trên YouTube để phục vụ research. Có thể không thấy gaming trong 10 trend gần nhất dù quốc gia đó vẫn có gaming influencer đang nổi.</p></div><div class="searchbar"><input id="signalSearch" class="filter-input" placeholder="Tìm game, keyword, country..."><select class="filter-select" id="signalCountry"><option value="ALL">Tất cả quốc gia</option></select></div><div id="signalList" class="signal-list"></div></section>
-  <section data-pane="creators" class="hidden"><div class="help-card" style="margin-bottom:16px"><h3>Creator Radar — phát hiện từ video, không theo channel cố định</h3><p>Danh sách creator này chỉ được xây từ những video xuất hiện trong các kết quả quét. Không suy đoán quốc tịch, giới tính hay việc người đó có facecam từ tên kênh.</p></div><div id="creatorGrid" class="two-cols"></div></section>
-  <section data-pane="settings" class="hidden"><div class="setting-badges"><span class="tag mint">ZERO SUBSCRIPTION</span><span class="tag mint">PUBLIC WEB · READ ONLY</span><span class="tag">NO COMPANY ACCOUNTS</span></div><div class="help-grid"><div class="help-card"><h3>01 — Quét tín hiệu quốc gia, không cần API key</h3><p>Bộ quét đọc RSS công khai của Google Trends và lọc từ khoá game. Theo tài liệu Google, Trending Now có hơn 100 thị trường. SCOUT sẽ thử các quốc gia theo lượt và tự ghi trạng thái nếu nguồn không hỗ trợ.</p><ul><li>Bộ quét chạy tự động mỗi ngày lúc 09:00 (giờ VN) trên GitHub Actions.</li><li>Người xem chỉ đọc kết quả, không cần API key.</li><li>Tải lại trang để thấy lần quét mới nhất.</li></ul></div><div class="help-card"><h3>02 — Video + views thực theo thị trường (tùy chọn)</h3><p>YouTube Data API sử dụng mã quốc gia để tìm gaming chart. Dữ liệu public không cần liên kết kênh cá nhân, nhưng để lấy API key mày cần một Google Cloud project <b>cá nhân, tách khỏi công ty</b>.</p><ul><li>API key do người quản trị trang giữ trong GitHub Secrets; key không nằm trong trang web.</li><li>Không có API key vẫn quét được search signals.</li><li>Views toàn cầu; chart rank là theo market. Không thể tự lấy country-specific views của kênh khác.</li></ul><p><a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener noreferrer">Xem hướng dẫn API chính thức ↗</a></p></div><div class="help-card"><h3>03 — 249 quốc gia và vùng lãnh thổ</h3><p>Cấu hình trong <code>config.json</code>. Mặc định quét luân phiên 80 mã địa lý/trong một lần chạy ở chế độ Trends không key; mỗi lần quét có thể gặp giới hạn của nguồn công khai. Khi có YouTube key, quét chart ở tất cả region YouTube công bố, và xoay vòng tìm video ngắn ở 30 region/lần.</p><p>Chỉnh <code>max_public_countries_per_run</code> thành <code>0</code> để thử mọi mã mỗi lần (có nguy cơ giới hạn tốc độ). Không có cam kết 249 quốc gia có dữ liệu.</p></div><div class="help-card"><h3>04 — Minh bạch và bảo mật</h3><p>Trang chỉ gồm file tĩnh: không SDK analytics, không đăng nhập, không thu thập dữ liệu người xem. API key YouTube chỉ dùng trong lúc quét trên GitHub Actions và <b>không bao giờ được đưa vào trang</b>.</p><p>Reference bạn lưu nằm trong trình duyệt của chính bạn, không gửi lên đâu cả. Lịch quét của GitHub có thể trễ vài phút đến vài chục phút so với 09:00.</p></div></div><div class="help-grid"><div class="help-card"><h3>Kiểm tra trạng thái</h3><div id="settingsStats" class="source-log"></div></div><div class="help-card"><h3>Lỗi nguồn / giới hạn vùng</h3><div id="errorLog" class="source-log"></div></div></div></section>
-  <footer class="footer">SCOUT Global v3 · Country-aware research · Mọi số liệu đều được gắn nguồn, thị trường và thời gian quét. Không sử dụng dữ liệu demo để khẳng định trend thực. Không liên kết tài khoản công ty.</footer>
- </main>
-</div>
-<div class="modal" id="creativeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-body"><h2 id="modalTitle">Creative Concept Draft</h2><p>Ý tưởng chỉ dựa trên tiêu đề, format và ngữ cảnh nguồn; không phải phân tích trực tiếp nội dung video.</p><div class="modal-content" id="modalContent"></div><div class="modal-actions"><button class="btn" id="closeModal">Đóng</button><button class="btn primary" id="copyModal">Copy brief</button></div></div></div>
+   <svg class="torn" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path fill="#140A24" d="M0 34V20l38 6 24-12 40 10 30-8 46 12 22-14 54 9 30-6 36 11 48-15 26 10 44-4 30 9 52-13 28 8 42-6 34 12 30-10 56 7 24-9 46 13 38-11 28 6 50-8 36 10 32-12 44 9 26-5 48 11 30-9 40 7 22-10V34z"/></svg>
+  </div>
+  <div class="filterbar" id="rankBar">
+   <div class="wrap">
+    <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="rankFilters" id="rankToggle"><b>Bộ lọc</b><span id="rankSummary"></span></button>
+    <form class="filters collapsible" id="rankFilters" aria-label="Bộ lọc bảng xếp hạng" onsubmit="return false"></form>
+   </div>
+  </div>
+  <div class="wrap">
+   <section class="sec" aria-labelledby="boardTitle">
+    <div class="sec-head"><div><h2 id="boardTitle">Top 10 video</h2><p id="boardSub" aria-live="polite"></p></div></div>
+    <div id="board"></div>
+   </section>
+   <section class="sec" aria-labelledby="chartsTitle">
+    <div class="sec-head"><div><h2 id="chartsTitle">Bức tranh lượt xem</h2><p>Tỷ lệ theo nền tảng và theo thể loại đổi theo bộ lọc. Biểu đồ theo ngày luôn tính trên toàn bộ dữ liệu.</p></div></div>
+    <div class="charts">
+     <article class="card"><h3>Lượt xem theo ngày đăng</h3><p class="sub" id="areaSub">Tổng lượt xem của video đăng mỗi ngày, 30 ngày gần nhất.</p><div class="area" id="areaChart"></div><div class="legend" id="areaLegend" aria-label="Bật tắt nền tảng trên biểu đồ"></div></article>
+     <article class="card"><h3>Tỷ lệ lượt xem theo nền tảng</h3><p class="sub">Trong các video khớp bộ lọc.</p><div class="bars" id="platBars"></div><p class="bar-foot" id="barFoot"></p></article>
+     <article class="card"><h3>Theo thể loại</h3><p class="sub">Phần lượt xem của mỗi thể loại.</p><div class="donut-wrap"><div class="donut" id="genreDonut"></div><ul class="dlegend" id="genreLegend"></ul></div></article>
+    </div>
+   </section>
+  </div>
+ </section>
+
+ <!-- Live -->
+ <section data-pane="live" hidden aria-labelledby="liveTitle">
+  <div class="live-head"><div class="wrap"><h1 id="liveTitle">Đang live: phòng game đông người xem nhất</h1><p id="liveCaptured">Chưa có số liệu live.</p></div><div id="liveMascot" aria-hidden="true"></div></div>
+  <div class="filterbar">
+   <div class="wrap">
+    <button class="filter-toggle" type="button" aria-expanded="false" aria-controls="liveFilters" id="liveToggle"><b>Bộ lọc</b><span id="liveSummary"></span></button>
+    <form class="filters collapsible" id="liveFilters" aria-label="Bộ lọc phòng live" onsubmit="return false"></form>
+   </div>
+  </div>
+  <div class="wrap sec"><div class="sec-head"><div><h2>Top 30 phòng live</h2><p id="liveSub" aria-live="polite"></p></div></div><div id="liveBoard"></div></div>
+ </section>
+
+ <!-- Secondary: markets -->
+ <section data-pane="markets" hidden class="wrap">
+  <div class="page-head"><h1>Bản đồ thị trường</h1><p>Số video và tín hiệu tìm kiếm SCOUT thu được ở từng quốc gia trong lần quét. Bấm vào một quốc gia để xem video xuất hiện ở đó.</p></div>
+  <div class="grid-markets">
+   <div class="panel"><div class="panel-heading"><div><h3>Quan sát theo quốc gia</h3><p>Xanh lá: có video. Tím: chỉ có tín hiệu tìm kiếm. Tối: chưa có dữ liệu.</p></div><span class="tag" id="mapStatus">249 thị trường</span></div><svg class="map" viewBox="0 0 960 485" aria-label="Bản đồ tương tác các thị trường" id="worldMap" role="group"></svg><div class="map-legend"><span><i class="dot" style="background:#8FB72E"></i>Có video</span><span><i class="dot" style="background:#5A3F8F"></i>Tín hiệu tìm kiếm</span><span><i class="dot" style="background:#2E2148"></i>Chưa có dữ liệu</span></div></div>
+   <div class="panel" id="marketSide"><div class="panel-heading"><div><h3 id="marketSideTitle">Thị trường nhiều dữ liệu nhất</h3><p id="marketSideSub">Số video / tín hiệu trong lần quét, không phải lượt xem trong nước.</p></div><button class="btn small" type="button" id="marketClear" hidden>Bỏ chọn</button></div><div id="topCountries" class="rank-list"></div><ul id="marketVideos" class="mv-list" hidden></ul></div>
+  </div>
+  <div class="searchbar"><label class="sr" for="countrySearch">Tìm quốc gia</label><input class="filter-input" id="countrySearch" placeholder="Tìm Vietnam, Japan, KR…"><label class="sr" for="regionFilter">Châu lục</label><select class="filter-select" id="regionFilter"><option value="ALL">Tất cả châu lục</option><option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option><option>Other</option></select><label class="sr" for="countrySort">Sắp xếp</label><select id="countrySort" class="filter-select"><option value="activity">Nhiều dữ liệu nhất</option><option value="name">Tên quốc gia</option><option value="recent">Quét gần nhất</option></select></div>
+  <div class="panel"><div class="tablewrap"><table class="market-table"><thead><tr><th>Quốc gia</th><th>Châu lục</th><th>Video</th><th>Tín hiệu</th><th>Trạng thái</th><th>Quét lúc</th></tr></thead><tbody id="countryRows"></tbody></table></div></div>
+ </section>
+
+ <!-- Secondary: signals -->
+ <section data-pane="signals" hidden class="wrap">
+  <div class="page-head"><h1>Tín hiệu tìm kiếm</h1><p>Từ khoá game đang tăng đột biến trên Google Trends theo quốc gia. Đây là lượt tìm kiếm, không phải lượt xem video.</p></div>
+  <div class="searchbar"><label class="sr" for="signalSearch">Tìm tín hiệu</label><input id="signalSearch" class="filter-input" placeholder="Tìm game, từ khoá, quốc gia…"><label class="sr" for="signalCountry">Quốc gia</label><select class="filter-select" id="signalCountry"><option value="ALL">Tất cả quốc gia</option></select></div>
+  <div id="signalList" class="signal-list"></div>
+ </section>
+
+ <!-- Secondary: creators -->
+ <section data-pane="creators" hidden class="wrap">
+  <div class="page-head"><h1>Creator nổi bật</h1><p>Gom từ các video SCOUT đã quét, xếp theo tổng lượt xem. Không suy đoán danh tính hay quốc tịch từ tên kênh.</p></div>
+  <div id="creatorGrid" class="two-cols"></div>
+ </section>
+
+ <!-- Secondary: sources & errors -->
+ <section data-pane="sources" hidden class="wrap">
+  <div class="page-head"><h1>Nguồn dữ liệu &amp; lỗi</h1><p>Trang chỉ gồm file tĩnh: không đăng nhập, không thu thập dữ liệu người xem. Bộ quét chạy tự động mỗi ngày lúc 09:00 (giờ VN).</p></div>
+  <div class="panel"><div class="tablewrap"><table class="market-table"><thead><tr><th>Nguồn</th><th>Trạng thái</th><th>Số mục</th><th>Kiểm tra lúc</th><th>Ghi chú</th></tr></thead><tbody id="sourceRows"></tbody></table></div></div>
+  <div class="help-grid"><div class="help-card"><h3>Thông số lần quét</h3><div id="settingsStats" class="source-log"></div></div><div class="help-card"><h3>Lỗi nguồn gần nhất</h3><div id="errorLog" class="source-log"></div></div></div>
+  <div class="help-grid">
+   <div class="help-card"><h3>Đọc số liệu cho đúng</h3><ul><li>Lượt xem là tổng toàn cầu do nền tảng công bố, không phải lượt xem riêng trong một quốc gia.</li><li>Số lượt xem giữa các nền tảng (YouTube, Bilibili, AcFun, CHZZK) được đếm theo cách riêng của từng nơi, nên chỉ so sánh tương đối.</li><li>Thể loại casual / hyper casual / hybrid casual được gắn tự động từ tiêu đề và tag; hãy mở video để xác nhận trước khi làm brief.</li></ul></div>
+   <div class="help-card"><h3>Chạy và cấu hình</h3><p>Danh sách quốc gia và nguồn nằm trong <code>config.json</code>. API key YouTube chỉ dùng lúc quét trên GitHub Actions và <b>không bao giờ</b> nằm trong trang. Chạy local: <code>python3 server.py</code> rồi mở <code>http://127.0.0.1:8765</code>.</p><p style="margin-top:8px"><a href="https://developers.google.com/youtube/v3/getting-started" target="_blank" rel="noopener noreferrer">Hướng dẫn YouTube Data API</a></p></div>
+  </div>
+ </section>
+
+ <footer class="wrap footer">SCOUT chỉ đọc dữ liệu công khai. Bấm vào video để mở trang gốc trong tab mới. Nhân vật minh hoạ là thiết kế riêng của SCOUT.</footer>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data/countries.js"></script><script src="data/map_paths.js"></script><script src="data/bootstrap.js"></script>
 <script>
 (()=>{
 'use strict';
 const LOCAL=location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname);
-const $=id=>document.getElementById(id),state={...{countries:[],videos:[],signals:[],errors:[]},...(window.SCOUT_BOOTSTRAP||{})};
+const $=id=>document.getElementById(id);
+const state={countries:[],videos:[],signals:[],errors:[],lives:[],...(window.SCOUT_BOOTSTRAP||{})};
 const catalog=window.SCOUT_COUNTRIES||[],shapes=window.SCOUT_MAP_PATHS||[];
 const byCode=Object.fromEntries(catalog.map(x=>[x.code,x]));
-let active='overview',market='ALL',page=0,creativeText='',local={saved:[],notes:{}};
-try{let x=JSON.parse(localStorage.getItem('scout_global_personal')||'{}');if(Array.isArray(x.saved))local.saved=x.saved;if(x.notes&&typeof x.notes==='object')local.notes=x.notes}catch{}
-const saveLocal=()=>{try{localStorage.setItem('scout_global_personal',JSON.stringify(local))}catch{}};
+const countryData={};
+
+/* ---------- vocab ---------- */
+const PLAT={youtube:{n:'YouTube',c:'#F25546'},bilibili:{n:'Bilibili',c:'#2FA3DB'},acfun:{n:'AcFun',c:'#D08A10'},chzzk:{n:'CHZZK',c:'#20B585'},soop:{n:'SOOP',c:'#6F7CFF'},huya:{n:'Huya',c:'#E0A500'},douyu:{n:'Douyu',c:'#F0682A'}};
+const VPLATS=['youtube','bilibili','acfun','chzzk'],LPLATS=['huya','douyu','soop','chzzk'];
+const LIVE_SRC={huya:'huya',douyu:'douyu',soop:'soop',chzzk:'chzzk_live'};
+const REG={global:'Global',cn:'Trung Quốc',kr:'Hàn Quốc'};
+const SRC_NAMES={sources_package:'Gói nguồn',youtube:'YouTube',google_trends:'Google Trends',bilibili:'Bilibili',acfun:'AcFun',chzzk:'CHZZK',chzzk_live:'CHZZK Live',soop:'SOOP',huya:'Huya',douyu:'Douyu'};
+const SRC_ORDER=['youtube','bilibili','acfun','chzzk','chzzk_live','soop','huya','douyu','google_trends'];
+const GENRE={casual:{n:'Casual',c:'#C6FF3D'},hyper_casual:{n:'Hyper casual',c:'#FF4FA3'},hybrid_casual:{n:'Hybrid casual',c:'#9B7BFF'},other:{n:'Khác',c:'#6A5E86'}};
+const RAMP=['#C6FF3D','#9DC936','#76962F','#566C27','#3F4D21'];
+const WIN={'24h':864e5,'7d':6048e5,'30d':2592e6};
+const pname=p=>PLAT[p]?.n||String(p||'Khác');
+const pcol=p=>PLAT[p]?.c||'#8A7FA6';
+
+/* ---------- helpers ---------- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const flag=s=>{try{return s.toUpperCase().split('').map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join('')}catch{return '🌐'}};
+const flag=s=>{try{return s.toUpperCase().split('').map(x=>String.fromCodePoint(127397+x.charCodeAt(0))).join('')}catch{return ''}};
 const ccName=c=>byCode[c]?.name||c;
-const safeUrl=u=>{try{const x=new URL(u);return ['https:','http:'].includes(x.protocol)?x.href:'#'}catch{return '#'}};
-const shortNumber=n=>n==null?'—':Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:1}).format(+n);
-const relative=d=>{const t=Date.parse(d);if(!Number.isFinite(t))return 'Chưa xác định';const s=Math.round((Date.now()-t)/1000);if(s<60)return 'vừa xong';if(s<3600)return Math.max(1,Math.round(s/60))+' phút trước';if(s<86400)return Math.round(s/3600)+' giờ trước';return Math.round(s/86400)+' ngày trước'};
-const duration=s=>s==null?'—':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const countries=()=>state.countries||[],videos=()=>state.videos||[],signals=()=>state.signals||[];
+const safeUrl=u=>{try{const x=new URL(u,location.href);return ['https:','http:'].includes(x.protocol)?x.href:'#'}catch{return '#'}};
+const safeImg=u=>{u=String(u||'').trim();if(!u)return '';if(/^data:image\//i.test(u))return u;if(u.startsWith('//'))u='https:'+u;try{const x=new URL(u,location.href);if(x.protocol==='http:'&&x.host!==location.host)x.protocol='https:';return ['https:','http:'].includes(x.protocol)?x.href:''}catch{return ''}};
+const vn=n=>{n=+n||0;const a=Math.abs(n),f=(x,u)=>(x>=100?Math.round(x).toString():x.toFixed(1).replace('.',',').replace(/,0$/,''))+' '+u;return a>=9995e5?f(n/1e9,'Tỷ'):a>=9995e2?f(n/1e6,'Tr'):a>=1e3?f(n/1e3,'N'):String(Math.round(n))};
+const full=n=>(+n||0).toLocaleString('vi-VN');
+const pct=x=>(x*100>=10?Math.round(x*100):Math.round(x*1000)/10).toString().replace('.',',')+'%';
+const relative=d=>{const t=typeof d==='number'?d:Date.parse(d);if(!Number.isFinite(t))return 'Chưa rõ';const s=Math.round((Date.now()-t)/1000);if(s<60)return 'vừa xong';if(s<3600)return Math.max(1,Math.round(s/60))+' phút trước';if(s<86400)return Math.round(s/3600)+' giờ trước';if(s<86400*60)return Math.round(s/86400)+' ngày trước';return Math.round(s/86400/30)+' tháng trước'};
+const clock=d=>{const t=Date.parse(d);return Number.isFinite(t)?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—'};
 const csvCell=x=>'"'+String(x??'').replaceAll('"','""')+'"';
-const toast=(message,bad=false)=>{let el=$('toast');el.textContent=message;el.classList.toggle('error',bad);el.classList.add('show');clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.classList.remove('show'),4200)};
-const download=(name,text,type='text/plain;charset=utf-8')=>{let u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-const countryData=Object.fromEntries(countries().map(x=>[x.code,x]));
-function statusClass(obj){let t=(obj?.status||'').toLowerCase();return t.startsWith('ok')?'ok':t.includes('error')?'error':''}
-function marketButton(code){return `<button type="button" data-market="${esc(code)}" title="Xem ${esc(ccName(code))}">${flag(code)} ${esc(code)}</button>`}
-function empty(title,sub){return `<div class="empty"><div style="font-size:31px">◎</div><b>${esc(title)}</b><p>${esc(sub)}</p></div>`}
+const toast=(m,bad=false)=>{const el=$('toast');el.textContent=m;el.classList.toggle('error',bad);el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),4200)};
+const download=(name,text,type='text/plain;charset=utf-8')=>{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+const countries=()=>state.countries||[],signals=()=>state.signals||[];
+const num=x=>{const n=+x;return Number.isFinite(n)?n:0};
+
+/* ---------- data normalisation (old + new schema) ---------- */
+let VIDS=[],LIVES=[],HAS_GENRE=false,HAS_LIVE_GENRE=false;
+// Old saves wrote platform as a display name ("YouTube"); normalise to the lowercase key.
+const PALIAS={afreecatv:'soop',afreeca:'soop',sooplive:'soop',chzzklive:'chzzk'};
+const pkey=(p,d)=>{const k=String(p||d).toLowerCase().replace(/[^a-z0-9]/g,'');return PALIAS[k]||k};
+function regionOf(p,r){if(r&&REG[r])return r;return p==='bilibili'||p==='acfun'||p==='huya'||p==='douyu'?'cn':p==='chzzk'||p==='soop'?'kr':'global'}
+function normalize(){
+ const raw=Array.isArray(state.videos)?state.videos:[];
+ HAS_GENRE=raw.some(v=>Array.isArray(v.genres)||typeof v.is_mobile==='boolean');
+ VIDS=raw.map(v=>{const platform=pkey(v.platform,'youtube'),d=v.duration_seconds;return {...v,platform,region_group:regionOf(platform,v.region_group),views:num(v.views??v.views_global),is_short:typeof v.is_short==='boolean'?v.is_short:(d!=null&&Number.isFinite(+d)?+d<=180:!!v.short_length_candidate),genres:Array.isArray(v.genres)?v.genres:[],is_mobile:!!v.is_mobile,_t:Date.parse(v.published_at)}});
+ const lr=Array.isArray(state.lives)?state.lives:[];
+ HAS_LIVE_GENRE=lr.some(v=>Array.isArray(v.genres)||typeof v.is_mobile==='boolean');
+ LIVES=lr.map(v=>({...v,platform:pkey(v.platform,'huya'),region_group:regionOf(pkey(v.platform,'huya'),v.region_group),viewers:num(v.viewers),genres:Array.isArray(v.genres)?v.genres:[],is_mobile:!!v.is_mobile}));
+ for(const k in countryData)delete countryData[k];countries().forEach(x=>countryData[x.code]=x);
+}
+// Time windows count back from now; if the last scan is older than 2 days, from the scan time instead so the page never goes blank.
+const REF=()=>{const u=Date.parse(state.updated_at),n=Date.now();return Number.isFinite(u)&&n-u>1728e5?u:n};
+function sources(){
+ const s=state.sources_status;if(s&&typeof s==='object'&&Object.keys(s).length)return s;
+ const o={};if(!state.updated_at)return o;
+ const yt=VIDS.filter(v=>v.platform==='youtube').length;o.youtube={ok:yt>0,count:yt,checked_at:state.updated_at};
+ const tErr=(state.errors||[]).filter(e=>/trend/i.test(e.source||'')).length;o.google_trends={ok:signals().length>0||!tErr,count:signals().length,checked_at:state.updated_at,error:tErr?tErr+' lỗi khi đọc RSS':null};
+ return o;
+}
+// sources_status.ok: true = worked, false = failed this run, null/undefined with enabled:false = switched off
+const srcState=x=>!x?'none':x.ok===true?'ok':x.ok===false?'down':x.enabled===false||x.ok===null?'off':'ok';
+const SRC_WHY={down:'Tạm không lấy được',off:'Nguồn đang tắt'};
+function vAvail(p){const st=srcState(sources()[p]);const n=VIDS.filter(v=>v.platform===p).length;return {ok:n>0,n,why:n?(SRC_WHY[st]?SRC_WHY[st]+', đang dùng số liệu lần quét trước':''):(SRC_WHY[st]||'Chưa có video')}}
+function lAvail(p){const st=srcState(sources()[LIVE_SRC[p]]);const n=LIVES.filter(v=>v.platform===p).length;return {ok:n>0&&!SRC_WHY[st],n,why:SRC_WHY[st]||(n?'':'Chưa có phòng live')}}
+
+/* ---------- filter state + URL hash ---------- */
+const VIEWS=['rank','live','markets','signals','creators','sources'];
+const F={p:null,r:'all',f:'all',g:'mobile',t:'7d'};let more=false;
+const L={p:null,r:'all',m:false};
+let view='rank',market='ALL';
+const pick=(v,list,d)=>list.includes(v)?v:d;
+function readHash(){
+ const h=location.hash.slice(1),[v0,q]=h.split('?'),sp=new URLSearchParams(q||'');
+ const v=VIEWS.includes(v0)?v0:'rank';
+ if(v==='rank'){F.p=sp.has('p')?new Set(sp.get('p').split(',').filter(x=>VPLATS.includes(x))):null;F.r=pick(sp.get('r'),['all','global','cn','kr'],'all');F.f=pick(sp.get('f'),['all','short','long'],'all');F.g=pick(sp.get('g'),['mobile','casual','hyper_casual','hybrid_casual','all'],'mobile');F.t=pick(sp.get('t'),['24h','7d','30d'],'7d');more=sp.get('n')==='30'}
+ if(v==='live'){L.p=sp.has('p')?new Set(sp.get('p').split(',').filter(x=>LPLATS.includes(x))):null;L.r=pick(sp.get('r'),['all','cn','kr'],'all');L.m=sp.get('m')==='1'}
+ return v;
+}
+function rankQS(){const s=new URLSearchParams();if(F.p)s.set('p',[...F.p].join(','));if(F.r!=='all')s.set('r',F.r);if(F.f!=='all')s.set('f',F.f);if(F.g!=='mobile')s.set('g',F.g);if(F.t!=='7d')s.set('t',F.t);if(more)s.set('n','30');return s.toString().replace(/%2C/g,',')}
+function liveQS(){const s=new URLSearchParams();if(L.p)s.set('p',[...L.p].join(','));if(L.r!=='all')s.set('r',L.r);if(L.m)s.set('m','1');return s.toString().replace(/%2C/g,',')}
+function linkFor(v){const q=v==='rank'?rankQS():v==='live'?liveQS():'';return '#'+v+(q?'?'+q:'')}
+function writeHash(){const h=linkFor(view);if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);$('tabRank').href=linkFor('rank');$('tabLive').href=linkFor('live')}
+
+/* ---------- ranking ---------- */
+function selected(set,list,avail){return new Set(list.filter(p=>avail(p).ok&&(!set||set.has(p))))}
+function genreOk(v,g){if(!HAS_GENRE||g==='all')return true;if(g==='mobile')return v.genres.length>0;return v.genres.includes(g)}
+function rankList(o=F){
+ const ref=REF(),win=WIN[o.t]||WIN['7d'],ps=selected(o.p,VPLATS,vAvail);
+ return VIDS.filter(v=>ps.has(v.platform)&&(o.r==='all'||v.region_group===o.r)&&(o.f==='all'||(o.f==='short')===v.is_short)&&genreOk(v,o.g)&&Number.isFinite(v._t)&&ref-v._t<=win)
+  .sort((a,b)=>b.views-a.views||b._t-a._t);
+}
+function liveList(o=L){
+ const ps=selected(o.p,LPLATS,lAvail);
+ return LIVES.filter(v=>ps.has(v.platform)&&(o.r==='all'||v.region_group===o.r)&&(!o.m||!HAS_LIVE_GENRE||v.is_mobile||v.genres.length>0)).sort((a,b)=>b.viewers-a.viewers);
+}
+
+/* ---------- filter controls ---------- */
+function chip(type,name,value,label,extra=''){return `<label class="chip${type==='checkbox'&&name==='m'?' switch':''}"><input type="${type}" name="${name}" value="${esc(value)}"${extra}><span>${label}</span></label>`}
+function group(id,label,inner,radio){return `<div class="fgroup" role="${radio?'radiogroup':'group'}" aria-labelledby="${id}"><span class="flabel" id="${id}">${label}</span>${inner}</div>`}
+function buildRankFilters(){
+ const plat=VPLATS.map(p=>{const a=vAvail(p);return chip('checkbox','p',p,`<i class="pdot" style="background:${pcol(p)}"></i>${pname(p)} <small data-count="${p}"></small>`,a.ok?'':` disabled aria-describedby="why-${p}"`)+(a.ok?'':`<span class="sr" id="why-${p}">${esc(a.why)}</span>`)}).join('');
+ const radios=(n,opts)=>opts.map(([v,l])=>chip('radio',n,v,l)).join('');
+ $('rankFilters').innerHTML=group('fl-p','Nền tảng',plat)+group('fl-r','Khu vực',radios('r',[['all','Tất cả'],['global','Global'],['cn','Trung Quốc'],['kr','Hàn Quốc']]),1)+group('fl-f','Định dạng',radios('f',[['all','Tất cả'],['short','Short'],['long','Video dài']]),1)+group('fl-g','Thể loại',radios('g',[['mobile','Mobile casual'],['casual','Casual'],['hyper_casual','Hyper casual'],['hybrid_casual','Hybrid casual'],['all','Tất cả game']]),1)+group('fl-t','Thời gian',radios('t',[['24h','24 giờ'],['7d','7 ngày'],['30d','30 ngày']]),1)+(HAS_GENRE?'':'<p class="fnote" style="width:100%">Dữ liệu hiện tại chưa được phân loại thể loại, nên đang hiển thị tất cả game.</p>');
+ VPLATS.forEach(p=>{const a=vAvail(p);if(!a.ok){const l=$('rankFilters').querySelector(`input[value="${p}"]`).parentNode;l.dataset.tip=a.why}});
+ if(!HAS_GENRE)$('rankFilters').querySelectorAll('input[name=g]').forEach(i=>{if(i.value!=='all'){i.disabled=true}});
+}
+function buildLiveFilters(){
+ const plat=LPLATS.map(p=>{const a=lAvail(p);return chip('checkbox','p',p,`<i class="pdot" style="background:${pcol(p)}"></i>${pname(p)} <small data-count="${p}"></small>`,a.ok?'':' disabled')+(a.ok?'':`<span class="sr">${esc(pname(p)+': '+a.why)}</span>`)}).join('');
+ $('liveFilters').innerHTML=group('ll-p','Nền tảng',plat)+group('ll-r','Khu vực',[['all','Tất cả'],['cn','Trung Quốc'],['kr','Hàn Quốc']].map(([v,l])=>chip('radio','r',v,l)).join(''),1)+`<div class="fgroup">${chip('checkbox','m','1','Chỉ game mobile casual')}</div>`;
+ LPLATS.forEach(p=>{const a=lAvail(p);if(!a.ok)$('liveFilters').querySelector(`input[value="${p}"]`).parentNode.dataset.tip=a.why});
+}
+function syncRankControls(){
+ const fm=$('rankFilters'),ps=selected(F.p,VPLATS,vAvail);
+ fm.querySelectorAll('input[name=p]').forEach(i=>i.checked=ps.has(i.value));
+ for(const k of ['r','f','t'])fm.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===F[k]);
+ fm.querySelectorAll('input[name=g]').forEach(i=>i.checked=i.value===(HAS_GENRE?F.g:'all'));
+ const lab=(n,v)=>fm.querySelector(`input[name=${n}][value="${v}"]`)?.nextElementSibling?.textContent.trim();
+ $('rankSummary').textContent=[ps.size===VPLATS.filter(p=>vAvail(p).ok).length?'Mọi nền tảng':[...ps].map(pname).join(', ')||'Chưa chọn nền tảng',lab('r',F.r),lab('f',F.f),HAS_GENRE?lab('g',F.g):'',lab('t',F.t)].filter(Boolean).join(', ');
+ // counts per platform under the other filters
+ for(const p of VPLATS){const el=fm.querySelector(`[data-count="${p}"]`);if(el){const n=rankList({...F,p:new Set([p])}).length;el.textContent=vAvail(p).ok?n:''}}
+}
+function syncLiveControls(){
+ const fm=$('liveFilters'),ps=selected(L.p,LPLATS,lAvail);
+ fm.querySelectorAll('input[name=p]').forEach(i=>i.checked=ps.has(i.value));
+ fm.querySelectorAll('input[name=r]').forEach(i=>i.checked=i.value===L.r);
+ const m=fm.querySelector('input[name=m]');m.checked=L.m;m.disabled=!HAS_LIVE_GENRE;
+ for(const p of LPLATS){const el=fm.querySelector(`[data-count="${p}"]`);if(el)el.textContent=lAvail(p).ok?liveList({...L,p:new Set([p])}).length:''}
+ $('liveSummary').textContent=[ps.size===LPLATS.filter(p=>lAvail(p).ok).length?'Mọi nền tảng':[...ps].map(pname).join(', ')||'Chưa chọn nền tảng',L.r==='all'?'Tất cả khu vực':REG[L.r],L.m?'Chỉ mobile casual':''].filter(Boolean).join(', ');
+}
+function readSet(fm,list){const s=new Set([...fm.querySelectorAll('input[name=p]:checked')].map(i=>i.value));const all=list.filter(p=>(list===VPLATS?vAvail:lAvail)(p).ok);return all.every(p=>s.has(p))?null:s}
+function onRankChange(e){const fm=$('rankFilters'),n=e.target.name;if(n==='p')F.p=readSet(fm,VPLATS);else if(['r','f','g','t'].includes(n))F[n]=e.target.value;more=false;renderRank();writeHash()}
+function onLiveChange(e){const fm=$('liveFilters'),n=e.target.name;if(n==='p')L.p=readSet(fm,LPLATS);else if(n==='r')L.r=e.target.value;else if(n==='m')L.m=e.target.checked;renderLive();writeHash()}
+
+/* ---------- rendering: shared bits ---------- */
+function thumb(v,extra=''){const src=safeImg(v.thumbnail);return `<div class="thumb${src?'':' broken'}" data-fallback="${esc(pname(v.platform))}" style="--pc:${pcol(v.platform)}">${src?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:''}${extra}</div>`}
+const pbadge=p=>`<span class="pbadge" style="--pc:${pcol(p)}"><i></i>${esc(pname(p))}</span>`;
+const vlink=v=>`href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer"`;
+const CROWN='<svg class="crown" viewBox="0 0 48 30" aria-hidden="true"><path d="M4 26L2 6l12 9 10-13 10 13 12-9-2 20z" fill="#FFD23F" stroke="#1A0B2E" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="18" r="3" fill="#FF4FA3" stroke="#1A0B2E" stroke-width="2"/></svg>';
+function podCard(v,i){
+ const r=i+1;
+ return `<li class="pod pod-${r}"><a ${vlink(v)} aria-label="Hạng ${r}: ${esc(v.title)}, ${esc(vn(v.views))} lượt xem, ${esc(pname(v.platform))}"><div class="pod-media">${thumb(v,`<div class="ttags">${pbadge(v.platform)}<span class="region-chip">${esc(REG[v.region_group]||'')}</span>${v.is_short?'<span class="tshort">Short</span>':''}</div>`)}<span class="medal" aria-hidden="true">${r===1?CROWN:''}${r}</span></div><div class="pod-body"><h3 class="clamp2">${esc(v.title)}</h3><div class="pod-meta"><span class="creator">${esc(v.creator||'Không rõ kênh')}</span></div><div class="pod-stats"><b title="${esc(full(v.views))} lượt xem">${esc(vn(v.views))}</b><span>lượt xem</span><span class="ago">${esc(relative(v._t))}</span></div></div></a></li>`;
+}
+function rowCard(v,i,top){
+ const r=i+1,w=top?Math.max(2,Math.round(v.views/top*100)):0;
+ return `<li class="row${r>10?' extra':''}"><a ${vlink(v)} aria-label="Hạng ${r}: ${esc(v.title)}, ${esc(vn(v.views))} lượt xem, ${esc(pname(v.platform))}"><span class="rk" aria-hidden="true">${r}</span>${thumb(v)}<div class="row-main"><h3 class="clamp2">${esc(v.title)}</h3><div class="row-meta">${pbadge(v.platform)}<span>${esc(v.creator||'Không rõ kênh')}</span><span class="region">${esc(REG[v.region_group]||'')}</span>${v.is_short?'<span class="tshort">Short</span>':''}<span class="ago">${esc(relative(v._t))}</span></div></div><div class="row-views"><b title="${esc(full(v.views))}">${esc(vn(v.views))}</b><small>lượt xem</small></div><div class="meter" aria-hidden="true"><i style="width:${w}%"></i></div></a></li>`;
+}
+function emptyBox(title,text,hints){return `<div class="empty">${MASCOT.jelly('')}<b>${esc(title)}</b><p>${esc(text)}</p>${hints&&hints.length?`<div class="relax">${hints.map(h=>`<button class="btn small" type="button" data-relax="${h.k}" data-val="${h.v??''}">${esc(h.l)} (${h.n} video)</button>`).join('')}</div>`:''}</div>`}
+function relaxHints(){
+ const tries=[['t','30d','Xem 30 ngày'],['g','all','Tất cả game'],['f','all','Mọi định dạng'],['r','all','Mọi khu vực'],['p',null,'Mọi nền tảng']];
+ return tries.filter(([k,v])=>k==='p'?F.p!==null:F[k]!==v&&!(k==='g'&&!HAS_GENRE)).map(([k,v,l])=>({k,v,l,n:rankList({...F,[k]:v}).length})).filter(x=>x.n>0);
+}
+function renderHero(){
+ const u=state.updated_at,st=$('heroUpdated'),old=Date.now()-Date.parse(u)>1728e5;
+ st.className='stamp'+(old?' old':'');
+ st.innerHTML=u?`<i></i>Cập nhật ${esc(relative(u))}`+(state.run_number?`, lần quét thứ ${esc(state.run_number)}`:''):'<i></i>Chưa có lần quét nào';
+ st.title=u?'Lần quét: '+new Date(u).toLocaleString('vi-VN'):'';
+ const s=sources(),keys=[...SRC_ORDER.filter(k=>s[k]),...Object.keys(s).filter(k=>!SRC_ORDER.includes(k))];
+ $('health').innerHTML=keys.length?keys.map(k=>{const x=s[k]||{},st=srcState(x),ok=st==='ok',tip=ok?`${SRC_NAMES[k]||k}: ${x.count??0} mục, kiểm tra ${relative(x.checked_at||u)}`:`${SRC_WHY[st]}${x.error?' ('+x.error+')':''}`;return `<li class="src${ok?'':' down'}" tabindex="0" data-tip="${esc(tip)}"><i aria-hidden="true"></i>${esc(SRC_NAMES[k]||k)}${ok&&x.count!=null?` <b class="num">${esc(x.count)}</b>`:''}<span class="sr">${ok?'đang hoạt động':SRC_WHY[st].toLowerCase()}</span></li>`}).join(''):'';
+}
+
+/* ---------- rank view ---------- */
+function renderRank(){
+ syncRankControls();
+ const list=rankList(),top=list[0]?.views||0,total=list.length;
+ const shown=list.slice(0,more?30:10);
+ $('boardTitle').textContent=more&&total>10?`Top ${Math.min(30,total)} video`:'Top 10 video';
+ $('boardSub').textContent=total?`${total} video khớp bộ lọc, xếp theo lượt xem.`+(REF()!==Date.now()?' Dữ liệu đã cũ hơn 2 ngày, khung thời gian tính từ lần quét cuối.':''):'';
+ let html='';
+ if(!total){
+  const hints=relaxHints();
+  const noData=!VIDS.length;
+  html=noData?emptyBox('Chưa có video nào',LOCAL?'Bấm "Quét dữ liệu mới" để lấy video lần đầu.':'Bảng sẽ có dữ liệu sau lần quét tự động tiếp theo (09:00 giờ VN).'):
+   emptyBox('Không có video khớp bộ lọc',hints.length?'Thử nới một bộ lọc dưới đây:':'Hãy chọn ít nhất một nền tảng hoặc mở rộng khoảng thời gian.',hints);
+ } else {
+  html=`<ol class="podium">${shown.slice(0,3).map(podCard).join('')}</ol>`;
+  if(shown.length>3)html+=`<ol class="rows" start="4">${shown.slice(3).map((v,i)=>rowCard(v,i+3,top)).join('')}</ol>`;
+  if(total>10){const extra=Math.min(20,total-10);html+=`<div class="morebar"><button class="btn" type="button" id="moreBtn" aria-expanded="${more}">${more?'Thu gọn':`Xem thêm ${extra} video`}</button></div>`}
+ }
+ $('board').innerHTML=html;
+ renderBars(list);renderDonut(list);
+}
+
+/* ---------- charts ---------- */
+const hiddenSeries=new Set();
+function dailyData(){
+ const d=state.daily;
+ if(d&&typeof d==='object'&&Object.keys(d).length){const dates=Object.keys(d).sort().slice(-30);return {dates,rows:dates.map(k=>d[k]||{}),derived:false}}
+ const ref=REF(),dates=[];for(let i=29;i>=0;i--)dates.push(new Date(ref-i*864e5).toISOString().slice(0,10));
+ const idx=Object.fromEntries(dates.map((k,i)=>[k,i])),rows=dates.map(()=>({}));
+ for(const v of VIDS){if(!Number.isFinite(v._t))continue;const k=new Date(v._t).toISOString().slice(0,10);if(k in idx){const r=rows[idx[k]];r[v.platform]=(r[v.platform]||0)+v.views}}
+ return {dates,rows,derived:true};
+}
+function niceMax(m){if(m<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(m))),s=m/p;return (s<=1?1:s<=2?2:s<=2.5?2.5:s<=5?5:10)*p}
+function drawArea(){
+ const box=$('areaChart'),{dates,rows,derived}=dailyData();
+ const plats=[...VPLATS,...new Set(rows.flatMap(r=>Object.keys(r)).filter(k=>!VPLATS.includes(k)))].filter(p=>rows.some(r=>num(r[p])>0));
+ $('areaSub').textContent=derived?'Tổng lượt xem của các video đã quét, nhóm theo ngày đăng (30 ngày).':'Tổng lượt xem của video đăng mỗi ngày, theo nền tảng (30 ngày).';
+ $('areaLegend').innerHTML=plats.map(p=>`<button type="button" data-series="${esc(p)}" aria-pressed="${!hiddenSeries.has(p)}" style="--pc:${pcol(p)}"><i></i>${esc(pname(p))}</button>`).join('');
+ if(!plats.length||dates.length<2){box.innerHTML=`<div class="empty" style="height:100%;justify-content:center"><p>Chưa đủ dữ liệu theo ngày.</p></div>`;return}
+ const keys=plats.filter(p=>!hiddenSeries.has(p));
+ const W=Math.max(280,box.clientWidth),H=box.clientHeight||240,m={l:46,r:10,t:10,b:24},n=dates.length;
+ const stacks=rows.map(r=>{let acc=0;return keys.map(k=>{const y0=acc;acc+=num(r[k]);return [y0,acc]})});
+ const max=niceMax(Math.max(1,...stacks.map(s=>s.length?s[s.length-1][1]:0)));
+ const X=i=>m.l+i*(W-m.l-m.r)/(n-1),Y=v=>H-m.b-v/max*(H-m.t-m.b);
+ let g='<g class="axis">';
+ for(let i=0;i<=4;i++){const v=max*i/4,y=Y(v);g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${vn(v)}</text>`}
+ const stepL=Math.ceil(n/(W<500?4:7));
+ for(let i=0;i<n;i+=stepL)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':'middle'}">${dates[i].slice(8,10)}/${dates[i].slice(5,7)}</text>`;
+ g+='</g>';
+ let areas='';
+ keys.forEach((k,j)=>{const top=stacks.map((s,i)=>`${X(i).toFixed(1)},${Y(s[j][1]).toFixed(1)}`),bot=stacks.map((s,i)=>`${X(i).toFixed(1)},${Y(s[j][0]).toFixed(1)}`).reverse();areas+=`<path d="M${top.join('L')}L${bot.join('L')}Z" fill="${pcol(k)}" fill-opacity=".88"/><path d="M${top.join('L')}" fill="none" stroke="#1E1233" stroke-width="2"/>`});
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" tabindex="0" role="img" aria-label="Biểu đồ vùng xếp chồng lượt xem theo ngày, ${esc(keys.map(pname).join(', '))}. Dùng phím mũi tên trái phải để xem từng ngày.">${g}${areas}<line id="aGuide" y1="${m.t}" y2="${H-m.b}" stroke="#F7F2FF" stroke-width="1" opacity="0" stroke-dasharray="3 3"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="aHit"/></svg>`;
+ const svg=box.firstChild;let cur=-1;
+ const show=(i,cx,cy)=>{cur=i;const x=X(i),gd=$('aGuide');gd.setAttribute('x1',x);gd.setAttribute('x2',x);gd.setAttribute('opacity','.7');const r=rows[i],tot=keys.reduce((a,k)=>a+num(r[k]),0);
+  showTip(`<div class="th">${dates[i].slice(8,10)}/${dates[i].slice(5,7)}/${dates[i].slice(0,4)}</div>${keys.slice().reverse().map(k=>`<div class="tr"><span style="--pc:${pcol(k)}"><i></i>${esc(pname(k))}</span><b>${vn(r[k])}</b></div>`).join('')}<div class="tr" style="border-top:1px solid rgba(255,255,255,.12);margin-top:4px;padding-top:4px"><span>Tổng</span><b>${vn(tot)}</b></div>`,cx,cy)};
+ const idxAt=e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)*W/b.width;return Math.max(0,Math.min(n-1,Math.round((px-m.l)/((W-m.l-m.r)/(n-1)))))};
+ svg.addEventListener('pointermove',e=>show(idxAt(e),e.clientX,e.clientY));
+ svg.addEventListener('pointerleave',()=>{$('aGuide')?.setAttribute('opacity','0');hideTip()});
+ svg.addEventListener('blur',()=>{$('aGuide')?.setAttribute('opacity','0');hideTip()});
+ svg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=cur<0?n-1:cur;i=e.key==='Home'?0:e.key==='End'?n-1:Math.max(0,Math.min(n-1,i+(e.key==='ArrowRight'?1:-1)));const b=svg.getBoundingClientRect();show(i,b.left+X(i)*b.width/W,b.top+20)});
+}
+function renderBars(list){
+ const by={};for(const v of list)by[v.platform]=(by[v.platform]||0)+v.views;
+ const tot=Object.values(by).reduce((a,b)=>a+b,0),cnt={};list.forEach(v=>cnt[v.platform]=(cnt[v.platform]||0)+1);
+ const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ $('platBars').innerHTML=rows.length?rows.map(([p,v],i)=>`<div class="bar-row" tabindex="0" data-tip="${esc(`${pname(p)}: ${vn(v)} lượt xem từ ${cnt[p]} video`)}"><div class="bar-top"><span style="--pc:${pcol(p)}"><i></i>${esc(pname(p))}</span><b>${pct(tot?v/tot:0)}</b></div><div class="bar-track"><i style="width:${tot?(v/tot*100).toFixed(1):0}%;background:${RAMP[Math.min(i,RAMP.length-1)]}"></i></div></div>`).join(''):'<p class="bar-foot">Không có video khớp bộ lọc.</p>';
+ $('barFoot').textContent=tot?`Tổng ${vn(tot)} lượt xem từ ${list.length} video.`:'';
+}
+let donutSel=null;
+function renderDonut(list){
+ const order=['casual','hyper_casual','hybrid_casual','other'],by={casual:0,hyper_casual:0,hybrid_casual:0,other:0};
+ for(const v of list){const g=v.genres.find(x=>x in by&&x!=='other')||'other';by[g]+=v.views}
+ const tot=order.reduce((a,k)=>a+by[k],0),R=72,C=2*Math.PI*R,gap=tot?3:0;
+ let off=0,segs='';
+ const parts=order.filter(k=>by[k]>0);
+ for(const k of parts){const len=by[k]/tot*C,d=Math.max(0,len-(parts.length>1?gap:0));segs+=`<circle class="seg" data-g="${k}" cx="95" cy="95" r="${R}" fill="none" stroke="${GENRE[k].c}" stroke-width="24" stroke-dasharray="${d.toFixed(2)} ${(C-d).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" tabindex="0" role="img" aria-label="${esc(GENRE[k].n)}: ${pct(by[k]/tot)}"/>`;off+=len}
+ const topK=parts.slice().sort((a,b)=>by[b]-by[a])[0];
+ const center=k=>k?`<b>${pct(by[k]/tot)}</b><span>${esc(GENRE[k].n)}</span>`:'<b>—</b><span>Chưa có dữ liệu</span>';
+ $('genreDonut').innerHTML=`<svg viewBox="0 0 190 190" aria-hidden="${tot?'false':'true'}"><circle cx="95" cy="95" r="${R}" fill="none" stroke="rgba(255,255,255,.05)" stroke-width="24"/>${segs}</svg><div class="donut-center" id="donutCenter">${center(topK)}</div>`;
+ $('genreLegend').innerHTML=order.map(k=>`<li style="--pc:${GENRE[k].c}"><i></i>${esc(GENRE[k].n)}<b>${tot?pct(by[k]/tot):'—'}</b></li>`).join('');
+ $('genreDonut').querySelectorAll('.seg').forEach(s=>{const k=s.dataset.g,on=e=>{s.classList.add('on');$('donutCenter').innerHTML=center(k);const b=e.clientX!=null?[e.clientX,e.clientY]:(r=>[r.right,r.top])(s.getBoundingClientRect());showTip(`<div class="th">${esc(GENRE[k].n)}</div><div class="tr"><span>Lượt xem</span><b>${vn(by[k])}</b></div><div class="tr"><span>Tỷ lệ</span><b>${pct(by[k]/tot)}</b></div>`,b[0],b[1])},off=()=>{s.classList.remove('on');$('donutCenter').innerHTML=center(topK);hideTip()};
+  s.addEventListener('pointermove',on);s.addEventListener('focus',on);s.addEventListener('pointerleave',off);s.addEventListener('blur',off)});
+ if(!HAS_GENRE)$('genreLegend').insertAdjacentHTML('afterend','');
+}
+const tip=$('tip');
+function showTip(html,x,y){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let l=x+14,t=y+14;if(l+r.width>innerWidth-8)l=x-r.width-14;if(t+r.height>innerHeight-8)t=y-r.height-14;tip.style.transform=`translate(${Math.max(8,l)}px,${Math.max(8,t)}px)`}
+function hideTip(){tip.hidden=true}
+document.addEventListener('pointerover',e=>{const t=e.target.closest?.('[data-tip]');if(t)showTip(esc(t.dataset.tip),e.clientX,e.clientY)});
+document.addEventListener('pointerout',e=>{const t=e.target.closest?.('[data-tip]');if(t&&!t.contains(e.relatedTarget))hideTip()});
+document.addEventListener('focusin',e=>{const t=e.target.closest?.('[data-tip]');if(t){const r=t.getBoundingClientRect();showTip(esc(t.dataset.tip),r.left,r.bottom)}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('[data-tip]'))hideTip()});
+document.addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- live view ---------- */
+// Huya/Douyu publish a popularity (heat) score, not concurrent viewers; SOOP/CHZZK publish real viewer counts.
+const HEAT=new Set(['huya','douyu']);
+const audience=v=>HEAT.has(v.platform)?vn(v.viewers)+' độ hot':vn(v.viewers)+' đang xem';
+function liveCard(v,i){const r=i+1;return `<li class="lv lv-${r}"><a ${vlink(v)} aria-label="Hạng ${r}: ${esc(v.title)}, ${esc(audience(v))}, ${esc(pname(v.platform))}">${thumb(v,`<span class="onair">LIVE</span><span class="watch${HEAT.has(v.platform)?' heat':''}">${esc(audience(v))}</span>`)}<div class="lv-body"><span class="lv-rank" aria-hidden="true">${r}</span><h3 class="clamp2">${esc(v.title)}</h3><div class="lv-meta">${pbadge(v.platform)}<span>${esc(v.streamer||'')}</span>${v.game?`<span>${esc(v.game)}</span>`:''}</div></div></a></li>`}
+function renderLive(){
+ syncLiveControls();
+ const list=liveList(),shown=list.slice(0,30);
+ const cap=state.lives_captured_at||LIVES.map(x=>x.captured_at).filter(Boolean).sort().pop();
+ $('liveCaptured').textContent=cap?`Số liệu lúc ${clock(cap)} (${relative(cap)}). Số người xem thay đổi liên tục.`:'Chưa có số liệu live trong lần quét này.';
+ const ps=new Set(list.map(v=>v.platform)),mixed=[...ps].some(p=>HEAT.has(p))&&[...ps].some(p=>!HEAT.has(p));
+ $('liveSub').textContent=list.length?`${list.length} phòng khớp bộ lọc, xếp theo con số nền tảng công bố.`+(mixed?' Huya và Douyu dùng điểm "độ hot", SOOP và CHZZK dùng số người đang xem, nên hai nhóm không so sánh trực tiếp được. Chọn một nền tảng để có thứ hạng chuẩn.':''):'';
+ $('liveBoard').innerHTML=shown.length?`<ol class="live-grid">${shown.map(liveCard).join('')}</ol>`:(LIVES.length?emptyBox('Không có phòng live khớp bộ lọc','Thử bật thêm nền tảng, chọn "Tất cả" khu vực hoặc tắt "Chỉ game mobile casual".'):emptyBox('Chưa có dữ liệu live','Huya, Douyu, SOOP và CHZZK sẽ xuất hiện ở đây sau lần quét có nguồn live.'));
+}
+
+/* ---------- secondary views (kept from v3, restyled) ---------- */
+function statusTag(obj){const t=(obj?.status||'').toLowerCase();return t.startsWith('ok')?'ok':t.includes('error')?'bad':''}
 function drawMap(){
  const svg=$('worldMap');svg.innerHTML='';const N='http://www.w3.org/2000/svg';
- const grid=document.createElementNS(N,'g');[0,120,240,360,480].forEach(y=>{let l=document.createElementNS(N,'line');l.setAttribute('x1',0);l.setAttribute('x2',960);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','gridline');grid.appendChild(l)});svg.appendChild(grid);
- for(let sh of shapes){let p=document.createElementNS(N,'path');p.setAttribute('d',sh.d);p.setAttribute('data-code',sh.code);p.setAttribute('class','country');p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label',ccName(sh.code));p.appendChild(document.createElementNS(N,'title')).textContent=ccName(sh.code);svg.appendChild(p)}
- svg.addEventListener('click',e=>{let t=e.target.closest('[data-code]');if(t)selectMarket(t.dataset.code,'videos')});
- svg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.dataset?.code)selectMarket(e.target.dataset.code,'videos')});
+ const grid=document.createElementNS(N,'g');[0,120,240,360,480].forEach(y=>{const l=document.createElementNS(N,'line');l.setAttribute('x1',0);l.setAttribute('x2',960);l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('class','gridline');grid.appendChild(l)});svg.appendChild(grid);
+ for(const sh of shapes){const p=document.createElementNS(N,'path');p.setAttribute('d',sh.d);p.setAttribute('data-code',sh.code);p.setAttribute('class','country');p.setAttribute('role','button');p.setAttribute('tabindex','0');p.setAttribute('aria-label',ccName(sh.code));p.appendChild(document.createElementNS(N,'title')).textContent=ccName(sh.code);svg.appendChild(p)}
+ svg.addEventListener('click',e=>{const t=e.target.closest('[data-code]');if(t)selectMarket(t.dataset.code)});
+ svg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.dataset?.code)selectMarket(e.target.dataset.code)});
  repaintMap();
 }
-function repaintMap(){for(let el of $('worldMap').querySelectorAll('.country')){let code=el.dataset.code,rec=countryData[code],hasVideo=(rec?.videos||0)>0,hasSignal=(rec?.signals||0)>0;el.setAttribute('class','country'+(hasVideo?' video':hasSignal?' signal':'')+(code===market?' selected':''));el.setAttribute('title',ccName(code)+' • '+(rec?.videos||0)+' videos / '+(rec?.signals||0)+' search signals')}}
-function view(n){active=n;document.querySelectorAll('[data-pane]').forEach(x=>x.classList.toggle('hidden',x.dataset.pane!==n));document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x.dataset.view===n));let labels={overview:['Tổng quan toàn cầu','World Radar','Quan sát gaming theo thị trường, không phải danh sách kênh cố định.'],videos:['Video Radar','Gaming Videos','Các video có link và số liệu được nguồn cung cấp.'],countries:['Quốc gia','Country Explorer','Từng thị trường — có dữ liệu, không hỗ trợ hoặc chưa quét.'],signals:['Search Signals','Search Signals','Đột biến tìm kiếm gaming theo quốc gia từ Google Trends RSS.'],creators:['Creator Radar','Creators Found','Creator tự phát hiện qua video quét thật.'],settings:['Cài đặt','Sources & Transparency','Nguồn dữ liệu, mức độ phủ và cách chạy local miễn phí.']};let a=labels[n];$('crumbTitle').textContent=a[0];$('sectionTitle').textContent=a[1];$('sectionSub').textContent=a[2];if(n==='videos')renderVideos();if(n==='countries')renderCountries();if(n==='signals')renderSignals();if(n==='creators')renderCreators();if(n==='settings')renderSettings();window.scrollTo({top:0,behavior:'smooth'})}
-function selectMarket(code,n='videos'){market=code;if(n==='videos')$('videoCountry').value=code;if(n==='signals')$('signalCountry').value=code;repaintMap();view(n)}
-function renderMeta(){let current=videos().filter(x=>!x.stale),cross=current.filter(x=>x.markets?.length>1);$('metricCountries').textContent=state.countries_successful_this_run||0;$('metricCountriesSub').textContent=(state.countries_catalog_total||catalog.length)+' mã quốc gia / lãnh thổ có trong danh mục';$('metricVideos').textContent=current.length;$('metricSignals').textContent=signals().filter(x=>!x.stale).length;$('metricCross').textContent=cross.length;$('sideVideoCount').textContent=videos().length;$('sideCountryCount').textContent=catalog.length;$('sideSignalCount').textContent=signals().length;$('mapStatus').textContent=catalog.length+' mã thị trường';let hasVideo=!!state.has_personal_youtube_key||videos().some(x=>x.sources?.some(s=>s.includes('Invidious')));$('sourceMode').textContent=state.updated_at?(hasVideo?'VIDEO + SEARCH':'SEARCH SIGNALS'):'CHƯA QUÉT';$('sourceMode').className='tag '+(hasVideo?'mint':'warning');$('topUpdated').textContent=state.updated_at?'Quét '+relative(state.updated_at):'Chưa quét dữ liệu';$('healthStatus').textContent=state.updated_at?'Đã chạy '+(state.run_number||1)+' lần':'Chưa quét live';$('healthDetails').textContent=state.errors?.length?state.errors.length+' lỗi nguồn':'Nguồn công khai';$('dailyHeader').textContent=hasVideo?'Video regional charts':'Để tự săn video thật';$('dailyInfo').textContent=hasVideo?'Số view công khai là view toàn cầu, không phải view riêng trong mỗi quốc gia.':'Không có API key cá nhân thì SCOUT chỉ quét search signals miễn phí. Cấu hình key cá nhân để quét video và view từ YouTube theo quốc gia.'}
-function renderTopCountries(){let rows=countries().filter(x=>(x.videos||0)+(x.signals||0)>0).sort((a,b)=>(b.videos+b.signals)-(a.videos+a.signals)).slice(0,10);$('topCountries').innerHTML=rows.length?rows.map((c,i)=>{let n=c.videos+c.signals,max=rows[0].videos+rows[0].signals;return `<button class="rank-row" data-market="${esc(c.code)}"><span class="index">${String(i+1).padStart(2,'0')}</span><span class="name">${flag(c.code)} ${esc(c.name)}</span><span class="counter">${c.videos}v / ${c.signals}s</span><span class="barwrap"><i style="width:${Math.max(4,Math.round(n/max*100))}%"></i></span></button>`}).join(''):empty('Chưa có dữ liệu theo quốc gia',(LOCAL?'Mở trên localhost rồi quét để xây xếp hạng thực tế.':'Dữ liệu sẽ có sau lần quét tự động đầu tiên.'));$('topCountries').querySelectorAll('[data-market]').forEach(e=>e.onclick=()=>selectMarket(e.dataset.market))}
-function listedVideos(limit){let a=videos().filter(x=>!x.stale).slice().sort((x,y)=>(y.trend_score||0)-(x.trend_score||0));return limit?a.slice(0,limit):a}
-function renderVideoCard(v){const saved=local.saved.includes(v.id),regions=v.markets||[],sources=(v.sources||[]).map(x=>x==='YouTube localized search'?'LOCAL SEARCH':x==='YouTube regional chart'?'REGIONAL CHART':'THIRD-PARTY');const globalViews=v.views_global==null?'Chưa có':shortNumber(v.views_global);let marketPills=regions.slice(0,6).map(marketButton).join('')+(regions.length>6?`<span class="tag">+${regions.length-6}</span>`:'');let rank=market!=='ALL'?v.market_ranks?.[market]:null;return `<article class="video-card"><a class="video-thumb" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer" aria-label="Mở video ${esc(v.title)}"><img src="${esc(safeUrl(v.thumbnail))}" loading="lazy" alt="YouTube thumbnail" onerror="this.style.display='none'"><span class="sourcechip">${esc(sources[0]||'YOUTUBE')}</span><span class="length">${duration(v.duration_seconds)}</span></a><div class="video-content"><div class="video-over"><span class="tiny">${esc(v.format||'Gameplay')}</span><span class="tag ${v.short_length_candidate?'mint':''}">${v.short_length_candidate?'≤3 MIN CANDIDATE':esc(v.game||'GAMING')}</span>${v.stale?'<span class="tag warning">LƯỢT QUÉT CŨ</span>':''}</div><h3><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${esc(v.title)}</a></h3><div class="video-info"><span>◉ <strong>${esc(v.creator||'Unknown')}</strong></span><span>▶ <strong>${globalViews}</strong> views toàn cầu</span><span>◎ <strong>${regions.length}</strong> thị trường</span>${rank?`<span>Rank thị trường: <strong>#${rank}</strong></span>`:''}<span>◷ ${relative(v.published_at)}</span></div><div class="market-badges">${marketPills||'<span class="tiny">Market unavailable</span>'}</div><div class="video-bottom"><span class="score">SCOUT Score <b>${Number(v.trend_score||0).toFixed(0)}</b><span style="font-weight:500;color:#8da5b7;font-size:10px"> /100 (heuristic)</span></span><span class="video-actions"><button class="iconbtn ${saved?'saved':''}" data-save="${esc(v.id)}">${saved?'♥ Đã lưu':'♡ Lưu'}</button><button class="iconbtn" data-brief="${esc(v.id)}">✎ Creative brief</button><a class="iconbtn" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">↗ Video</a></span></div></div></article>`}
-function cardEvents(root){root.querySelectorAll('[data-save]').forEach(e=>e.onclick=()=>{let id=e.dataset.save;if(local.saved.includes(id))local.saved=local.saved.filter(x=>x!==id);else local.saved.push(id);saveLocal();renderVideos();renderOverviewVideos();toast(local.saved.includes(id)?(LOCAL?'Đã lưu vào Mac':'Đã lưu trong trình duyệt'):'Đã bỏ lưu')});root.querySelectorAll('[data-brief]').forEach(e=>e.onclick=()=>creativeBrief(e.dataset.brief));root.querySelectorAll('[data-market]').forEach(e=>e.onclick=()=>selectMarket(e.dataset.market))}
-function renderOverviewVideos(){let x=listedVideos(4);$('overviewVideos').innerHTML=x.length?x.map(renderVideoCard).join(''):empty('Chưa có video được quét','Chế độ không API key vẫn tìm tín hiệu gaming theo quốc gia. Để có link video và views thật, dùng YouTube Data API cá nhân hoặc nguồn video công khai được hỗ trợ.');cardEvents($('overviewVideos'))}
-function filteredVideos(){let q=$('videoSearch').value.toLowerCase(),fmt=$('videoFormat').value,short=$('shortOnly').checked,hide=$('hideStale').checked,saved=$('savedOnly').checked,sort=$('videoSort').value;let arr=videos().filter(v=>(market==='ALL'||(v.markets||[]).includes(market))&&(fmt==='ALL'||v.format===fmt)&&(!short||v.short_length_candidate)&&(!hide||!v.stale)&&(!saved||local.saved.includes(v.id))&&(v.title+' '+v.creator+' '+v.game+' '+v.format).toLowerCase().includes(q));const cmp={score:(a,b)=>(b.trend_score||0)-(a.trend_score||0),recent:(a,b)=>Date.parse(b.published_at||'0')-Date.parse(a.published_at||'0'),views:(a,b)=>(b.views_global||0)-(a.views_global||0),cross:(a,b)=>(b.markets?.length||0)-(a.markets?.length||0),velocity:(a,b)=>(b.velocity_global_per_day||0)-(a.velocity_global_per_day||0)};return arr.sort(cmp[sort])}
-function renderVideos(){let a=filteredVideos(),pageSize=14,start=page*pageSize;let rows=a.slice(start,start+pageSize);$('fullVideos').innerHTML=rows.length?rows.map(renderVideoCard).join(''):empty('Không có video khớp bộ lọc','Nếu chưa có API key cá nhân, SCOUT sẽ chỉ có Google Trends search signals. Đặt lại bộ lọc hoặc xem phần Sources & Settings.');cardEvents($('fullVideos'));let total=Math.max(1,Math.ceil(a.length/pageSize));if(page>=total){page=0;return renderVideos()}$('videosPagination').innerHTML=a.length?`<button id="prevPage" ${page===0?'disabled':''}>← Trước</button><span>Trang ${page+1}/${total} · ${a.length} video</span><button id="nextPage" ${page+1>=total?'disabled':''}>Sau →</button>`:'';if($('prevPage'))$('prevPage').onclick=()=>{page--;renderVideos()};if($('nextPage'))$('nextPage').onclick=()=>{page++;renderVideos()}}
-function renderCountries(){let q=$('countrySearch').value.trim().toLowerCase(),reg=$('regionFilter').value,sort=$('countrySort').value;let list=catalog.filter(c=>(reg==='ALL'||c.region===reg)&&(c.name+' '+c.code+' '+c.region).toLowerCase().includes(q));if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==='recent')list.sort((a,b)=>(Date.parse(countryData[b.code]?.last_scan)||0)-(Date.parse(countryData[a.code]?.last_scan)||0));else list.sort((a,b)=>{let ca=countryData[a.code],cb=countryData[b.code];return ((cb?.videos||0)+(cb?.signals||0))-((ca?.videos||0)+(ca?.signals||0))||a.name.localeCompare(b.name)});$('countryRows').innerHTML=list.map(c=>{let x=countryData[c.code]||{};let s=x.status||'Not scanned';return `<tr data-country="${esc(c.code)}"><td><strong>${flag(c.code)} ${esc(c.name)}</strong> <span class="tiny">${c.code}</span></td><td>${esc(c.region)}</td><td>${x.videos||0}</td><td>${x.signals||0}</td><td><span class="status ${statusClass(x)}">${esc(s)}</span></td><td>${x.last_scan?relative(x.last_scan):'—'}</td></tr>`}).join('');$('countryRows').querySelectorAll('[data-country]').forEach(x=>x.onclick=()=>selectMarket(x.dataset.country))}
-function renderSignals(){let q=$('signalSearch').value.toLowerCase(),c=$('signalCountry').value;let rows=signals().filter(x=>(c==='ALL'||x.country===c)&&((x.title||'')+' '+ccName(x.country)).toLowerCase().includes(q));$('signalList').innerHTML=rows.length?rows.slice(0,200).map(s=>`<article class="signal-card"><div class="signal-meta"><div class="card-group"><span class="tag violet">GOOGLE TRENDS RSS</span><span class="tiny">${flag(s.country)} ${esc(ccName(s.country))}</span>${s.stale?'<span class="tag warning">CŨ</span>':''}</div><span class="tiny">${relative(s.published_at)}</span></div><h3>${esc(s.title)}</h3><p>Ước lượng lượt tìm kiếm (theo RSS): <strong>${esc(s.approx_traffic||'Không có')}</strong> · Không phải video views · ${esc(s.game||'Gaming')}</p><div class="card-group"><a class="btn small" href="${esc(safeUrl(s.youtube_search))}" target="_blank" rel="noopener noreferrer">↗ Tìm video liên quan</a><a class="btn small" href="${esc(safeUrl(s.google_url))}" target="_blank" rel="noopener noreferrer">↗ Google Trends</a><button class="btn small" data-market="${esc(s.country)}">Lọc ${esc(s.country)}</button></div></article>`).join(''):empty('Chưa tìm thấy tín hiệu gaming','RSS Trends chỉ cung cấp một số xu hướng tìm kiếm mới nhất; thiếu game trong danh sách không có nghĩa không có gaming trends.');$('signalList').querySelectorAll('[data-market]').forEach(x=>x.onclick=()=>selectMarket(x.dataset.market,'signals'))}
-function renderCreators(){let by={};for(const v of videos().filter(v=>!v.stale)){let key=v.creator_id||v.creator||'Unknown';if(!by[key])by[key]={name:v.creator||'Unknown',videos:0,regions:new Set(),examples:[],globalViews:0};let x=by[key];x.videos++;(v.markets||[]).forEach(c=>x.regions.add(c));if(x.examples.length<2)x.examples.push(v);x.globalViews+=v.views_global||0}let a=Object.values(by).sort((a,b)=>b.regions.size-a.regions.size||b.videos-a.videos).slice(0,40);$('creatorGrid').innerHTML=a.length?a.map((c,i)=>`<article class="help-card"><div class="card-group"><span class="tag mint">#${i+1} DISCOVERED</span><span class="tiny">${c.regions.size} thị trường</span></div><h3 style="margin-top:11px">${esc(c.name)}</h3><p>${c.videos} video xuất hiện trong lần quét · ${shortNumber(c.globalViews)} tổng view toàn cầu (không loại trùng các video thuộc cùng creator)</p><div style="margin-top:10px">${c.examples.map(v=>`<p style="margin:5px 0"><a style="color:var(--mint)" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">↗ ${esc(v.title.slice(0,85))}</a></p>`).join('')}</div></article>`).join(''):empty('Chưa có creator được phát hiện','Creator Radar sẽ tự hình thành khi có nguồn video thực, không cần nhập danh sách influencer.')}
-function renderSettings(){let rows=[['Lần quét',String(state.run_number||0)],['Quốc gia/vùng lãnh thổ (catalog)',String(catalog.length)],['Country được quét thành công',String(state.countries_successful_this_run||0)],['Mode',state.mode||'—'],['Personal YouTube key',state.has_personal_youtube_key?'Detected (not exposed)':'Not configured'],['YouTube supported regions reported',String(state.regions_supported_by_youtube||0)],['Updated',state.updated_at||'Not yet'],['Google Trends RSS calls',String(state.request_counts?.google_trends||0)],['YouTube chart calls',String(state.request_counts?.youtube_chart||0)],['Localized search regions attempted',String(state.request_counts?.youtube_search||0)]];$('settingsStats').innerHTML=rows.map(([k,v])=>`<div><span style="color:#758aa1">${esc(k)}:</span> <strong>${esc(v)}</strong></div>`).join('');let errors=state.errors||[];$('errorLog').innerHTML=errors.length?errors.slice(0,28).map(x=>`<div><span style="color:#f6af99">${esc(x.country||'GLOBAL')}</span> · ${esc(x.source)} — ${esc(x.error)}</div>`).join(''):'<div>Chưa có lỗi được ghi nhận hoặc chưa quét live.</div>'}
-function fillCountrySelectors(){for(let select of [$('videoCountry'),$('signalCountry')]){select.innerHTML='<option value="ALL">Tất cả quốc gia</option>'+catalog.map(c=>`<option value="${c.code}">${esc(c.name)} (${c.code})</option>`).join('')}}
-function creativeBrief(id){let v=videos().find(x=>x.id===id);if(!v)return;const format=v.format||'Gameplay',reaction=format==='Reaction'||format==='Comedy';creativeText=`SCOUT CREATIVE BRIEF — METADATA-ONLY (CHƯA XEM VIDEO)\n\nREFERENCE\n${v.title}\n${v.url}\nCreator: ${v.creator}\nObserved markets: ${(v.markets||[]).join(', ')}\nTotal worldwide views: ${v.views_global??'Unknown'}\n\nHOOK / 0–3s\n${reaction?'Kịch bản reaction có người thật: bật lên một biểu cảm bất ngờ và đặt thử thách đơn giản, không khẳng định đây là chi tiết video gốc.':'Mở bằng tình huống gameplay dễ hiểu, thể hiện mục tiêu hoặc chướng ngại vật trong 2 giây đầu.'}\n\nBODY / 3–12s\nDựa trên game và format trong title, xây tình huống có nguyên nhân → phản ứng → hệ quả; chuyển camera hợp lý.\n\nPAYOFF / 12–17s\nTạo cú comeback/chiến thắng hoặc fail có cơ sở vật lý; nếu là creator talking-head, thoại/lip sync phải khớp hành động.\n\nCTA / 17–20s\nMột CTA ngắn. Giữ tỷ lệ 9:16.\n\nQC & SOURCE\nMetadata không xác minh facecam/người thật/độ dài Shorts. Mở video gốc và xác thực bằng mắt trước khi sản xuất.`;$('modalTitle').textContent='Creative concept từ '+v.creator;$('modalContent').textContent=creativeText;$('creativeModal').classList.add('show')}
-function exportCSV(){let rows=[['record_type','country','title','url','creator','published_at','global_views','global_likes','market_rank','market_count','source','scout_score','notes']];let use=active==='signals'?'signals':'videos';if(use==='signals'){for(const s of signals())rows.push(['search_signal',s.country,s.title,s.youtube_search,'',s.published_at,s.approx_traffic,'','',1,s.source,'',''])}else{for(const v of videos()){let markets=v.markets?.length?v.markets:[''];for(const code of markets)rows.push(['video',code,v.title,v.url,v.creator,v.published_at,v.views_global,v.likes_global,v.market_ranks?.[code],v.market_count,(v.sources||[]).join(';'),v.trend_score,local.notes[v.id]||''])}}let csv='\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');download('SCOUT_GLOBAL_'+use+'_'+new Date().toISOString().slice(0,10)+'.csv',csv,'text/csv;charset=utf-8');toast('Đã xuất '+(rows.length-1)+' dòng dữ liệu thực')}
-async function refreshData(silent=false){try{let r=await fetch('/api/state?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Local server unavailable');let a=await r.json();Object.assign(state,a);Object.keys(countryData).forEach(k=>delete countryData[k]);countries().forEach(x=>countryData[x.code]=x);renderAll()}catch{if(!silent)toast('Không tải được data live. Kiểm tra SCOUT Autopilot.',true)}}
-async function sync(){let btn=$('syncBtn');btn.disabled=true;btn.textContent='◎ Đang khởi động quét...';try{const r=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok){let x=await r.json().catch(()=>({error:'Local server unavailable'}));throw Error(x.error||'Server unavailable')}toast('Đã khởi động quét trên Mac. Giao diện sẽ nhận kết quả khi xong.');let poll=0;const loop=async()=>{let x=await (await fetch('/api/status')).json();if(x.job.running){btn.textContent='◎ Đang quét các quốc gia...';if(++poll<600){setTimeout(loop,1800);return}}if(x.job.status==='completed'){await refreshData();toast('Quét dữ liệu quốc gia đã hoàn thành.')}else if(x.job.status==='error'){toast('Quét lỗi: '+(x.job.error||'Kiểm tra Logs trong Terminal').slice(0,180),true)}btn.disabled=false;btn.textContent='↻ Quét dữ liệu mới'};setTimeout(loop,1300)}catch(e){toast('Mở http://127.0.0.1:8765 sau khi chạy python3 server.py. '+e.message,true);btn.disabled=false;btn.textContent='↻ Quét dữ liệu mới'}}
-function renderAll(){renderMeta();repaintMap();renderTopCountries();renderOverviewVideos();renderCountries();renderVideos();renderSignals();renderCreators();renderSettings()}
-for(const b of document.querySelectorAll('[data-view]'))b.addEventListener('click',()=>view(b.dataset.view));
-for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>view(b.dataset.jump);
-for(const x of ['videoSearch','videoCountry','videoFormat','videoSort','shortOnly','hideStale','savedOnly'])$(x).addEventListener(x==='videoSearch'?'input':'change',()=>{if(x==='videoCountry'){market=$('videoCountry').value;repaintMap()}page=0;renderVideos()});
+function repaintMap(){for(const el of $('worldMap').querySelectorAll('.country')){const code=el.dataset.code,rec=countryData[code],hv=(rec?.videos||0)>0,hs=(rec?.signals||0)>0;el.setAttribute('class','country'+(hv?' video':hs?' signal':'')+(code===market?' selected':''));el.querySelector('title').textContent=ccName(code)+': '+(rec?.videos||0)+' video, '+(rec?.signals||0)+' tín hiệu'}}
+function selectMarket(code){market=code;repaintMap();renderMarketSide();if(view!=='markets')go('markets');else $('marketSide').scrollIntoView({block:'nearest'})}
+function renderMarketSide(){
+ const sel=market!=='ALL';$('marketClear').hidden=!sel;$('topCountries').hidden=sel;$('marketVideos').hidden=!sel;
+ if(!sel){$('marketSideTitle').textContent='Thị trường nhiều dữ liệu nhất';$('marketSideSub').textContent='Số video / tín hiệu trong lần quét, không phải lượt xem trong nước.';renderTopCountries();return}
+ const vs=VIDS.filter(v=>(v.markets||[]).includes(market)).sort((a,b)=>b.views-a.views).slice(0,12);
+ $('marketSideTitle').textContent=flag(market)+' '+ccName(market);$('marketSideSub').textContent=vs.length?'Video xuất hiện ở thị trường này, xếp theo lượt xem.':'Chưa có video cho thị trường này.';
+ $('marketVideos').innerHTML=vs.map(v=>`<li><a ${vlink(v)}>${thumb(v)}<div><b class="clamp2">${esc(v.title)}</b><span>${esc(pname(v.platform))}, ${esc(vn(v.views))} lượt xem</span></div></a></li>`).join('');
+}
+function renderTopCountries(){const rows=countries().filter(x=>(x.videos||0)+(x.signals||0)>0).sort((a,b)=>(b.videos+b.signals)-(a.videos+a.signals)).slice(0,12);$('topCountries').innerHTML=rows.length?rows.map((c,i)=>{const n=c.videos+c.signals,max=rows[0].videos+rows[0].signals;return `<button class="rank-row" type="button" data-market="${esc(c.code)}"><span class="index">${i+1}</span><span class="name">${flag(c.code)} ${esc(c.name)}</span><span class="counter">${c.videos} video, ${c.signals} tín hiệu</span><span class="barwrap"><i style="width:${Math.max(4,Math.round(n/max*100))}%"></i></span></button>`}).join(''):'<p style="padding:0 10px;color:var(--chalk-3)">Chưa có dữ liệu theo quốc gia.</p>';$('topCountries').querySelectorAll('[data-market]').forEach(e=>e.onclick=()=>selectMarket(e.dataset.market))}
+function renderCountries(){const q=$('countrySearch').value.trim().toLowerCase(),reg=$('regionFilter').value,sort=$('countrySort').value;const list=catalog.filter(c=>(reg==='ALL'||c.region===reg)&&(c.name+' '+c.code+' '+c.region).toLowerCase().includes(q));if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name));else if(sort==='recent')list.sort((a,b)=>(Date.parse(countryData[b.code]?.last_scan)||0)-(Date.parse(countryData[a.code]?.last_scan)||0));else list.sort((a,b)=>{const ca=countryData[a.code],cb=countryData[b.code];return((cb?.videos||0)+(cb?.signals||0))-((ca?.videos||0)+(ca?.signals||0))||a.name.localeCompare(b.name)});$('countryRows').innerHTML=list.map(c=>{const x=countryData[c.code]||{};return `<tr data-country="${esc(c.code)}" tabindex="0"><td><strong>${flag(c.code)} ${esc(c.name)}</strong> <span style="color:var(--chalk-3)">${esc(c.code)}</span></td><td>${esc(c.region)}</td><td class="num">${x.videos||0}</td><td class="num">${x.signals||0}</td><td><span class="tag ${statusTag(x)}">${esc(x.status||'Chưa quét')}</span></td><td>${x.last_scan?esc(relative(x.last_scan)):'—'}</td></tr>`}).join('');$('countryRows').querySelectorAll('[data-country]').forEach(x=>{x.onclick=()=>selectMarket(x.dataset.country);x.onkeydown=e=>{if(e.key==='Enter')selectMarket(x.dataset.country)}})}
+function renderSignals(){const q=$('signalSearch').value.toLowerCase(),c=$('signalCountry').value;const rows=signals().filter(x=>(c==='ALL'||x.country===c)&&((x.title||'')+' '+ccName(x.country)).toLowerCase().includes(q));$('signalList').innerHTML=rows.length?rows.slice(0,200).map(s=>`<article class="signal-card"><div class="signal-meta"><div class="card-group"><span class="tag violet">Google Trends</span><span>${flag(s.country)} ${esc(ccName(s.country))}</span>${s.stale?'<span class="tag">Lượt quét cũ</span>':''}</div><span>${esc(relative(s.published_at))}</span></div><h3>${esc(s.title)}</h3><p>Lượt tìm kiếm ước tính: <strong>${esc(s.approx_traffic||'không có')}</strong>. Đây không phải lượt xem video.</p><div class="card-group"><a class="btn small" href="${esc(safeUrl(s.youtube_search))}" target="_blank" rel="noopener noreferrer">Tìm video liên quan</a><a class="btn small" href="${esc(safeUrl(s.google_url))}" target="_blank" rel="noopener noreferrer">Mở Google Trends</a><button class="btn small" type="button" data-market="${esc(s.country)}">Xem ${esc(s.country)} trên bản đồ</button></div></article>`).join(''):emptyBox('Chưa thấy tín hiệu game','Google Trends RSS chỉ có vài xu hướng mới nhất mỗi quốc gia; không thấy game ở đây không có nghĩa là không có trend.');$('signalList').querySelectorAll('[data-market]').forEach(x=>x.onclick=()=>selectMarket(x.dataset.market))}
+function renderCreators(){const by={};for(const v of VIDS){const key=v.platform+':'+(v.creator_id||v.creator||'?');if(!by[key])by[key]={name:v.creator||'Không rõ kênh',platform:v.platform,videos:0,views:0,examples:[]};const x=by[key];x.videos++;x.views+=v.views;x.examples.push(v)}const a=Object.values(by).sort((a,b)=>b.views-a.views).slice(0,40);$('creatorGrid').innerHTML=a.length?a.map((c,i)=>`<article class="help-card"><div class="card-group"><span class="tag ok">Hạng ${i+1}</span>${pbadge(c.platform)}<span style="color:var(--chalk-3);font-size:13px">${c.videos} video</span></div><h3 style="margin-top:10px">${esc(c.name)}</h3><p>${esc(vn(c.views))} lượt xem cộng dồn từ các video đã quét.</p><div style="margin-top:8px">${c.examples.sort((x,y)=>y.views-x.views).slice(0,2).map(v=>`<p style="margin:4px 0"><a style="color:var(--lime)" href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer">${esc(String(v.title||'').slice(0,90))}</a></p>`).join('')}</div></article>`).join(''):emptyBox('Chưa có creator','Danh sách tự hình thành khi có video được quét.')}
+function renderSettings(){
+ const s=sources(),keys=[...SRC_ORDER.filter(k=>s[k]),...Object.keys(s).filter(k=>!SRC_ORDER.includes(k))];
+ $('sourceRows').innerHTML=keys.length?keys.map(k=>{const x=s[k]||{},st=srcState(x),ok=st==='ok';return `<tr><td><strong>${esc(SRC_NAMES[k]||k)}</strong>${x.kind?` <span style="color:var(--chalk-3)">${x.kind==='live'?'live':x.kind==='signal'?'tìm kiếm':'video'}</span>`:''}</td><td><span class="tag ${ok?'ok':st==='off'?'':'bad'}">${ok?'Hoạt động':SRC_WHY[st]}</span></td><td class="num">${esc(x.count??'—')}</td><td>${x.checked_at?esc(clock(x.checked_at)):'—'}</td><td>${esc(x.error||'')}</td></tr>`}).join(''):'<tr><td colspan="5">Chưa có thông tin nguồn. Bảng sẽ có sau lần quét đầu tiên.</td></tr>';
+ const rows=[['Lần quét',String(state.run_number||0)],['Cập nhật',state.updated_at?clock(state.updated_at):'Chưa quét'],['Chế độ',state.mode||'—'],['Video trong dữ liệu',String(VIDS.length)],['Phòng live',String(LIVES.length)],['Quốc gia quét thành công',String(state.countries_successful_this_run||0)+' / '+(state.countries_catalog_total||catalog.length)],['YouTube key cá nhân',state.has_personal_youtube_key?'Đã cấu hình (không công khai)':'Chưa cấu hình'],['Lượt gọi Google Trends',String(state.request_counts?.google_trends||0)],['Lượt gọi YouTube chart',String(state.request_counts?.youtube_chart||0)]];
+ $('settingsStats').innerHTML=rows.map(([k,v])=>`<div><span style="color:var(--chalk-3)">${esc(k)}:</span> <strong>${esc(v)}</strong></div>`).join('');
+ const errors=state.errors||[];$('errorLog').innerHTML=errors.length?errors.slice(0,40).map(x=>`<div><span style="color:#FF9ACB">${esc(x.country||'GLOBAL')}</span> ${esc(x.source)}: ${esc(x.error)}</div>`).join(''):'<div>Không có lỗi nào được ghi nhận.</div>';
+}
+function fillCountrySelect(){$('signalCountry').innerHTML='<option value="ALL">Tất cả quốc gia</option>'+catalog.map(c=>`<option value="${c.code}">${esc(c.name)} (${c.code})</option>`).join('')}
+
+/* ---------- export ---------- */
+function exportCSV(){
+ let rows,name;
+ if(view==='live'){rows=[['rank','platform','region','title','streamer','game','audience','audience_kind','url','captured_at']];liveList().forEach((v,i)=>rows.push([i+1,pname(v.platform),REG[v.region_group],v.title,v.streamer,v.game,v.viewers,HEAT.has(v.platform)?'heat_score':'viewers',v.url,v.captured_at]));name='live'}
+ else if(view==='signals'){rows=[['country','title','approx_traffic','published_at','youtube_search','source']];signals().forEach(s=>rows.push([s.country,s.title,s.approx_traffic,s.published_at,s.youtube_search,s.source]));name='signals'}
+ else{rows=[['rank','platform','region','title','creator','url','views','likes','comments','is_short','duration_seconds','genres','published_at']];rankList().forEach((v,i)=>rows.push([i+1,pname(v.platform),REG[v.region_group],v.title,v.creator,v.url,v.views,v.likes_global,v.comments_global,v.is_short?'short':'long',v.duration_seconds,v.genres.join(';'),v.published_at]));name='bang-xep-hang'}
+ download(`SCOUT_${name}_${new Date().toISOString().slice(0,10)}.csv`,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+ toast(`Đã xuất ${rows.length-1} dòng`);
+}
+
+/* ---------- mascots (original SCOUT characters) ---------- */
+const INK='#1A0B2E';
+const sil=(shapes,fill)=>`<g fill="${INK}" stroke="${INK}" stroke-width="9" stroke-linejoin="round">${shapes}</g><g fill="${fill}">${shapes}</g>`;
+const eye=(x,y,r=9)=>`<g class="eye" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="${r*.82}" ry="${r}" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="${x+1.5}" cy="${y+2}" r="${r*.5}" fill="${INK}"/><circle cx="${x+3}" cy="${y-1.5}" r="${r*.2}" fill="#fff"/></g>`;
+const shine=(x,y,rx,ry,a=-25)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(${a} ${x} ${y})"/>`;
+const svgWrap=(cls,body)=>`<svg class="mascot ${cls}" viewBox="0 0 120 120" aria-hidden="true">${body}</svg>`;
+const MASCOT={
+ jelly:c=>svgWrap(c,'<g>'+sil('<rect x="16" y="42" width="84" height="64" rx="28"/><circle cx="58" cy="40" r="15"/><circle cx="101" cy="74" r="12"/>','#FF7CC8')+shine(34,58,10,6)+eye(46,74)+eye(72,74)+`<path d="M53 92q6 6 12 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="88" r="5" fill="#FF3F8E" opacity=".75"/><circle cx="86" cy="88" r="5" fill="#FF3F8E" opacity=".75"/></g>`),
+ bean:c=>svgWrap(c,`<path d="M6 50h16M2 64h14M8 78h12" stroke="#F7F2FF" stroke-width="4" stroke-linecap="round" opacity=".55"/><path d="M50 92l-10 12M74 90l10 8M38 62q-12 2-16-8M88 66q12 6 18-4" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`+sil('<ellipse cx="62" cy="56" rx="29" ry="38" transform="rotate(14 62 56)"/>','#FFB23F')+shine(50,34,9,5)+eye(55,50,8)+eye(75,54,8)+`<path d="M56 68q10 12 21 2z" fill="${INK}"/><path d="M98 26q4 7 0 10q-4-3 0-10z" fill="#8FE3FF" stroke="${INK}" stroke-width="2"/><rect x="24" y="100" width="26" height="13" rx="6.5" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M28 109h18" stroke="#C6FF3D" stroke-width="3"/><rect x="78" y="92" width="26" height="13" rx="6.5" fill="#fff" stroke="${INK}" stroke-width="4" transform="rotate(-18 91 98)"/><path d="M82 101l18-6" stroke="#C6FF3D" stroke-width="3"/>`),
+ bolt:c=>svgWrap(c,`<path d="M26 52q-14 4-12 18M94 52q14 4 12 18" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`+sil('<rect x="45" y="62" width="30" height="48" rx="5"/>','#B9C6E8')+`<path d="M45 72l30-6M45 82l30-6M45 92l30-6M45 102l30-6" stroke="${INK}" stroke-width="3.5"/>`+sil('<path d="M60 12l36 14v34l-36 16-36-16V26z"/>','#6FD3FF')+`<path d="M60 12l36 14-36 14-36-14z" fill="#A8E6FF"/><path d="M50 26h20" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`+shine(36,44,7,4,-60)+eye(48,52,8)+eye(72,52,8)+`<path d="M52 64q8 7 16 0" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`),
+ cube:c=>svgWrap(c,sil('<path d="M30 30l8-22 12 20z"/><path d="M80 28l12-20 6 22z"/><path d="M22 36l16-14h68l-14 14v68l14-14V22"/><rect x="22" y="36" width="70" height="70" rx="10"/><path d="M92 36l14-14v68l-14 14z"/>','#9B7BFF')+`<path d="M24 36l14-14h68l-14 14z" fill="#BBA6FF"/><path d="M92 36l14-14v68l-14 14z" fill="#7556E0"/><rect x="34" y="106" width="14" height="8" rx="3" fill="${INK}"/><rect x="66" y="106" width="14" height="8" rx="3" fill="${INK}"/>`+shine(34,50,8,5)+eye(44,68)+eye(70,68)+`<path d="M49 86q4.5 5 8.5 0q4 5 8.5 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="82" r="4.5" fill="#FF7CC8" opacity=".8"/><circle cx="82" cy="82" r="4.5" fill="#FF7CC8" opacity=".8"/>`),
+ capy:c=>svgWrap(c,sil('<ellipse cx="33" cy="33" rx="6" ry="5"/><ellipse cx="87" cy="33" rx="6" ry="5"/><rect x="22" y="28" width="74" height="62" rx="28"/><rect x="36" y="84" width="46" height="28" rx="13"/>','#C98A52')+`<path d="M58 22q-10-16 6-20q10 8-6 20z" fill="#7BD957" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>`+shine(36,44,9,5)+`<g class="eye" style="transform-origin:44px 56px"><path d="M37 56q7-8 14 0" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="45" cy="56" r="3.5" fill="${INK}"/></g><g class="eye" style="transform-origin:74px 56px"><path d="M67 56q7-8 14 0" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle cx="75" cy="56" r="3.5" fill="${INK}"/></g><rect x="33" y="62" width="54" height="26" rx="13" fill="#A86C3A" stroke="${INK}" stroke-width="3.5"/><path d="M49 69l4 3M71 69l-4 3" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/><path d="M55 80q5 3 10 0" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-32 100 86)"><rect x="96" y="40" width="9" height="40" rx="3" fill="#E9EEFF" stroke="${INK}" stroke-width="3.5"/><path d="M98 46v28" stroke="#fff" stroke-width="2"/><rect x="88" y="78" width="25" height="8" rx="3" fill="#C6FF3D" stroke="${INK}" stroke-width="3.5"/><rect x="97" y="85" width="7" height="13" rx="2" fill="#7A4A2A" stroke="${INK}" stroke-width="3"/></g><circle cx="98" cy="96" r="7" fill="#C98A52" stroke="${INK}" stroke-width="3.5"/>`)
+};
+
+/* ---------- hero paint: brush strokes + splats (seeded, so stable) ---------- */
+function rng(s){return()=>(s=(s*16807)%2147483647,(s-1)/2147483646)}
+function brush(x1,y1,x2,y2,w,seed){const r=rng(seed),n=28,dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy),nx=-dy/len,ny=dx/len,top=[],bot=[];for(let i=0;i<=n;i++){const t=i/n,taper=Math.min(1,t*7+.15,(1-t)*3.2+.08),cx=x1+dx*t,cy=y1+dy*t,a=w/2*taper*(.82+.3*r()),b=w/2*taper*(.7+.4*r());top.push([cx+nx*a,cy+ny*a]);bot.push([cx-nx*b,cy-ny*b])}const f=p=>p[0].toFixed(1)+','+p[1].toFixed(1);return 'M'+top.map(f).join('L')+'L'+bot.reverse().map(f).join('L')+'Z'}
+function splat(cx,cy,R,seed){const r=rng(seed),k=22,pts=[];for(let i=0;i<k;i++){const a=i/k*Math.PI*2,rr=R*(i%3===0&&r()>.35?1.25+r()*.45:.72+r()*.24);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}let d='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join('L')+'Z';let drops='';for(let i=0;i<7;i++){const a=r()*Math.PI*2,dd=R*(1.6+r()*1.1),s=R*(.05+r()*.1);drops+=`<circle cx="${(cx+Math.cos(a)*dd).toFixed(1)}" cy="${(cy+Math.sin(a)*dd).toFixed(1)}" r="${s.toFixed(1)}"/>`}return `<path d="${d}"/>${drops}`}
+function paintHero(){
+ $('splash').innerHTML=`<g fill="#9B7BFF" opacity=".55">${splat(1010,120,70,7)}</g><path d="${brush(560,430,1180,170,120,3)}" fill="#C6FF3D"/><path d="${brush(620,180,1150,330,46,11)}" fill="#FF4FA3"/><g fill="#FF4FA3">${splat(760,420,48,19)}</g><g fill="#4CC9F0">${splat(1120,460,26,29)}</g><g fill="#C6FF3D">${splat(980,60,16,37)}</g><g fill="#FFD23F" opacity=".9">${splat(700,90,12,41)}</g>`;
+ $('mascots').innerHTML=MASCOT.bolt('bolt')+MASCOT.jelly('jelly')+MASCOT.cube('cube')+MASCOT.bean('bean')+MASCOT.capy('capy');
+ $('liveMascot').innerHTML=MASCOT.bean('live');
+}
+
+/* ---------- routing ---------- */
+const TITLES={rank:'Video game casual đang nổ nhất',live:'Đang live',markets:'Bản đồ thị trường',signals:'Tín hiệu tìm kiếm',creators:'Creator nổi bật',sources:'Nguồn dữ liệu & lỗi'};
+function setView(v){
+ const changed=v!==view;view=v;
+ document.querySelectorAll('[data-pane]').forEach(x=>x.hidden=x.dataset.pane!==v);
+ document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('moreMenu').open=false;$('moreMenu').classList.toggle('here',!['rank','live'].includes(v));
+ document.title='SCOUT · '+TITLES[v];
+ if(v==='rank'){renderRank();requestAnimationFrame(drawArea)}
+ if(v==='live')renderLive();
+ if(v==='markets'){renderMarketSide();renderCountries()}
+ if(v==='signals')renderSignals();
+ if(v==='creators')renderCreators();
+ if(v==='sources')renderSettings();
+ writeHash();
+ return changed;
+}
+function go(v){location.hash=linkFor(v)}
+window.addEventListener('hashchange',()=>{const v=readHash();if(setView(v))window.scrollTo({top:0})});
+
+/* ---------- events ---------- */
+$('rankFilters').addEventListener('change',onRankChange);
+$('liveFilters').addEventListener('change',onLiveChange);
+for(const [btn,form] of [['rankToggle','rankFilters'],['liveToggle','liveFilters']])$(btn).onclick=()=>{const open=!$(form).classList.contains('open');$(form).classList.toggle('open',open);$(btn).setAttribute('aria-expanded',open)};
+$('board').addEventListener('click',e=>{
+ const m=e.target.closest('#moreBtn');if(m){more=!more;renderRank();writeHash();if(!more)$('boardTitle').scrollIntoView({block:'start'});else document.querySelector('.row.extra a')?.focus({preventScroll:true});return}
+ const r=e.target.closest('[data-relax]');if(r){const k=r.dataset.relax;if(k==='p')F.p=null;else F[k]=r.dataset.val;renderRank();writeHash()}
+});
+$('areaLegend').addEventListener('click',e=>{const b=e.target.closest('[data-series]');if(!b)return;const k=b.dataset.series;hiddenSeries.has(k)?hiddenSeries.delete(k):hiddenSeries.add(k);drawArea();$('areaLegend').querySelector(`[data-series="${CSS.escape(k)}"]`)?.focus()});
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode?.classList?.contains('thumb')){t.parentNode.classList.add('broken');t.remove()}},true);
+document.addEventListener('click',e=>{const d=$('moreMenu');if(d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('moreMenu').open){$('moreMenu').open=false;$('moreMenu').querySelector('summary').focus()}});
 for(const x of ['countrySearch','regionFilter','countrySort'])$(x).addEventListener(x==='countrySearch'?'input':'change',renderCountries);
-$('signalSearch').oninput=renderSignals;$('signalCountry').onchange=()=>{market=$('signalCountry').value;repaintMap();renderSignals()};
-$('exportBtn').onclick=exportCSV;$('syncBtn').onclick=sync;
-$('closeModal').onclick=()=>{$('creativeModal').classList.remove('show')};$('creativeModal').onclick=e=>{if(e.target===$('creativeModal'))$('closeModal').click()};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('closeModal').click()});$('copyModal').onclick=async()=>{try{await navigator.clipboard.writeText(creativeText);toast('Đã copy brief')}catch{download('scout-creative-brief.txt',creativeText);toast('Đã tải brief txt')}};
-fillCountrySelectors();drawMap();renderAll();
+$('signalSearch').oninput=renderSignals;$('signalCountry').onchange=renderSignals;
+$('marketClear').onclick=()=>{market='ALL';repaintMap();renderMarketSide()};
+$('exportBtn').onclick=exportCSV;
+if(window.ResizeObserver){let w=0;new ResizeObserver(en=>{const nw=Math.round(en[0].contentRect.width);if(nw!==w){w=nw;if(view==='rank')drawArea()}}).observe($('areaChart'))}
+
+/* ---------- local-only sync (removed on the public site) ---------- */
+async function refreshData(silent=false){try{const r=await fetch('/api/state?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Local server unavailable');Object.assign(state,await r.json());boot()}catch{if(!silent)toast('Không tải được dữ liệu mới. Kiểm tra SCOUT Autopilot.',true)}}
+async function sync(){const btn=$('syncBtn');btn.disabled=true;btn.textContent='Đang khởi động quét…';try{const r=await fetch('/api/sync',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});if(!r.ok){const x=await r.json().catch(()=>({error:'Local server unavailable'}));throw Error(x.error||'Server unavailable')}toast('Đã bắt đầu quét trên máy. Trang sẽ tự cập nhật khi xong.');let poll=0;const loop=async()=>{const x=await(await fetch('/api/status')).json();if(x.job.running){btn.textContent='Đang quét…';if(++poll<600){setTimeout(loop,1800);return}}if(x.job.status==='completed'){await refreshData();toast('Quét xong, đã cập nhật bảng xếp hạng.')}else if(x.job.status==='error'){toast('Quét lỗi: '+(x.job.error||'xem log trong Terminal').slice(0,180),true)}btn.disabled=false;btn.textContent='Quét dữ liệu mới'};setTimeout(loop,1300)}catch(e){toast('Hãy chạy python3 server.py rồi mở http://127.0.0.1:8765. '+e.message,true);btn.disabled=false;btn.textContent='Quét dữ liệu mới'}}
+$('syncBtn').onclick=sync;
 // Public static site: scans run on a schedule elsewhere, so there is nothing for a viewer to trigger.
 if(!LOCAL)$('syncBtn').remove();
-// Autopilot: refresh a dashboard left open when a scheduled scan finishes.
-// Background scan runs via macOS launchd, not the browser. No external accounts.
-let lastAutoScan=state.updated_at||null;
-async function autopilotPoll(){
-  if(document.hidden)return;
-  try{
-    const r=await fetch('/api/status?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok)return;
-    const status=await r.json();
-    if(status.last_scan && status.last_scan!==lastAutoScan){
-      await refreshData(true);
-      lastAutoScan=state.updated_at||status.last_scan;
-    }
-  }catch{}
+
+/* ---------- boot ---------- */
+function boot(){normalize();buildRankFilters();buildLiveFilters();renderHero();repaintMap();setView(readHash())}
+async function start(){
+ if(/[?&]sample=1\b/.test(location.search)){try{const r=await fetch('data/state.sample.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);Object.assign(state,{lives:[],daily:null,sources_status:null},await r.json())}catch(e){toast('Không đọc được data/state.sample.json ('+e.message+')',true)}}
+ paintHero();fillCountrySelect();drawMap();boot();
+ if(LOCAL){
+  let lastAutoScan=state.updated_at||null;
+  const autopilotPoll=async()=>{if(document.hidden)return;try{const r=await fetch('/api/status?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const s=await r.json();if(s.last_scan&&s.last_scan!==lastAutoScan){await refreshData(true);lastAutoScan=state.updated_at||s.last_scan}}catch{}};
+  setInterval(autopilotPoll,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)autopilotPoll()});autopilotPoll();
+  fetch('/api/status').then(r=>r.json()).then(x=>{if(x.job?.running){$('syncBtn').disabled=true;$('syncBtn').textContent='Đang quét…';const h=setInterval(async()=>{try{const y=await(await fetch('/api/status')).json();if(!y.job.running){clearInterval(h);$('syncBtn').disabled=false;$('syncBtn').textContent='Quét dữ liệu mới';refreshData()}}catch{clearInterval(h)}},3000)}}).catch(()=>{});
+ }
 }
-// A static file stays useful even without a server. Live sync only runs on localhost.
-if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
- setInterval(autopilotPoll,60000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)autopilotPoll()});
- autopilotPoll();
- fetch('/api/status').then(r=>r.json()).then(x=>{if(x.job?.running){$('syncBtn').disabled=true;$('syncBtn').textContent='◎ Đang quét...';const h=setInterval(async()=>{try{let y=await(await fetch('/api/status')).json();if(!y.job.running){clearInterval(h);$('syncBtn').disabled=false;$('syncBtn').textContent='↻ Quét dữ liệu mới';refreshData()}}catch{clearInterval(h)}},3000)}if(x.has_personal_youtube_key&&!state.updated_at){$('sourceMode').textContent='KEY CÁ NHÂN ĐÃ SẴN SÀNG'}}).catch(()=>{});
-}
+start();
 })();
 </script>
 </body>
