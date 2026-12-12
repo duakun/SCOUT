@@ -1,0 +1,16 @@
+{
+ "updated_at": "2026-12-12T15:26:53+00:00",
+ "run_number": 1,
+ "mode": "Regional videos + public search signals",
+ "countries_successful_this_run": 119,
+ "request_counts": {
+  "google_trends": 80,
+  "youtube_chart": 111,
+  "youtube_search": 30,
+  "invidious": 0,
+  "youtube_metadata": 1
+ },
+ "videos": 1542,
+ "signals": 2,
+ "errors": 29
+}
