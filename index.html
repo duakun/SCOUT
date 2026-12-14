@@ -598,7 +598,7 @@ img{display:block}
     <p class="hot-note" id="hotNote" hidden></p>
     <div class="hot-foot"><button class="slab-btn" type="button" id="hotMore" aria-controls="hotGames" aria-expanded="false" hidden><span>Xem đủ game</span></button></div>
    </section>
-   <section class="sec" aria-labelledby="chartsTitle">
+   <section class="sec" aria-labelledby="chartsTitle" id="chartsSec" hidden>
     <div class="sec-head"><div><h2 id="chartsTitle" class="slab-title">Bức tranh lượt xem</h2><p>Tỷ lệ theo nền tảng và theo thể loại đổi theo bộ lọc. Biểu đồ theo ngày luôn tính trên toàn bộ dữ liệu.</p></div></div>
     <div class="charts">
      <article class="card"><h3>Lượt xem theo ngày đăng</h3><p class="sub" id="areaSub">Tổng lượt xem của video đăng mỗi ngày, 30 ngày gần nhất.</p><div class="area" id="areaChart"></div><div class="legend" id="areaLegend" aria-label="Bật tắt nền tảng trên biểu đồ"></div></article>
@@ -862,7 +862,10 @@ function dailyData(){
  return {dates,rows,derived:true};
 }
 function niceMax(m){if(m<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(m))),s=m/p;return (s<=1?1:s<=2?2:s<=2.5?2.5:s<=5?5:10)*p}
+// "Bức tranh lượt xem" is parked for now: set SHOW_CHARTS to true to bring the section back.
+const SHOW_CHARTS=false;
 function drawArea(){
+ if(!SHOW_CHARTS)return;
  const box=$('areaChart'),{dates,rows,derived}=dailyData();
  const plats=[...VPLATS,...new Set(rows.flatMap(r=>Object.keys(r)).filter(k=>!VPLATS.includes(k)))].filter(p=>rows.some(r=>num(r[p])>0));
  $('areaSub').textContent=derived?'Tổng lượt xem của các video đã quét, nhóm theo ngày đăng (30 ngày).':'Tổng lượt xem của video đăng mỗi ngày, theo nền tảng (30 ngày).';
@@ -891,6 +894,7 @@ function drawArea(){
  svg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let i=cur<0?n-1:cur;i=e.key==='Home'?0:e.key==='End'?n-1:Math.max(0,Math.min(n-1,i+(e.key==='ArrowRight'?1:-1)));const b=svg.getBoundingClientRect();show(i,b.left+X(i)*b.width/W,b.top+20)});
 }
 function renderBars(list){
+ if(!SHOW_CHARTS)return;
  const by={};for(const v of list)by[v.platform]=(by[v.platform]||0)+v.views;
  const tot=Object.values(by).reduce((a,b)=>a+b,0),cnt={};list.forEach(v=>cnt[v.platform]=(cnt[v.platform]||0)+1);
  const rows=Object.entries(by).sort((a,b)=>b[1]-a[1]);
@@ -899,6 +903,7 @@ function renderBars(list){
 }
 let donutSel=null;
 function renderDonut(list){
+ if(!SHOW_CHARTS)return;
  const order=['casual','hyper_casual','hybrid_casual','other'],by={casual:0,hyper_casual:0,hybrid_casual:0,other:0};
  for(const v of list){const g=v.genres.find(x=>x in by&&x!=='other')||'other';by[g]+=v.views}
  const tot=order.reduce((a,k)=>a+by[k],0),R=72,C=2*Math.PI*R,gap=tot?3:0;
@@ -1086,7 +1091,7 @@ $('syncBtn').onclick=sync;
 if(!LOCAL)$('syncBtn').remove();
 
 /* ---------- boot ---------- */
-function boot(){normalize();buildRankFilters();buildLiveFilters();paintMascots();renderHot();repaintMap();setView(readHash())}
+function boot(){$('chartsSec').hidden=!SHOW_CHARTS;normalize();buildRankFilters();buildLiveFilters();paintMascots();renderHot();repaintMap();setView(readHash())}
 async function start(){
  if(/[?&]sample=1\b/.test(location.search)){try{const r=await fetch('data/state.sample.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);Object.assign(state,{lives:[],daily:null,sources_status:null,hot_games:null},await r.json())}catch(e){toast('Không đọc được data/state.sample.json ('+e.message+')',true)}}
  paintHero();fillCountrySelect();drawMap();boot();
