@@ -42,7 +42,7 @@ def claim(status='unknown', s=None, e=None, note='MOCK'):
 def mock_record(**over):
   """MOCK observation record: one-tap runner, short loop, nothing else observed."""
   r = {
-    'footage_type': 'gameplay', 'gameplay_presence': 'observed', 'gameplay_seconds': 40, 'promotional_suspected': False,
+    'footage_type': 'gameplay', 'creator_presence': 'none', 'game_scope': 'mobile_casual', 'gameplay_presence': 'observed', 'gameplay_seconds': 40, 'promotional_suspected': False,
     'game_hint': None,
     'evidence': [
       {'start_s': 2, 'end_s': 6, 'dimension': 'core_mechanic', 'status': 'observed', 'observation': 'MOCK chạm để nhảy'},
@@ -56,9 +56,6 @@ def mock_record(**over):
       'progression_changes_gameplay': claim(), 'meta_systems': [], 'level_goal_strategy': claim(),
       'decision_depth': claim('absent_in_this_video'), 'complexity': 'low', 'ui_only_elements': [],
     },
-    'timeline': [{'start_s': 0, 'end_s': 3, 'seen_heard': 'MOCK', 'technique': 'MOCK', 'viewer_effect_hypothesis': 'MOCK'}],
-    'lane_a': {'hook': {'present': True, 'timestamp_s': 0, 'text': 'MOCK hook'}, 'keeps_watching': 'MOCK',
-               'improvements': 'MOCK', 'takeaway': 'MOCK', 'metrics': 'Not provided'},
     'limitations': 'MOCK',
   }
   for k, v in over.items():
@@ -67,9 +64,6 @@ def mock_record(**over):
     else:
       r[k] = v
   return r
-
-
-MOCK_CROSS = {'context_01': ['MOCK %d' % i for i in range(12)], 'template_03': ['MOCK %d' % i for i in range(5)]}
 
 
 def iso_ago(**kw):
@@ -114,7 +108,7 @@ class FakeClient:
     if callable(item):
       item = item(parts, schema)
     if item is None:
-      item = MOCK_CROSS if schema is sc.CROSS_SCHEMA else mock_record()
+      item = mock_record()
     if isinstance(item, BaseException):
       raise item
     self.usage['promptTokenCount'] += 100
@@ -292,7 +286,36 @@ class RulesTests(unittest.TestCase):
     self.assertEqual(rules.classify(rec)['game_type'], 'Hybrid-casual')
     self.assertEqual(rules.classify(rec)['confidence'], 'high')
     self.assertEqual(rules.classify(rec, limited_footage=True)['confidence'], 'medium')
-    self.assertEqual(set(rules.classify(rec)), {'game_type', 'confidence', 'alt_class', 'rationale', 'missing_evidence', 'rule_trace'})
+    self.assertEqual(set(rules.classify(rec)), {'game_type', 'confidence', 'alt_class', 'rationale', 'missing_evidence', 'rule_trace', 'video_kind', 'kind_rule', 'kind_reason'})
+
+
+class VideoKindTests(unittest.TestCase):
+  def kind(self, **over):
+    return rules.classify(mock_record(**over))['video_kind']
+
+  def test_gameplay_short_without_person(self):
+    self.assertEqual(self.kind(), 'gameplay')
+    self.assertEqual(self.kind(creator_presence='voice_only'), 'gameplay')
+    self.assertEqual(self.kind(footage_type='livestream'), 'gameplay')  # clip cut from a stream, no face
+
+  def test_person_on_camera_or_reaction_is_creator(self):
+    self.assertEqual(self.kind(creator_presence='on_camera'), 'creator')
+    self.assertEqual(self.kind(footage_type='reaction', creator_presence='none'), 'creator')
+
+  def test_ad_creative_is_ad_even_with_a_person(self):
+    self.assertEqual(self.kind(footage_type='ad_creative', creator_presence='on_camera'), 'ad')
+
+  def test_not_a_casual_game_video_is_other(self):
+    self.assertEqual(self.kind(footage_type='non_game', gameplay_presence='absent'), 'other')   # toy / magic trick
+    self.assertEqual(self.kind(game_scope='no_game'), 'other')
+    self.assertEqual(self.kind(game_scope='core', creator_presence='on_camera'), 'other')       # Minecraft / PUBG
+    self.assertEqual(self.kind(footage_type='trailer'), 'other')
+    self.assertEqual(self.kind(gameplay_presence='absent'), 'other')
+    self.assertEqual(self.kind(game_scope='unclear'), 'gameplay')  # unclear scope does not hide the video
+
+  def test_every_kind_rule_has_a_reason(self):
+    self.assertEqual({r for r, _, _ in rules.KIND_RULES}, set(rules.KIND_REASON_VI))
+    self.assertTrue({k for _, _, k in rules.KIND_RULES} <= set(sc.VIDEO_KINDS))
 
 
 # ------------------------------------------------------------------ validator
@@ -302,9 +325,9 @@ class ValidateTests(unittest.TestCase):
 
   def test_out_of_range_timestamps_rejected_with_tolerance(self):
     rec = mock_record()
-    rec['timeline'][0].update(start_s=40, end_s=46)
+    rec['evidence'][1].update(start_s=40, end_s=46)
     self.assertEqual(val.validate(rec, [[0, 45]]), [])          # within ±2 s
-    rec['timeline'][0].update(end_s=60)
+    rec['evidence'][1].update(end_s=60)
     errs = val.validate(rec, [[0, 45]])
     self.assertTrue(errs and 'ngoài' in errs[0])
     rec = mock_record()
@@ -315,10 +338,10 @@ class ValidateTests(unittest.TestCase):
   def test_span_across_unwatched_gap_rejected(self):
     wins = [[0, 180], [1740, 1860]]
     rec = mock_record()
-    rec['timeline'][0].update(start_s=170, end_s=1750)  # both ends watched, the middle was not
+    rec['evidence'][1].update(start_s=170, end_s=1750)  # both ends watched, the middle was not
     errs = val.validate(rec, wins)
     self.assertTrue(errs and 'vắt qua' in errs[0])
-    rec['timeline'][0].update(start_s=1745, end_s=1760)
+    rec['evidence'][1].update(start_s=1745, end_s=1760)
     self.assertEqual(val.validate(rec, wins), [])
     rec = mock_record()
     rec['evidence'][0].update(start_s=100, end_s=1800)
@@ -329,11 +352,10 @@ class ValidateTests(unittest.TestCase):
     rec['evidence'][0].update(start_s=9, end_s=3)
     self.assertTrue(any('end_s' in e for e in val.validate(rec, [[0, 45]])))
     self.assertTrue(val.validate(mock_record(footage_type='movie'), [[0, 45]]))
+    self.assertTrue(val.validate(mock_record(creator_presence='maybe'), [[0, 45]]))
+    self.assertTrue(val.validate(mock_record(game_scope='console'), [[0, 45]]))
     rec = mock_record()
-    del rec['lane_a']['takeaway']
-    self.assertTrue(val.validate(rec, [[0, 45]]))
-    rec = mock_record()
-    rec['lane_a']['metrics'] = '1.2M views'
+    del rec['creator_presence']
     self.assertTrue(val.validate(rec, [[0, 45]]))
     rec = mock_record(progression_changes_gameplay=claim('observed'))  # observed but no times
     self.assertTrue(val.validate(rec, [[0, 45]]))
@@ -672,6 +694,7 @@ class AnalyzerTests(unittest.TestCase):
       mock_video('soop-1', 70000, platform='soop', hours=2),
       mock_video('yt-too_old_001', 80000, hours=24 * 40),
       mock_video('yt-week_tie_01', 9000, hours=24 * 1),
+      mock_video('yt-week_long01', 95000, hours=24 * 2, dur=600),  # long video: hidden by default, never analysed
     ]
     for i in range(3):
       vids.append(mock_video('yt-week_fill_%d' % i, 5000 - i, hours=24 * 6))
@@ -689,22 +712,24 @@ class AnalyzerTests(unittest.TestCase):
     client = FakeClient()
     code, out = run_main(self.tmp, ['--max-calls', '10'], client, st)
     self.assertEqual(code, 0)
-    self.assertEqual(len(client.calls), 3)  # 2 videos + 1 cross
+    self.assertEqual(len(client.calls), 2)  # one call per video, nothing else
     idx, rep = load_out(self.tmp, 'index.json'), load_out(self.tmp, 'reports.json')
     self.assertEqual(idx['counts'], {'completed': 2, 'blocked': 0, 'failed': 0, 'pending': 0})
     it = idx['items']['yt-aaaaaaaaaa1']
-    self.assertEqual(set(it), {'status', 'game_type', 'confidence', 'footage_type', 'limited_footage', 'duplicate_of',
-                               'reason', 'analyzed_at', 'attempts'})
-    self.assertEqual((it['status'], it['game_type'], it['footage_type']), ('completed', 'Hyper-casual', 'gameplay'))
+    self.assertEqual(set(it), {'status', 'game_type', 'confidence', 'footage_type', 'video_kind', 'limited_footage',
+                               'duplicate_of', 'reason', 'analyzed_at', 'attempts'})
+    self.assertEqual((it['status'], it['game_type'], it['footage_type'], it['video_kind']),
+                     ('completed', 'Hyper-casual', 'gameplay', 'gameplay'))
     r = rep['items']['yt-aaaaaaaaaa1']
     self.assertEqual(r['analyzed_windows'], [{'start_s': 0, 'end_s': 45}])
-    self.assertEqual(r['lane_a']['metrics'], 'Not provided')
+    self.assertNotIn('lane_a', r)
+    self.assertNotIn('timeline', r)
+    self.assertEqual((r['creator_presence'], r['game_scope'], r['classification']['video_kind']), ('none', 'mobile_casual', 'gameplay'))
     self.assertEqual(r['prompt_version'], PROMPT_VERSION)
-    self.assertEqual([s['title'] for s in rep['cross']['template_03']], sc.CROSS_TITLES_03)
-    self.assertEqual(len(rep['cross']['context_01']), 12)
-    self.assertTrue(idx['cross']['available'])
+    self.assertNotIn('cross', rep)
+    self.assertNotIn('cross', idx)
     last = load_out(self.tmp, 'last_run.json')
-    self.assertEqual((last['model_calls'], last['prompt_tokens']), (3, 300))
+    self.assertEqual((last['model_calls'], last['prompt_tokens']), (2, 200))
     self.assertIn('SCOUT analyzer', out)
     client2 = FakeClient()
     code, _ = run_main(self.tmp, [], client2, st)
@@ -714,9 +739,12 @@ class AnalyzerTests(unittest.TestCase):
   def test_youtube_parts_use_url_and_windows_for_long_videos(self):
     st = mock_state([mock_video('yt-longvideo01', 500, dur=3600)])
     rec = mock_record()
-    rec['timeline'].append({'start_s': 1750, 'end_s': 1760, 'seen_heard': 'MOCK', 'technique': 'MOCK', 'viewer_effect_hypothesis': 'MOCK'})
+    rec['evidence'].append({'start_s': 1750, 'end_s': 1760, 'dimension': 'complexity', 'status': 'observed', 'observation': 'MOCK'})
     client = FakeClient([rec])
-    run_main(self.tmp, [], client, st)
+    run_main(self.tmp, [], FakeClient(), st)  # long videos are not candidates of the daily run
+    self.assertFalse((Path(self.tmp) / 'out' / 'index.json').exists() and
+                     'yt-longvideo01' in load_out(self.tmp, 'index.json')['items'])
+    run_main(self.tmp, ['--ids', 'yt-longvideo01'], client, st)  # still possible on demand
     vparts = [p for p in client.calls[0]['parts'] if 'file_data' in p]
     self.assertEqual([p['video_metadata'] for p in vparts],
                      [{'start_offset': '0s', 'end_offset': '180s'}, {'start_offset': '1740s', 'end_offset': '1860s'}])
@@ -734,7 +762,7 @@ class AnalyzerTests(unittest.TestCase):
     self.assertEqual(load_out(self.tmp, 'last_run.json')['stopped'], 'daily_quota')
     client2 = FakeClient()
     run_main(self.tmp, [], client2, st)
-    self.assertEqual(len(client2.calls), 3 + 1)  # the 3 pending + cross
+    self.assertEqual(len(client2.calls), 3)  # the 3 pending
     self.assertEqual(load_out(self.tmp, 'index.json')['counts']['completed'], 4)
 
   def test_per_minute_429_is_retried_end_to_end_with_real_client(self):
@@ -785,7 +813,7 @@ class AnalyzerTests(unittest.TestCase):
 
   def test_invalid_record_retried_once_then_failed(self):
     bad = mock_record()
-    bad['timeline'][0].update(start_s=300, end_s=320)  # outside the 0–45 s video: hallucinated
+    bad['evidence'][0].update(start_s=300, end_s=320)  # outside the 0–45 s video: hallucinated
     st = mock_state([mock_video('yt-hallucinat1', 10)])
     client = FakeClient([bad, bad])
     run_main(self.tmp, [], client, st)
@@ -812,7 +840,7 @@ class AnalyzerTests(unittest.TestCase):
     self.assertFalse([p for p in (Path(self.tmp) / 'out').iterdir() if p.name.endswith('.tmp')])
     client2 = FakeClient()
     run_main(self.tmp, [], client2, st)
-    self.assertEqual(len(client2.calls), 2 + 1)  # only the 2 unfinished + cross
+    self.assertEqual(len(client2.calls), 2)  # only the 2 unfinished
     self.assertEqual(load_out(self.tmp, 'index.json')['counts']['completed'], 3)
 
   def test_recovers_when_jobs_file_is_lost(self):
@@ -828,12 +856,11 @@ class AnalyzerTests(unittest.TestCase):
                      mock_video('yt-reupload001', 800, title='satisfying run 3D #game #ad', dur=31)])
     client = FakeClient()
     run_main(self.tmp, [], client, st)
-    self.assertEqual(len(client.calls), 1)  # no cross: only one independent video
+    self.assertEqual(len(client.calls), 1)  # the re-upload costs no call
     idx, rep = load_out(self.tmp, 'index.json'), load_out(self.tmp, 'reports.json')
     dup = idx['items']['yt-reupload001']
     self.assertEqual((dup['status'], dup['duplicate_of'], dup['game_type']), ('completed', 'yt-original001', 'Hyper-casual'))
     self.assertNotIn('yt-reupload001', rep['items'])
-    self.assertIsNone(rep['cross'])
     self.assertEqual(load_out(self.tmp, 'last_run.json')['duplicates'], 1)
 
   def test_key_never_written_or_logged(self):
@@ -854,9 +881,8 @@ class AnalyzerTests(unittest.TestCase):
     run_main(self.tmp, [], FakeClient(), mock_state([a, b]))
     self.assertEqual(set(load_out(self.tmp, 'reports.json')['items']), {'yt-keepalive01', 'yt-dropsoon001'})
     c = mock_video('yt-newvideo001', 10, title='MOCK new')
-    run_main(self.tmp, [], FakeClient(), mock_state([a, c]))  # b left state.json; still in cross
+    run_main(self.tmp, [], FakeClient(), mock_state([a, c]))  # b left state.json
     idx, rep = load_out(self.tmp, 'index.json'), load_out(self.tmp, 'reports.json')
-    self.assertEqual(set(rep['cross']['video_ids']), {'yt-keepalive01', 'yt-newvideo001'})
     self.assertEqual(set(idx['items']), {'yt-keepalive01', 'yt-newvideo001'})
     self.assertEqual(set(rep['items']), {'yt-keepalive01', 'yt-newvideo001'})
     self.assertEqual(idx['counts']['completed'], 2)
@@ -864,7 +890,7 @@ class AnalyzerTests(unittest.TestCase):
     self.assertIn('yt-dropsoon001', jobs)  # full cache keeps it
     client = FakeClient()
     run_main(self.tmp, [], client, mock_state([a, b, c]))  # b comes back: cache hit, report re-emitted
-    self.assertTrue(all(x['schema'] is sc.CROSS_SCHEMA for x in client.calls))  # no video re-analysed (only cross)
+    self.assertEqual(client.calls, [])  # no video re-analysed
     self.assertEqual(load_out(self.tmp, 'last_run.json')['cache_hits'], 3)
     self.assertIn('yt-dropsoon001', load_out(self.tmp, 'reports.json')['items'])
 
@@ -872,11 +898,11 @@ class AnalyzerTests(unittest.TestCase):
     a, b = mock_video('yt-staysinst01', 30, title='MOCK a'), mock_video('yt-leavesstat1', 20, title='MOCK b')
     run_main(self.tmp, [], FakeClient(), mock_state([a, b]))
     later = NOW + timedelta(days=30)
-    a = mock_video('yt-staysinst01', 30, title='MOCK a', hours=-30 * 24 + 1)  # re-published "now" so cross is rebuilt
+    a = mock_video('yt-staysinst01', 30, title='MOCK a', hours=-30 * 24 + 1)  # re-published "now": still a candidate
     c = mock_video('yt-thirdvideo1', 10, title='MOCK c', hours=-30 * 24 + 1)
     st = mock_state([a, c], updated=(later - timedelta(hours=1)).isoformat())
     run_main(self.tmp, [], FakeClient(), st, now_dt=later)
-    self.assertEqual(set(load_out(self.tmp, 'reports.json')['cross']['video_ids']), {'yt-staysinst01', 'yt-thirdvideo1'})
+    self.assertEqual(set(load_out(self.tmp, 'reports.json')['items']), {'yt-staysinst01', 'yt-thirdvideo1'})
     self.assertIn('yt-leavesstat1', load_out(self.tmp, 'jobs.json')['items'])  # 30 days: still cached
     much_later = NOW + timedelta(days=61)
     st = mock_state([a, c], updated=(much_later - timedelta(hours=1)).isoformat())

@@ -94,6 +94,8 @@ def validate(record, windows, tolerance=TOLERANCE_S):
   if not isinstance(record, dict):
     return ['record: phải là object JSON']
   v.enum(record, 'footage_type', sc.FOOTAGE_TYPES, 'record')
+  v.enum(record, 'creator_presence', sc.CREATOR_PRESENCE, 'record')
+  v.enum(record, 'game_scope', sc.GAME_SCOPES, 'record')
   v.enum(record, 'gameplay_presence', sc.GAMEPLAY_PRESENCE, 'record')
   if v.req(record, 'gameplay_seconds', 'record') and (not _is_num(record['gameplay_seconds']) or record['gameplay_seconds'] < 0):
     v.err('record.gameplay_seconds', 'phải là số ≥ 0')
@@ -148,39 +150,6 @@ def validate(record, windows, tolerance=TOLERANCE_S):
     ui = sig.get('ui_only_elements')
     if not isinstance(ui, list) or not all(isinstance(x, str) for x in ui):
       v.err('signals.ui_only_elements', 'phải là mảng chuỗi')
-  if v.req(record, 'timeline', 'record'):
-    if not isinstance(record['timeline'], list):
-      v.err('record.timeline', 'phải là mảng')
-    else:
-      for i, row in enumerate(record['timeline']):
-        p = 'timeline[%d]' % i
-        if not isinstance(row, dict):
-          v.err(p, 'phải là object')
-          continue
-        for k in ('seen_heard', 'technique', 'viewer_effect_hypothesis'):
-          v.text(row, k, p)
-        v.span(row, p)
-  la = record.get('lane_a')
-  if not isinstance(la, dict):
-    v.err('record.lane_a', 'thiếu hoặc không phải object')
-  else:
-    hook = la.get('hook')
-    if not isinstance(hook, dict):
-      v.err('lane_a.hook', 'thiếu hoặc không phải object')
-    else:
-      if not isinstance(hook.get('present'), bool):
-        v.err('lane_a.hook.present', 'phải là boolean')
-      v.text(hook, 'text', 'lane_a.hook')
-      ts = hook.get('timestamp_s')
-      if hook.get('present') is True:
-        if not _is_num(ts) or not _in_windows(ts, v.windows, v.tol):
-          v.err('lane_a.hook.timestamp_s', 'hook có mặt nhưng mốc thời gian thiếu hoặc nằm ngoài đoạn được xem')
-      elif ts is not None and (not _is_num(ts) or not _in_windows(ts, v.windows, v.tol)):
-        v.err('lane_a.hook.timestamp_s', 'mốc thời gian không hợp lệ')
-    for k in ('keeps_watching', 'improvements', 'takeaway'):
-      v.text(la, k, 'lane_a')
-    if la.get('metrics') != sc.METRICS_TEXT:
-      v.err('lane_a.metrics', 'phải đúng "%s"' % sc.METRICS_TEXT)
   return v.errors
 
 
@@ -189,5 +158,4 @@ def strict_note(errors, windows):
   shown = '\n'.join('- ' + e for e in errors[:15])
   return ('LẦN TRƯỚC BẢN GHI BỊ TỪ CHỐI vì các lỗi sau:\n%s\n'
           'Hãy trả lại bản ghi đầy đủ, đúng schema. Mọi mốc start_s/end_s phải là giây của video GỐC và nằm trong: %s '
-          '(dung sai 2 s), end_s ≥ start_s, và start_s/end_s của một mục phải cùng nằm trong MỘT đoạn. Không thấy thì dùng status "unknown" và start_s/end_s = null cho claim. '
-          'lane_a.metrics phải là "Not provided".' % (shown, _fmt_windows(windows)))
+          '(dung sai 2 s), end_s ≥ start_s, và start_s/end_s của một mục phải cùng nằm trong MỘT đoạn. Không thấy thì dùng status "unknown" và start_s/end_s = null cho claim.' % (shown, _fmt_windows(windows)))

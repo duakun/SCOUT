@@ -1,6 +1,10 @@
-"""Deterministic Lane B classifier over a validated observation record (classifier 1.0).
+"""Deterministic classifier over a validated observation record (classifier 2.0).
 
-Only gameplay evidence is used. Hook quality, virality, editing, engagement, views and any
+Two labels per video:
+- video kind (VK rules, see KIND_RULES): what the #rank page keeps by default. Short videos of a
+  casual mobile game that show a creator ('creator'), the game itself ('gameplay') or an ad ('ad');
+  anything else is 'other' (not a video game, a core/PC/console game, a trailer, no gameplay).
+- game type (R0-R6 below). Only gameplay evidence is used. Hook quality, virality, editing, engagement, views and any
 metric are never read. Absence of visible meta is never treated as proof of "no meta".
 
 Rule order (first match wins, see RULES for the table):
@@ -122,7 +126,50 @@ def sufficiency(record, limited_footage=False):
   return conf
 
 
+KIND_RULES = [
+  ('VK1', 'footage_type=non_game hoặc game_scope=no_game', 'other'),
+  ('VK2', 'game_scope=core (game core/midcore, PC/console)', 'other'),
+  ('VK3', 'footage_type=trailer', 'other'),
+  ('VK4', 'footage_type=ad_creative', 'ad'),
+  ('VK5', 'creator_presence=on_camera hoặc footage_type=reaction', 'creator'),
+  ('VK6', 'gameplay_presence observed/unclear', 'gameplay'),
+  ('VK7', 'Không thấy gameplay', 'other'),
+]
+KIND_REASON_VI = {
+  'VK1': 'Không phải trò chơi điện tử', 'VK2': 'Game core/midcore hoặc PC/console, không phải game casual',
+  'VK3': 'Trailer cinematic', 'VK4': 'Video quảng cáo game', 'VK5': 'Có creator/người thật trong video',
+  'VK6': 'Video gameplay', 'VK7': 'Không thấy gameplay',
+}
+
+
+def video_kind(record):
+  """(kind, rule id) for the #rank filter. Long videos are excluded earlier by duration, without a model call."""
+  ft, scope = record.get('footage_type'), record.get('game_scope')
+  if ft == 'non_game' or scope == 'no_game':
+    rule = 'VK1'
+  elif scope == 'core':
+    rule = 'VK2'
+  elif ft == 'trailer':
+    rule = 'VK3'
+  elif ft == 'ad_creative':
+    rule = 'VK4'
+  elif record.get('creator_presence') == 'on_camera' or ft == 'reaction':
+    rule = 'VK5'
+  elif record.get('gameplay_presence') in ('observed', 'unclear'):
+    rule = 'VK6'
+  else:
+    rule = 'VK7'
+  return dict((r, k) for r, _, k in KIND_RULES)[rule], rule
+
+
 def classify(record, limited_footage=False):
+  c = _classify_with_ad(record, limited_footage)
+  kind, rule = video_kind(record)
+  c.update(video_kind=kind, kind_rule=rule, kind_reason=KIND_REASON_VI[rule])
+  return c
+
+
+def _classify_with_ad(record, limited_footage=False):
   c = _classify(record, limited_footage)
   if record.get('footage_type') == 'ad_creative' and c['game_type'] != 'Uncertain':
     seen = c['game_type']

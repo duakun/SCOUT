@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""SCOUT offline video analyzer: classifies ranked game videos by OBSERVED gameplay (Lane B)
-and writes Social Video Analysis v3.0 creative reports (Lane A) with the Gemini API.
+"""SCOUT offline video analyzer: labels ranked SHORT game videos with the Gemini API, from what is
+observed in the video: the video kind (creator / gameplay / ad / other) and the game type
+(Hyper-casual / Hybrid-casual / Casual / Uncertain). Both labels only feed the #rank filters.
+Long videos (> 180 s, the page's "Short" rule) are never sent to the model.
 
 Outputs (contract: analysis/CONTRACT.md): data/analysis/index.json, reports.json, last_run.json,
 plus jobs.json (internal queue/cache bookkeeping, not read by the page).
@@ -19,7 +21,6 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from analysis import CLASSIFIER_VERSION, PROMPT_VERSION
-from analysis import cross as xr
 from analysis import dedup, gemini, media, rules
 from analysis import schema as sc
 from analysis import validate as val
@@ -36,8 +37,10 @@ VPLATS = ['youtube', 'bilibili', 'acfun', 'chzzk']
 PALIAS = {'afreecatv': 'soop', 'afreeca': 'soop', 'sooplive': 'soop', 'chzzklive': 'chzzk'}
 WIN_MS = {'24h': 864e5, '7d': 6048e5, '30d': 2592e6}
 STALE_MS = 1728e5
+SHORT_MAX_S = 180
 PRIORITY = ('7d', '24h', '30d')
 STATUSES = ('completed', 'blocked', 'failed', 'pending')
+LABEL_KEYS = ('game_type', 'confidence', 'footage_type', 'video_kind')
 JOB_TTL_DAYS = 60  # jobs.json keeps entries absent from state.json this long (returning videos stay cache hits)
 NO_KEY_MSG = ('Chưa có GEMINI_API_KEY (biến môi trường hoặc ~/.scout_global/gemini_api_key): '
               'bỏ qua bước phân tích video bằng AI.')
@@ -127,23 +130,36 @@ def ref_ms(state, now):
   return u if u is not None and n - u > STALE_MS else n
 
 
-def rank_list(state, window, now, vids=None):
-  """index.html rankList() with default filters: all available platforms, all regions/formats, g=mobile."""
+def is_short(v):
+  """index.html's is_short: the collector flag, else duration <= 180 s, else short_length_candidate."""
+  if isinstance(v.get('is_short'), bool):
+    return v['is_short']
+  d = v.get('duration_seconds')
+  try:
+    return float(d) <= SHORT_MAX_S if d is not None else bool(v.get('short_length_candidate'))
+  except (TypeError, ValueError):
+    return bool(v.get('short_length_candidate'))
+
+
+def rank_list(state, window, now, vids=None, short_only=False):
+  """index.html rankList() with default filters: all available platforms, all regions, g=mobile
+  (short_only: the page's default video-kind filter, which only keeps Shorts)."""
   vids, has_genre = vids or normalize_videos(state)
   ref, win = ref_ms(state, now), WIN_MS[window]
   avail = {p for p in VPLATS if any(v['platform'] == p for v in vids)}
   rows = [v for v in vids if v['platform'] in avail and (not has_genre or len(v['genres']) > 0)
-          and v['_t'] is not None and ref - v['_t'] <= win]
+          and v['_t'] is not None and ref - v['_t'] <= win and (not short_only or is_short(v))]
   rows.sort(key=lambda v: (-v['views'], -v['_t']))
   return rows
 
 
 def select_candidates(state, now, top_n=30):
-  """Top N of 7 days, then top N of 24 h, then top N of 30 days (deduped, in that priority)."""
+  """Top N Shorts of 7 days, then of 24 h, then of 30 days (deduped, in that priority). Long videos are
+  hidden by the page's default filter, so they are never analysed (saves the daily model quota)."""
   norm = normalize_videos(state)
   seen, out = set(), []
   for w in PRIORITY:
-    for v in rank_list(state, w, now, norm)[:top_n]:
+    for v in rank_list(state, w, now, norm, short_only=True)[:top_n]:
       if v.get('id') and v['id'] not in seen:
         seen.add(v['id'])
         out.append((v, w))
@@ -153,7 +169,7 @@ def select_candidates(state, now, top_n=30):
 # ------------------------------------------------------------------ persistent store
 class Store:
   """jobs.json = full queue/cache (every job ever, with its report); index.json + reports.json = projection
-  limited to ids in the current state.json (plus cross ids and originals of emitted duplicates), so the
+  limited to ids in the current state.json (plus originals of emitted duplicates), so the
   published files do not grow forever. A video that comes back is still a cache hit via jobs.json."""
 
   def __init__(self, out_dir, visible_ids=None):
@@ -166,12 +182,17 @@ class Store:
     self.index = read_json(self.index_path, {}) or {}
     self.reports = read_json(self.reports_path, {}) or {}
     if not isinstance(self.reports.get('items'), dict):
-      self.reports = {'schema': 1, 'updated_at': None, 'items': {}, 'cross': None}
+      self.reports = {'schema': 1, 'updated_at': None, 'items': {}}
+    self.reports.pop('cross', None)
     jobs = read_json(self.jobs_path, {}) or {}
     self.jobs = jobs.get('items') if isinstance(jobs.get('items'), dict) else {}
     for vid, job in self.jobs.items():
       if isinstance(job, dict) and isinstance(job.get('report'), dict):
         self.reports['items'].setdefault(vid, job['report'])
+    for rep in self.reports['items'].values():  # the creative reports (Lane A) were dropped in scout-v4
+      if isinstance(rep, dict):
+        rep.pop('timeline', None)
+        rep.pop('lane_a', None)
     self._recover()
 
   def _recover(self):
@@ -186,7 +207,7 @@ class Store:
       self.jobs[vid] = {'status': it['status'], 'cache_key': key, 'attempts': it.get('attempts') or 0,
                         'reason': it.get('reason'), 'analyzed_at': it.get('analyzed_at'), 'last_attempt_at': it.get('analyzed_at'),
                         'limited_footage': bool(it.get('limited_footage')), 'duplicate_of': it.get('duplicate_of'),
-                        'labels': {k: it.get(k) for k in ('game_type', 'confidence', 'footage_type')} if it['status'] == 'completed' else None}
+                        'labels': {k: it.get(k) for k in LABEL_KEYS} if it['status'] == 'completed' else None}
     for vid, rep in self.reports['items'].items():
       job = self.jobs.get(vid)
       if job and job.get('status') == 'completed':
@@ -197,7 +218,8 @@ class Store:
       self.jobs[vid] = {**(job or {}), 'status': 'completed', 'reason': None, 'duplicate_of': None,
                         'cache_key': dedup.cache_key(vid, rep.get('model'), rep.get('prompt_version'), cv),
                         'attempts': max(1, int((job or {}).get('attempts') or 0)), 'analyzed_at': rep.get('analyzed_at'),
-                        'labels': {'game_type': c.get('game_type'), 'confidence': c.get('confidence'), 'footage_type': rep.get('footage_type')},
+                        'labels': {'game_type': c.get('game_type'), 'confidence': c.get('confidence'), 'footage_type': rep.get('footage_type'),
+                                   'video_kind': c.get('video_kind')},
                         'limited_footage': bool((job or {}).get('limited_footage'))}
 
   # -- projection
@@ -217,6 +239,7 @@ class Store:
             'game_type': labels.get('game_type') if done else None,
             'confidence': labels.get('confidence') if done else None,
             'footage_type': labels.get('footage_type') if done else None,
+            'video_kind': labels.get('video_kind') if done else None,
             'limited_footage': limited,
             'duplicate_of': dup if done else None,
             'reason': job.get('reason') if status in ('blocked', 'failed') else None,
@@ -224,11 +247,10 @@ class Store:
             'attempts': int(job.get('attempts') or 0)}
 
   def emitted_ids(self):
-    cross = self.reports.get('cross') or {}
     if self.visible is None:
       ids = set(self.jobs)
     else:
-      ids = {v for v in self.jobs if v in self.visible} | {v for v in cross.get('video_ids') or [] if v in self.jobs}
+      ids = {v for v in self.jobs if v in self.visible}
     ids |= {self.jobs[v].get('duplicate_of') for v in list(ids) if self.jobs[v].get('duplicate_of') in self.jobs}
     return ids
 
@@ -240,14 +262,13 @@ class Store:
     for vid in self.visible & set(self.jobs):
       self.jobs[vid]['last_seen_at'] = stamp
     cutoff = now - timedelta(days=ttl_days)
-    cross_ids = set((self.reports.get('cross') or {}).get('video_ids') or [])
 
     def last_activity(job):
       ts = [parse_ms(job.get(k)) for k in ('last_seen_at', 'analyzed_at', 'last_attempt_at')]
       ts = [t for t in ts if t is not None]
       return datetime.fromtimestamp(max(ts) / 1000, timezone.utc) if ts else None
     stale = {vid for vid, job in self.jobs.items()
-             if vid not in self.visible and vid not in cross_ids and (last_activity(job) or cutoff) <= cutoff}
+             if vid not in self.visible and (last_activity(job) or cutoff) <= cutoff}
     stale -= {j.get('duplicate_of') for v, j in self.jobs.items() if v not in stale}  # keep originals of kept duplicates
     for vid in stale:
       del self.jobs[vid]
@@ -265,14 +286,10 @@ class Store:
     counts = {s: 0 for s in STATUSES}
     for it in items.values():
       counts[it['status']] += 1
-    cross = self.reports.get('cross')
     reports_out = {'schema': 1, 'updated_at': stamp,
-                   'items': {vid: self.reports['items'][vid] for vid in sorted(ids) if vid in self.reports['items']},
-                   'cross': cross}
+                   'items': {vid: self.reports['items'][vid] for vid in sorted(ids) if vid in self.reports['items']}}
     index = {'schema': 1, 'updated_at': stamp, 'prompt_version': PROMPT_VERSION, 'classifier_version': CLASSIFIER_VERSION,
-             'model': model, 'counts': counts, 'items': items,
-             'cross': {'available': bool(cross), 'video_ids': list((cross or {}).get('video_ids') or []),
-                       'generated_at': (cross or {}).get('generated_at')}}
+             'model': model, 'counts': counts, 'items': items}
     # Order matters for crash safety: reports, then jobs, then the index the page reads.
     atomic_json(self.reports_path, reports_out)
     atomic_json(self.jobs_path, {'schema': 1, 'updated_at': stamp, 'items': self.jobs})
@@ -318,7 +335,6 @@ class Analyzer:
     self.exit_code = 0
     self.stats = {'completed': 0, 'blocked': 0, 'failed': 0, 'pending': 0, 'cache_hits': 0, 'duplicates': 0,
                   'reclassified': 0, 'skipped_blocked': 0, 'skipped_failed': 0, 'validation_retries': 0}
-    self.cross_built = False
 
   def log(self, msg):
     self._log(self.client.redact(msg) if hasattr(self.client, 'redact') else gemini.redact(msg))
@@ -415,22 +431,15 @@ class Analyzer:
     ev = [{**e, 'start_s': num(e.get('start_s')), 'end_s': num(e.get('end_s'))} for e in record.get('evidence') or []]
     # unknown / absent_in_this_video items may carry null times (not visible ≠ nonexistent); they go last
     ev.sort(key=lambda e: (e['start_s'] is None, e['start_s'] or 0, e['end_s'] or 0))
-    tl = sorted(record.get('timeline') or [], key=lambda r: (r['start_s'], r['end_s']))
-    la = record['lane_a']
-    hook = la['hook']
     return {
       'video_id': video['id'], 'url': video.get('url'), 'platform': video.get('platform'), 'title': video.get('title'),
       'duration_seconds': video.get('duration_seconds'),
       'analyzed_windows': [{'start_s': s, 'end_s': e} for s, e in windows],
-      'footage_type': record['footage_type'], 'gameplay_presence': record['gameplay_presence'],
+      'footage_type': record['footage_type'], 'creator_presence': record.get('creator_presence'),
+      'game_scope': record.get('game_scope'), 'gameplay_presence': record['gameplay_presence'],
       'game_hint': record.get('game_hint') or None,
       'classification': classification,
       'evidence': [{k: e[k] for k in ('start_s', 'end_s', 'dimension', 'status', 'observation')} for e in ev],
-      'timeline': [{k: r[k] for k in ('start_s', 'end_s', 'seen_heard', 'technique', 'viewer_effect_hypothesis')} for r in tl],
-      'lane_a': {'hook': {'present': hook['present'], 'timestamp_s': hook.get('timestamp_s') if hook['present'] else None,
-                          'text': hook.get('text') or ('Absent' if not hook['present'] else '')},
-                 'keeps_watching': la['keeps_watching'], 'improvements': la['improvements'], 'takeaway': la['takeaway'],
-                 'metrics': sc.METRICS_TEXT},
       'model': self.model, 'prompt_version': PROMPT_VERSION, 'analyzed_at': stamp, 'source_fingerprint': fingerprint,
     }
 
@@ -455,7 +464,8 @@ class Analyzer:
       return decision
     if decision == 'reclassify':
       c = rules.classify(job['record'], job.get('limited_footage'))
-      job.update(cache_key=key, labels={**(job.get('labels') or {}), 'game_type': c['game_type'], 'confidence': c['confidence']})
+      job.update(cache_key=key, labels={**(job.get('labels') or {}), 'game_type': c['game_type'], 'confidence': c['confidence'],
+                                        'video_kind': c['video_kind']})
       if vid in self.store.reports['items']:
         self.store.reports['items'][vid]['classification'] = c
       self.stats['reclassified'] += 1
@@ -515,10 +525,11 @@ class Analyzer:
     report = self.build_report(video, record, windows, c, fingerprint, stamp)
     self.store.reports['items'][vid] = report
     jobs[vid] = {**base, 'status': 'completed', 'reason': None, 'analyzed_at': stamp, 'limited_footage': limited,
-                 'labels': {'game_type': c['game_type'], 'confidence': c['confidence'], 'footage_type': record['footage_type']},
+                 'labels': {'game_type': c['game_type'], 'confidence': c['confidence'], 'footage_type': record['footage_type'],
+                            'video_kind': c['video_kind']},
                  'record': record, 'windows': windows}
     self.stats['completed'] += 1
-    self.log('  %s: %s (%s, %s)' % (vid, c['game_type'], c['confidence'], record['footage_type']))
+    self.log('  %s: %s | %s (%s, %s)' % (vid, c['video_kind'], c['game_type'], c['confidence'], record['footage_type']))
     self.save()
     return 'completed'
 
@@ -529,42 +540,7 @@ class Analyzer:
                               'attempts': (job or {}).get('attempts') or 0, 'reason': None, 'labels': None}
     self.stats['pending'] += 1
 
-  # -- cross-video report
-  def maybe_cross(self, top_ids):
-    reports = self.store.reports['items']
-    ids = []
-    for vid in top_ids:
-      job = self.store.jobs.get(vid) or {}
-      if job.get('status') != 'completed':
-        continue
-      oid = job.get('duplicate_of') or vid
-      if oid in reports and oid not in ids and (self.store.jobs.get(oid) or {}).get('status') == 'completed':
-        ids.append(oid)
-    old = self.store.reports.get('cross') or {}
-    if len(ids) < 2 or set(ids) == set(old.get('video_ids') or []):
-      return False
-    if self.stop_reason in ('daily_quota', 'auth') or self.calls >= self.max_calls:
-      self.log('Bỏ qua báo cáo cross-video (hết lượt gọi).')
-      return False
-    try:
-      obj, _ = self.generate(xr.build_parts(reports, ids), sc.CROSS_SCHEMA, xr.CROSS_SYSTEM, media_resolution=None)
-    except gemini.DailyQuotaExhausted as e:
-      self.stop_reason = 'daily_quota'
-      self.log('Không tạo được cross-video: %s' % e)
-      return False
-    except (gemini.GeminiError, BudgetExhausted) as e:
-      self.log('Không tạo được cross-video: %s' % (e or 'hết lượt gọi'))
-      return False
-    cross = xr.assemble(obj, ids, self.model, iso(self.now()))
-    if not cross:
-      self.log('Cross-video trả về sai cấu trúc, giữ bản cũ.')
-      return False
-    self.store.reports['cross'] = cross
-    self.cross_built = True
-    self.save()
-    return True
-
-  def run(self, candidates, cross_ids, prune=True):
+  def run(self, candidates, prune=True):
     for video, _ in candidates:
       job = self.store.jobs.get(video['id'])
       if not job:
@@ -578,14 +554,12 @@ class Analyzer:
     for video, group in candidates:
       self.log('[%s] %s %s' % (group, video['id'], str(video.get('title') or '')[:60]))
       self.process(video)
-    self.maybe_cross(cross_ids)
-    if not self.cross_built:
-      self.save()
+    self.save()
 
 
 # ------------------------------------------------------------------ CLI
 def build_parser():
-  p = argparse.ArgumentParser(description='SCOUT: phân tích video game bằng Gemini (Lane B game type + Lane A v3.0 report)')
+  p = argparse.ArgumentParser(description='SCOUT: gắn nhãn loại video + loại game cho video Short bằng Gemini')
   p.add_argument('--state', default=str(STATE_FILE), help='data/state.json')
   p.add_argument('--out', default=str(OUT_DIR), help='thư mục kết quả (mặc định data/analysis)')
   p.add_argument('--config', default=str(CONFIG_FILE))
@@ -641,7 +615,7 @@ def dry_run(args, cfg, state, candidates, store, model, max_calls, now):
     print('%3d [%s] %-24s %-8s views=%-10d dur=%-6s win=%s%s  -> %s' % (
       n, group, v['id'], v['platform'], int(v.get('views') or 0), v.get('duration_seconds'),
       '+'.join('%d-%d' % (s, e) for s, e in wins), ' limited' if limited else '', d))
-  print('Tổng: %d ứng viên, %d cần gọi model (giới hạn %d lượt/lần chạy, chưa tính lượt thử lại và báo cáo cross-video).' % (
+  print('Tổng: %d ứng viên, %d cần gọi model (giới hạn %d lượt/lần chạy, chưa tính lượt thử lại).' % (
     len(candidates), would, max_calls))
   return 0
 
@@ -720,9 +694,8 @@ def main(argv=None, *, client_factory=None, now=None, sleep=time.sleep, clock=ti
   ffmpeg = media.find_binary('SCOUT_FFMPEG', 'ffmpeg')
   an = Analyzer(cfg, store, client, model=model, max_calls=max_calls, force=args.force, now=now, sleep=sleep, clock=clock,
                 log=logf, local_media=local_media, fetch=fetch, ffmpeg=ffmpeg)
-  cross_ids = [v['id'] for v in rank_list(state, '7d', now())[:int(cfg['top_n'])]]
   try:
-    an.run(candidates, cross_ids, prune=not args.ids)
+    an.run(candidates, prune=not args.ids)
   finally:
     counts = store.index.get('counts') or {}
     usage = getattr(client, 'usage', {}) or {}
@@ -732,13 +705,13 @@ def main(argv=None, *, client_factory=None, now=None, sleep=time.sleep, clock=ti
             'cache_hits': an.stats['cache_hits'], 'duplicates': an.stats['duplicates'],
             'model_calls': an.calls, 'requests': getattr(client, 'requests', an.calls),
             'prompt_tokens': usage.get('promptTokenCount', 0), 'candidate_tokens': usage.get('candidatesTokenCount', 0),
-            'total_tokens': usage.get('totalTokenCount', 0), 'cross_built': an.cross_built, 'stopped': an.stop_reason}
+            'total_tokens': usage.get('totalTokenCount', 0), 'stopped': an.stop_reason}
     atomic_json(store.last_run_path, last)
   s = an.stats
   print('SCOUT analyzer: %d ứng viên | mới: %d completed, %d blocked, %d failed | %d pending | cache %d | trùng %d | '
-        '%d lượt gọi model, %d request | token %s/%s | cross %s | %s%s' % (
+        '%d lượt gọi model, %d request | token %s/%s | %s%s' % (
           len(candidates), s['completed'], s['blocked'], s['failed'], counts.get('pending', 0), s['cache_hits'], s['duplicates'],
-          an.calls, last['requests'], last['prompt_tokens'], last['candidate_tokens'], 'mới' if an.cross_built else 'giữ nguyên',
+          an.calls, last['requests'], last['prompt_tokens'], last['candidate_tokens'],
           '%.0f s' % last['duration_s'], (' | dừng: ' + an.stop_reason) if an.stop_reason else ''))
   return an.exit_code
 

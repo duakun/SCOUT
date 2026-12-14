@@ -2,8 +2,8 @@
  "_mock": "Hand-written test data for ?sample=1. Not real analysis.",
  "schema": 1,
  "updated_at": "2026-12-14T03:00:00Z",
- "prompt_version": "scout-v1",
- "classifier_version": "1.0",
+ "prompt_version": "scout-v4",
+ "classifier_version": "2.0",
  "model": "mock-model",
  "counts": {
   "completed": 10,
@@ -21,7 +21,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "creator"
   },
   "yo-sample-003": {
    "status": "completed",
@@ -32,7 +33,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "gameplay"
   },
   "yo-sample-009": {
    "status": "completed",
@@ -43,7 +45,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "ad"
   },
   "bi-sample-034": {
    "status": "blocked",
@@ -54,7 +57,8 @@
    "duplicate_of": null,
    "reason": "[MẪU] Không tải được video (giả lập: video riêng tư).",
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": null
   },
   "yo-sample-004": {
    "status": "completed",
@@ -65,7 +69,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "gameplay"
   },
   "yo-sample-008": {
    "status": "completed",
@@ -76,7 +81,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "other"
   },
   "yo-sample-021": {
    "status": "completed",
@@ -87,7 +93,8 @@
    "duplicate_of": "yo-sample-001",
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "creator"
   },
   "yo-sample-017": {
    "status": "failed",
@@ -98,7 +105,8 @@
    "duplicate_of": null,
    "reason": "[MẪU] Mô hình trả kết quả sai định dạng sau 3 lần thử (giả lập).",
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 3
+   "attempts": 3,
+   "video_kind": null
   },
   "yo-sample-007": {
    "status": "pending",
@@ -109,7 +117,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": null,
-   "attempts": 0
+   "attempts": 0,
+   "video_kind": null
   },
   "yo-sample-018": {
    "status": "completed",
@@ -120,7 +129,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "gameplay"
   },
   "ac-sample-037": {
    "status": "completed",
@@ -131,7 +141,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "gameplay"
   },
   "yo-sample-010": {
    "status": "completed",
@@ -142,7 +153,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "creator"
   },
   "ch-sample-050": {
    "status": "completed",
@@ -153,22 +165,8 @@
    "duplicate_of": null,
    "reason": null,
    "analyzed_at": "2026-12-14T03:00:00Z",
-   "attempts": 1
+   "attempts": 1,
+   "video_kind": "creator"
   }
- },
- "cross": {
-  "available": true,
-  "video_ids": [
-   "yo-sample-001",
-   "yo-sample-003",
-   "yo-sample-009",
-   "yo-sample-004",
-   "yo-sample-008",
-   "yo-sample-018",
-   "ac-sample-037",
-   "yo-sample-010",
-   "ch-sample-050"
-  ],
-  "generated_at": "2026-12-14T03:00:00Z"
  }
 }

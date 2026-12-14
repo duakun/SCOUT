@@ -291,64 +291,15 @@ main{padding-bottom:112px}
 .row-views small{margin-left:6px;color:var(--chalk-3);font-size:12px}
 .morebar{display:flex;justify-content:center;margin-top:24px}
 
-/* AI game type (data/analysis/*.json, see analysis/CONTRACT.md): badge, per-video report, Top 30 summary */
+/* AI labels (data/analysis/index.json, see analysis/CONTRACT.md): video kind + game type badges */
 .flabel .ai-tag{margin-left:5px;padding:0 4px;border:1px solid var(--rim-2);font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--chalk-2)}
 .gtb{display:inline-flex;align-items:center;gap:6px;padding:0 6px;border:1px solid currentColor;font-size:12px;font-weight:700;line-height:20px;white-space:nowrap;color:var(--chalk-2)}
 .gtb.hyper{color:#FF9ACB}.gtb.hybrid{color:#C9B8FF}.gtb.casual{color:var(--lime)}.gtb.uncertain{border-style:dashed}
 .gtb em{font-style:normal;font-weight:600;color:var(--chalk-3)}
 .gtb-off{font-size:12px;color:var(--chalk-3)}
+.vkb{font-size:12px;font-weight:700;color:var(--sky);white-space:nowrap}
+.vkb.other{color:var(--chalk-3);text-decoration:line-through}
 .ai-note{flex-basis:100%;font-size:13px!important;padding-top:4px!important}
-.ai-rep>summary,.ai-cross>summary{list-style:none;cursor:pointer}
-.ai-rep>summary::-webkit-details-marker,.ai-cross>summary::-webkit-details-marker{display:none}
-.ai-rep>summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 10px;border:1px solid var(--rim-2);color:var(--chalk-2);font-size:13px;font-weight:700;transition:border-color .15s,color .15s}
-.ai-rep>summary:hover,.ai-rep[open]>summary{border-color:var(--lime);color:var(--lime)}
-.ai-rep>summary:focus-visible,.ai-cross>summary:focus-visible{border-radius:0;outline-offset:2px}
-.ai-rep>summary svg,.ai-cross>summary svg{width:14px;height:14px;flex:none;transition:transform .15s}
-.ai-rep[open]>summary svg,.ai-cross[open]>summary svg{transform:rotate(180deg)}
-@media (pointer:coarse){.ai-rep>summary{min-height:44px}}
-.tile .ai-rep{padding:0 30px 14px 16px}
-.tile-1 .ai-rep{padding:0 40px 18px 22px}
-.row .ai-rep>summary{margin:0 0 10px 234px}
-.ai-body{font-size:14px;line-height:1.55;color:var(--chalk-2);overflow-wrap:anywhere;min-width:0}
-.ai-rep>.ai-body{margin-top:10px;border-top:1px solid var(--rim);padding-top:4px}
-.tile .ai-body{max-height:min(60vh,560px);overflow:auto;padding-right:12px}
-.row .ai-body{padding:2px 24px 18px 234px}
-.row .ai-rep>.ai-body{margin-top:0;border-top:0}
-.top3:has(.ai-rep[open]){align-items:start}
-.ai-body h4{margin:18px 0 6px;font:700 12px/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk-3)}
-.ai-body h5{margin:10px 0 4px;font-size:14px;font-weight:700;color:var(--chalk)}
-.ai-body p{margin:0 0 6px}
-.ai-body ul{margin:0 0 6px;padding-left:18px}
-.ai-body li{margin:2px 0}
-.ai-body li::marker{color:var(--chalk-3)}
-.ai-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--chalk-3)}
-.ai-head b{color:var(--chalk);font-weight:650}
-.ai-ev{list-style:none;padding-left:0!important}
-.ai-ev li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.ai-ev li>span:last-child{flex:1 1 220px;min-width:0}
-.ts{font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--chalk-3)}
-a.ts{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
-a.ts:hover{color:var(--chalk)}
-.st{font-size:11px;font-weight:700;padding:0 5px;border:1px solid var(--rim-2);white-space:nowrap;color:var(--chalk-2)}
-.st.observed{color:var(--lime);border-color:rgba(198,255,61,.45)}
-.st.inferred{color:var(--sky);border-color:rgba(63,216,240,.45)}
-.st.absent_in_this_video{color:#FF9ACB;border-color:rgba(255,154,203,.45)}
-.ai-tl{overflow-x:auto;border:1px solid var(--rim);margin:4px 0 8px;max-width:100%}
-.ai-tl:focus-visible{outline-offset:2px;border-radius:0}
-.ai-tl table{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;line-height:1.45}
-.ai-tl th,.ai-tl td{padding:7px 10px;border-bottom:1px solid var(--rim);text-align:left;vertical-align:top}
-.ai-tl tr:last-child td{border-bottom:0}
-.ai-tl th{color:var(--chalk-3);font-weight:600;background:var(--well);white-space:nowrap}
-.ai-tl td:first-child{white-space:nowrap}
-.ai-status{margin:12px 0 4px;color:var(--chalk-3)}
-.ai-status.err{color:#FF9ACB}
-.ai-foot{margin-top:14px!important;font-size:12px;color:var(--chalk-3)}
-.ai-cross{margin-top:28px;border:1px solid var(--rim-2);background:var(--deck)}
-.ai-cross>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 18px;font:800 24px/1.12 var(--display);color:var(--chalk);transition:color .15s}
-.ai-cross>summary small{font:600 13px/1.3 var(--body);color:var(--chalk-3);margin-left:10px}
-.ai-cross>summary:hover{color:var(--lime)}
-.ai-cross>.ai-body{padding:0 18px 20px;border-top:1px solid var(--rim)}
-.ai-cross h4.ai-part{margin-top:26px;font:800 22px/1.12 var(--display);letter-spacing:0;text-transform:none;color:var(--chalk)}
 
 /* App Store */
 .hot-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:22px}
@@ -531,8 +482,6 @@ a.ts:hover{color:var(--chalk)}
 @media (max-width:980px){
  .hot{grid-template-columns:repeat(3,minmax(0,1fr))}
  .row-a{grid-template-columns:56px 104px minmax(0,1fr) auto;gap:14px}
- .row .ai-rep>summary{margin-left:194px}
- .row .ai-body{padding-left:194px}
 }
 @media (max-width:760px){
  /* nav: row 1 logo (+ local sync), row 2 tabs + Công cụ khác */
@@ -585,10 +534,6 @@ a.ts:hover{color:var(--chalk)}
  .tile-1 .slab-badge{font-size:36px;padding:8px 26px 5px 12px}
  .tile-1 h3{font-size:19px}
  .row-a{grid-template-columns:32px 88px minmax(0,1fr);gap:4px 10px;padding:8px 12px 8px 2px}
- .row .ai-rep>summary{margin-left:142px}
- .row .ai-body{padding:2px 12px 16px}
- .tile .ai-rep,.tile-1 .ai-rep{padding:0 12px 14px}
- .tile .ai-body{max-height:none;overflow:visible;padding-right:0}
  .rk{grid-column:1;grid-row:1/3;font-size:24px}
  .row .thumb{grid-column:2;grid-row:1/3}
  .row-main{grid-column:3;grid-row:1;align-self:end}
@@ -668,7 +613,6 @@ a.ts:hover{color:var(--chalk)}
    <section class="sec" aria-labelledby="boardTitle">
     <div class="sec-head"><div class="rk-title"><h2 id="boardTitle" tabindex="-1">Top 10 video</h2><svg class="bolt" viewBox="0 0 26 44" aria-hidden="true"><path d="M17 1L2 25h9l-4 18L24 16h-9.5L21 1z" fill="#C6FF3D"/></svg><p id="boardSub" aria-live="polite"></p><p class="ai-note" id="aiNote" aria-live="polite" hidden></p></div></div>
     <div id="board"></div>
-    <details class="ai-cross" id="aiCross" hidden><summary><span>Phân tích tổng hợp Top 30<small id="aiCrossN"></small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><div class="ai-body" id="aiCrossBody"></div></details>
    </section>
    <section class="sec" aria-labelledby="hotTitle" id="hotSec" hidden>
     <div class="hot-head"><div><h2 id="hotTitle" class="slab-title">Top game App Store</h2></div><div class="mkt" id="hotMkts" role="group" aria-label="Chọn thị trường App Store"></div></div>
@@ -808,18 +752,18 @@ function lAvail(p){const st=srcState(sources()[LIVE_SRC[p]]);const n=LIVES.filte
 
 /* ---------- filter state + URL hash ---------- */
 const VIEWS=['rank','live','markets','signals','creators','sources'];
-const F={p:null,r:'all',f:'all',gt:'all',t:'7d'};let more=false;
+const F={p:null,r:'all',vk:'fit',gt:'all',t:'7d'};let more=false;
 const L={p:null,r:'all',m:false};
 let view='rank',market='ALL';
 const pick=(v,list,d)=>list.includes(v)?v:d;
 function readHash(){
  const h=location.hash.slice(1),[v0,q]=h.split('?'),sp=new URLSearchParams(q||'');
  const v=VIEWS.includes(v0)?v0:'rank';
- if(v==='rank'){F.p=sp.has('p')?new Set(sp.get('p').split(',').filter(x=>VPLATS.includes(x))):null;F.r=pick(sp.get('r'),['all','global','cn','kr'],'all');F.f=pick(sp.get('f'),['all','short','long'],'all');F.gt=AI_STATE==='off'?'all':pick(sp.get('gt'),GT_KEYS,'all');/* the old keyword-genre key g is accepted and ignored */F.t=pick(sp.get('t'),['24h','7d','30d'],'7d');more=sp.get('n')==='30'}
+ if(v==='rank'){F.p=sp.has('p')?new Set(sp.get('p').split(',').filter(x=>VPLATS.includes(x))):null;F.r=pick(sp.get('r'),['all','global','cn','kr'],'all');F.vk=pick(sp.get('vk'),VK_KEYS,'fit');/* the old format key f is accepted and ignored */F.gt=AI_STATE==='off'?'all':pick(sp.get('gt'),GT_KEYS,'all');/* the old keyword-genre key g is accepted and ignored */F.t=pick(sp.get('t'),['24h','7d','30d'],'7d');more=sp.get('n')==='30'}
  if(v==='live'){L.p=sp.has('p')?new Set(sp.get('p').split(',').filter(x=>LPLATS.includes(x))):null;L.r=pick(sp.get('r'),['all','cn','kr'],'all');L.m=sp.get('m')==='1'}
  return v;
 }
-function rankQS(){const s=new URLSearchParams();if(F.p)s.set('p',[...F.p].join(','));if(F.r!=='all')s.set('r',F.r);if(F.f!=='all')s.set('f',F.f);if(F.gt!=='all')s.set('gt',F.gt);if(F.t!=='7d')s.set('t',F.t);if(more)s.set('n','30');return s.toString().replace(/%2C/g,',')}
+function rankQS(){const s=new URLSearchParams();if(F.p)s.set('p',[...F.p].join(','));if(F.r!=='all')s.set('r',F.r);if(F.vk!=='fit')s.set('vk',F.vk);if(F.gt!=='all')s.set('gt',F.gt);if(F.t!=='7d')s.set('t',F.t);if(more)s.set('n','30');return s.toString().replace(/%2C/g,',')}
 function liveQS(){const s=new URLSearchParams();if(L.p)s.set('p',[...L.p].join(','));if(L.r!=='all')s.set('r',L.r);if(L.m)s.set('m','1');return s.toString().replace(/%2C/g,',')}
 function linkFor(v){const q=v==='rank'?rankQS():v==='live'?liveQS():'';return '#'+v+(q?'?'+q:'')}
 function writeHash(){const h=linkFor(view);if(location.hash!==h)history.replaceState(null,'',location.pathname+location.search+h);$('tabRank').href=linkFor('rank');$('tabLive').href=linkFor('live')}
@@ -830,9 +774,12 @@ function genreOk(v,g){if(!HAS_GENRE||g==='all')return true;if(g==='mobile')retur
 // The keyword genre pool (old default g=mobile: any genre tag) still applies silently, so the ranked set and order are unchanged.
 // The AI game type only narrows that list further, and only once data/analysis/index.json has loaded.
 const aiOk=(v,g)=>g==='all'||AI_STATE!=='ready'||aiType(v)===g;
+// Video kind (default "fit"): only Shorts, minus the ones the AI found to be another kind of video
+// (not a video game, a core/PC/console game, a trailer...). Shorts not analysed yet stay in.
+function vkOk(v,k){if(k==='all')return true;if(!v.is_short)return false;const kind=aiKind(v);return k==='fit'?kind!=='other':kind===k}
 function rankList(o=F){
  const ref=REF(),win=WIN[o.t]||WIN['7d'],ps=selected(o.p,VPLATS,vAvail);
- return VIDS.filter(v=>ps.has(v.platform)&&(o.r==='all'||v.region_group===o.r)&&(o.f==='all'||(o.f==='short')===v.is_short)&&genreOk(v,'mobile')&&aiOk(v,o.gt)&&Number.isFinite(v._t)&&ref-v._t<=win)
+ return VIDS.filter(v=>ps.has(v.platform)&&(o.r==='all'||v.region_group===o.r)&&vkOk(v,o.vk)&&genreOk(v,'mobile')&&aiOk(v,o.gt)&&Number.isFinite(v._t)&&ref-v._t<=win)
   .sort((a,b)=>b.views-a.views||b._t-a._t);
 }
 function liveList(o=L){
@@ -841,114 +788,59 @@ function liveList(o=L){
 }
 
 
-/* ---------- AI analysis (analysis/CONTRACT.md) ----------
-   index.json (labels) is fetched once at start; reports.json (full reports) at most once, the first time a report opens.
-   Changing filters never touches the network. If index.json is missing or invalid the page behaves as before. */
+/* ---------- AI labels (analysis/CONTRACT.md) ----------
+   index.json (labels) is fetched once at start. Changing filters never touches the network.
+   If index.json is missing or invalid, the video-kind filter falls back to "Shorts only" and the game type to "Tất cả". */
 const SAMPLE=/[?&]sample=1\b/.test(location.search);
-const AI_URL={index:SAMPLE?'data/analysis/index.sample.json':'data/analysis/index.json',reports:SAMPLE?'data/analysis/reports.sample.json':'data/analysis/reports.json'};
+const AI_URL={index:SAMPLE?'data/analysis/index.sample.json':'data/analysis/index.json'};
+const VK_KEYS=['fit','creator','gameplay','ad','all'];
+const VK_VI={fit:'Đúng loại',creator:'Có người',gameplay:'Gameplay',ad:'Quảng cáo',all:'Tất cả',other:'Khác'};
+const VK_TIP={creator:'Short có creator/người thật xuất hiện',gameplay:'Short gameplay game casual',ad:'Video quảng cáo game',other:'AI thấy đây không phải video game casual'};
 const GT_KEYS=['all','hyper','hybrid','casual','uncertain'];
 const GT={hyper:'Hyper-casual',hybrid:'Hybrid-casual',casual:'Casual',uncertain:'Uncertain'};
 const GT_KEY=Object.fromEntries(Object.entries(GT).map(([k,v])=>[v,k]));
 const GT_VI={all:'Tất cả',hyper:'Hyper-casual',hybrid:'Hybrid-casual',casual:'Casual',uncertain:'Chưa rõ'};
 const CONF_VI={high:'cao',medium:'trung bình',low:'thấp'};
-const FOOT_VI={gameplay:'Gameplay',ad_creative:'Video quảng cáo',trailer:'Trailer',reaction:'Reaction',livestream:'Livestream',non_game:'Không phải gameplay'};
-const PRES_VI={observed:'Có gameplay',absent:'Không thấy gameplay',unclear:'Không rõ có gameplay'};
-const DIMS=[['core_mechanic','Cơ chế cốt lõi'],['gameplay_loop','Vòng lặp gameplay'],['progression','Tiến trình'],['meta_systems','Hệ thống meta'],['complexity','Độ phức tạp']];
-const ST_VI={observed:'Quan sát',inferred:'Suy luận',unknown:'Không rõ',absent_in_this_video:'Không thấy trong video'};
-let AI=null,AI_STATE='loading',REPORTS=null,REP_P=null;
+let AI=null,AI_STATE='loading';
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 const gtEff=()=>AI_STATE==='ready'?F.gt:'all';
-// Labels for a video id. A completed duplicate carries the original's labels (its report lives under duplicate_of); a duplicate whose original is not done yet is pending.
+// A single kind needs the labels; until they load (or if they are missing) it behaves as "fit".
+const vkEff=()=>AI_STATE==='ready'||F.vk==='all'?F.vk:'fit';
+// Labels for a video id. A completed duplicate carries the original's labels; a duplicate whose original is not done yet is pending.
 function aiOf(id){
  if(!AI||id==null||!Object.hasOwn(AI.items,id))return null;
  const it=AI.items[id];return isObj(it)?it:null;
 }
 function aiType(v){const a=aiOf(v.id);return a&&a.status==='completed'&&GT_KEY[a.game_type]||null}
+// Labels from before scout-v4 have no video_kind: a non-game footage still counts as "other", an ad as "ad".
+function aiKind(v){
+ if(AI_STATE!=='ready')return null;
+ const a=aiOf(v.id);if(!a||a.status!=='completed')return null;
+ if(Object.hasOwn(VK_TIP,a.video_kind))return a.video_kind;
+ return a.footage_type==='non_game'?'other':a.footage_type==='ad_creative'?'ad':null;
+}
 async function loadIndex(){
  let j=null;
  try{const r=await fetch(AI_URL.index,{cache:'no-cache'});if(r.ok)j=await r.json()}catch{}
  // No completed label yet (e.g. the empty placeholder before the first analysis run) behaves like a missing index.
  const done=isObj(j)&&j.schema===1&&isObj(j.items)&&Object.values(j.items).some(x=>isObj(x)&&x.status==='completed'&&GT_KEY[x.game_type]);
- if(done){AI={items:j.items,cross:isObj(j.cross)?j.cross:{available:false}};AI_STATE='ready'}
- else{AI=null;AI_STATE='off';F.gt='all'}
- const cr=$('aiCross'),ids=AI&&Array.isArray(AI.cross.video_ids)?AI.cross.video_ids:[];
- cr.hidden=!(AI&&AI.cross.available===true);$("aiCrossN").textContent=ids.length?`(${ids.length} video đã phân tích)`:'';
+ if(done){AI={items:j.items};AI_STATE='ready'}
+ else{AI=null;AI_STATE='off';F.gt='all';if(F.vk!=='all')F.vk='fit'}
  if(BOOTED&&view==='rank'){
-  // The board is rebuilt: put keyboard focus back on the same card link / report summary.
-  const a=document.activeElement,li=$('board').contains(a)?a.closest('li[data-id]'):null,part=a&&a.tagName==='SUMMARY'?'summary':'.tile-a,.row-a';
+  // The board is rebuilt: put keyboard focus back on the same card link.
+  const a=document.activeElement,li=$('board').contains(a)?a.closest('li[data-id]'):null;
   renderRank();writeHash();
-  if(li){const n=[...$('board').querySelectorAll('li[data-id]')].find(x=>x.dataset.id===li.dataset.id);(n?.querySelector(part)||n?.querySelector('.tile-a,.row-a'))?.focus({preventScroll:true})}
+  if(li){const n=[...$('board').querySelectorAll('li[data-id]')].find(x=>x.dataset.id===li.dataset.id);n?.querySelector('.tile-a,.row-a')?.focus({preventScroll:true})}
  }
-}
-function loadReports(){
- return REP_P||(REP_P=fetch(AI_URL.reports,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(j=>{if(!isObj(j)||j.schema!==1||!isObj(j.items))throw Error('dữ liệu không hợp lệ');REPORTS=j;return j}));
 }
 function gtBadge(v){
  const a=aiOf(v.id);if(!a)return '';
- const k=a.status==='completed'&&GT_KEY[a.game_type];
- if(k)return `<span class="gtb ${k}" title="Loại game do AI phân loại từ gameplay${CONF_VI[a.confidence]?', độ tin cậy '+CONF_VI[a.confidence]:''}${a.limited_footage?'. Chỉ xem được một đoạn ngắn của video':''}">${esc(GT_VI[k])}${a.limited_footage?'<em>đoạn ngắn</em>':''}</span>`;
+ const k=a.status==='completed'&&GT_KEY[a.game_type],kind=aiKind(v);
+ const kb=kind?`<span class="vkb ${kind}" title="${esc(VK_TIP[kind])} (AI)">${esc(VK_VI[kind])}</span>`:'';
+ if(k)return kb+`<span class="gtb ${k}" title="Loại game do AI phân loại từ gameplay${CONF_VI[a.confidence]?', độ tin cậy '+CONF_VI[a.confidence]:''}${a.limited_footage?'. Chỉ xem được một đoạn ngắn của video':''}">${esc(GT_VI[k])}${a.limited_footage?'<em>đoạn ngắn</em>':''}</span>`;
  if(a.status==='blocked'||a.status==='failed')return `<span class="gtb-off"${a.reason?` title="${esc(a.reason)}"`:''}>Chưa phân tích</span>`;
  return '';
 }
-function repBlock(v,r){
- if(!aiType(v))return '';
- return `<details class="ai-rep" data-id="${esc(v.id)}"><summary><span>Xem phân tích<span class="sr"> AI của video hạng ${r}</span></span>${CHEV}</summary><div class="ai-body"${r<=3?` tabindex="0" role="region" aria-label="Phân tích AI của video hạng ${r}"`:''}></div></details>`;
-}
-// Plain text from the analyzer: paragraphs split on \n, lines starting with "- " become bullets. Everything is escaped.
-function rich(s,empty='Không có dữ liệu.'){
- const out=[];let ul=null;
- for(const raw of String(s??'').split('\n')){const l=raw.trim();if(!l){ul=null;continue}if(l.startsWith('- ')){if(!ul){ul=[];out.push(ul)}ul.push(l.slice(2))}else{ul=null;out.push(l)}}
- return out.length?out.map(x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p>${esc(x)}</p>`).join(''):`<p>${esc(empty)}</p>`;
-}
-const secs=s=>{s=Math.max(0,Math.floor(+s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+pad2(m):m)+':'+pad2(x)};
-const span=(a,b)=>Number.isFinite(+b)&&b!==null&&+b>+a?secs(a)+'–'+secs(b):secs(a);
-// YouTube watch/shorts/live/youtu.be URL -> watch URL at a timestamp; '' for other platforms.
-function ytAt(u,s){try{const x=new URL(u),h=x.hostname.replace(/^(www|m|music)\./,'');let id=null;if(h==='youtube.com')id=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([\w-]+)/)||[])[1];else if(h==='youtu.be')id=x.pathname.slice(1).split('/')[0];return id&&/^[\w-]{6,}$/.test(id)?`https://www.youtube.com/watch?v=${id}&t=${Math.max(0,Math.floor(+s||0))}s`:''}catch{return ''}}
-function tsHtml(url,a,b){if(a==null||!Number.isFinite(+a))return '';const t=span(a,b),y=ytAt(url,a);return y?`<a class="ts" href="${esc(y)}" target="_blank" rel="noopener noreferrer" aria-label="Mở video tại ${esc(secs(a))}">${esc(t)}</a>`:`<span class="ts">${esc(t)}</span>`}
-const arr=x=>Array.isArray(x)?x:[];
-function reportHtml(v,a,rep){
- if(!isObj(rep))return '<p class="ai-status">Chưa có báo cáo chi tiết cho video này.</p>';
- const c=isObj(rep.classification)?rep.classification:{},k=GT_KEY[c.game_type]||aiType(v),url=rep.url||v.url,la=isObj(rep.lane_a)?rep.lane_a:{};
- const wins=arr(rep.analyzed_windows).filter(isObj).map(w=>span(w.start_s,w.end_s)).join(', ');
- let h=`<div class="ai-head">${k?`<span class="gtb ${k}">${esc(GT_VI[k])}</span>`:''}${CONF_VI[c.confidence]?`<span>Độ tin cậy: <b>${esc(CONF_VI[c.confidence])}</b></span>`:''}${GT_KEY[c.alt_class]?`<span>Có thể là: <b>${esc(GT_VI[GT_KEY[c.alt_class]])}</b></span>`:''}${FOOT_VI[rep.footage_type]?`<span>${esc(FOOT_VI[rep.footage_type])}</span>`:''}${PRES_VI[rep.gameplay_presence]?`<span>${esc(PRES_VI[rep.gameplay_presence])}</span>`:''}${rep.game_hint?`<span>Game: <b>${esc(rep.game_hint)}</b></span>`:''}</div>`;
- if(a.limited_footage)h+=`<p class="ai-foot">Chỉ xem được một đoạn của video${wins?` (${esc(wins)})`:''}, nên kết luận có thể chưa đầy đủ.</p>`;
- if(a.duplicate_of)h+=`<p class="ai-foot">Video này trùng nội dung với một video đã phân tích, nên dùng lại kết quả đó${rep.title?` (“${esc(rep.title)}”)`:''}.</p>`;
- h+=`<h4>Lý do phân loại</h4>${rich(c.rationale)}`;
- const miss=arr(c.missing_evidence).filter(x=>typeof x==='string'&&x.trim());
- if(miss.length)h+=`<h5>Còn thiếu bằng chứng</h5><ul>${miss.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
- const ev=arr(rep.evidence).filter(isObj);
- h+='<h4>Bằng chứng gameplay</h4>'+DIMS.map(([d,n])=>{const it=ev.filter(e=>e.dimension===d);return `<h5>${esc(n)}</h5>`+(it.length?`<ul class="ai-ev">${it.map(e=>`<li>${tsHtml(url,e.start_s,e.end_s)}${ST_VI[e.status]?`<span class="st ${esc(e.status)}">${esc(ST_VI[e.status])}</span>`:''}<span>${esc(e.observation||'')}</span></li>`).join('')}</ul>`:'<p>Không có ghi nhận.</p>')}).join('');
- const tl=arr(rep.timeline).filter(isObj);
- h+='<h4>Timeline</h4>'+(tl.length?`<div class="ai-tl" tabindex="0" role="region" aria-label="Bảng timeline"><table><thead><tr><th scope="col">Thời gian</th><th scope="col">Thấy/nghe</th><th scope="col">Kỹ thuật</th><th scope="col">Hiệu ứng (giả định)</th></tr></thead><tbody>${tl.map(t=>`<tr><td>${tsHtml(url,t.start_s,t.end_s)}</td><td>${esc(t.seen_heard||'')}</td><td>${esc(t.technique||'')}</td><td>${esc(t.viewer_effect_hypothesis||'')}</td></tr>`).join('')}</tbody></table></div>`:'<p>Không có dữ liệu.</p>');
- const hk=isObj(la.hook)?la.hook:{};
- h+=`<h4>Hook</h4>`+(hk.present===false?`<p>Không có hook rõ ràng (Absent).</p>`:`${hk.timestamp_s!=null?`<p>${tsHtml(url,hk.timestamp_s)}</p>`:''}${rich(hk.text)}`);
- h+=`<h4>Điều giữ chân người xem</h4>${rich(la.keeps_watching)}<h4>Cần cải thiện</h4>${rich(la.improvements)}<h4>Kết luận</h4>${rich(la.takeaway)}`;
- h+=`<p class="ai-foot">Số liệu: ${esc(la.metrics||'Not provided')}</p>`;
- const meta=[rep.model,rep.prompt_version].filter(x=>typeof x==='string'&&x).join(', ');
- h+=`<p class="ai-foot">Phân tích tự động bằng AI${meta?` (${esc(meta)})`:''}${rep.analyzed_at?`, ${esc(clock(rep.analyzed_at))}`:''}. Hãy mở video để kiểm tra trước khi dùng.</p>`;
- return h;
-}
-function fillRep(d){
- const body=d.querySelector('.ai-body'),id=d.dataset.id,v=VIDS.find(x=>String(x.id)===id),a=aiOf(id);
- if(!body||!v||!a)return;
- const items=REPORTS.items,key=Object.hasOwn(items,id)?id:(a.duplicate_of&&Object.hasOwn(items,a.duplicate_of)?a.duplicate_of:null);
- body.innerHTML=reportHtml(v,a,key?items[key]:null);body.dataset.done='1';
-}
-function crossHtml(c){
- if(!isObj(c))return '<p class="ai-status">Chưa có phân tích tổng hợp.</p>';
- const part=list=>arr(list).filter(isObj).map(x=>`<h5>${esc(x.title||'')}</h5>${rich(x.body)}`).join('')||'<p>Không có dữ liệu.</p>';
- const n=arr(c.video_ids).length;
- return `<p class="ai-foot">Tổng hợp từ ${n} video đã phân tích${c.generated_at?`, ${esc(clock(c.generated_at))}`:''}. Phân tích tự động bằng AI, hãy mở video để kiểm tra.</p><h4 class="ai-part">Mẫu chung (Template 03)</h4>${part(c.template_03)}<h4 class="ai-part">Bối cảnh (Template 01)</h4>${part(c.context_01)}`;
-}
-function openAi(d){
- const body=d.id==='aiCross'?$('aiCrossBody'):d.querySelector('.ai-body');
- if(!body||body.dataset.done)return;
- const fill=()=>{if(d.id==='aiCross'){body.innerHTML=crossHtml(REPORTS.cross);body.dataset.done='1'}else fillRep(d)};
- if(REPORTS){fill();return}
- body.innerHTML='<p class="ai-status" role="status">Đang tải phân tích…</p>';
- loadReports().then(()=>{if(body.isConnected)fill()},e=>{if(body.isConnected){body.innerHTML=`<p class="ai-status err" role="status">Không tải được phân tích (${esc(e.message||'lỗi mạng')}). Tải lại trang để thử lại.</p>`;body.dataset.done='err'}});
-}
-
 /* ---------- filter controls ---------- */
 function chip(type,name,value,label,extra=''){return `<label class="chip${type==='checkbox'&&name==='m'?' switch':''}"><input type="${type}" name="${name}" value="${esc(value)}"${extra}><span>${label}</span></label>`}
 function group(id,label,inner,radio){return `<div class="fgroup" role="${radio?'radiogroup':'group'}" aria-labelledby="${id}"><span class="flabel" id="${id}">${label}</span>${inner}</div>`}
@@ -958,7 +850,7 @@ function rgroup(id,label,inner,radio){const k=id.slice(3);return `<div class="fg
 function buildRankFilters(){
  const plat=VPLATS.map(p=>{const a=vAvail(p);return chip('checkbox','p',p,`<i class="pdot" style="background:${pcol(p)}"></i>${pname(p)} <small data-count="${p}"></small>`,a.ok?'':` disabled aria-describedby="why-${p}"`)+(a.ok?'':`<span class="sr" id="why-${p}">${esc(a.why)}</span>`)}).join('');
  const radios=(n,opts)=>opts.map(([v,l])=>chip('radio',n,v,l)).join('');
- $('rankFilters').innerHTML=rgroup('fl-p','Nền tảng',plat)+rgroup('fl-r','Khu vực',radios('r',[['all','Tất cả'],['global','Global'],['cn','Trung Quốc'],['kr','Hàn Quốc']]),1)+rgroup('fl-f','Định dạng',radios('f',[['all','Tất cả'],['short','Short'],['long','Video dài']]),1)+rgroup('fl-gt','Loại game<span class="ai-tag" title="Phân loại bằng AI từ gameplay trong video">AI</span>',GT_KEYS.map(k=>chip('radio','gt',k,`${GT_VI[k]} <small data-gcount="${k}"></small>`)).join(''),1)+rgroup('fl-t','Thời gian',radios('t',[['24h','24 giờ'],['7d','7 ngày'],['30d','30 ngày']]),1);
+ $('rankFilters').innerHTML=rgroup('fl-p','Nền tảng',plat)+rgroup('fl-r','Khu vực',radios('r',[['all','Tất cả'],['global','Global'],['cn','Trung Quốc'],['kr','Hàn Quốc']]),1)+rgroup('fl-vk','Loại video<span class="ai-tag" title="Mặc định chỉ hiện Short/Reel game casual: có creator, gameplay hoặc quảng cáo. AI loại video không phải game, game core và video dài">AI</span>',VK_KEYS.map(k=>chip('radio','vk',k,`${VK_VI[k]} <small data-vcount="${k}"></small>`)).join(''),1)+rgroup('fl-gt','Loại game<span class="ai-tag" title="Phân loại bằng AI từ gameplay trong video">AI</span>',GT_KEYS.map(k=>chip('radio','gt',k,`${GT_VI[k]} <small data-gcount="${k}"></small>`)).join(''),1)+rgroup('fl-t','Thời gian',radios('t',[['24h','24 giờ'],['7d','7 ngày'],['30d','30 ngày']]),1);
  VPLATS.forEach(p=>{const a=vAvail(p);if(!a.ok){const l=$('rankFilters').querySelector(`input[value="${p}"]`).parentNode;l.dataset.tip=a.why}});
 }
 function buildLiveFilters(){
@@ -969,13 +861,15 @@ function buildLiveFilters(){
 function syncRankControls(){
  const fm=$('rankFilters'),ps=selected(F.p,VPLATS,vAvail);
  fm.querySelectorAll('input[name=p]').forEach(i=>i.checked=ps.has(i.value));
- for(const k of ['r','f','t'])fm.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===F[k]);
- // AI game type: only "Tất cả" works until index.json has loaded (or for good if it is missing / invalid).
- const g=gtEff(),aiOn=AI_STATE==='ready';
- fm.querySelectorAll('input[name=gt]').forEach(i=>{const off=!aiOn&&i.value!=='all';i.disabled=off;i.checked=i.value===g;if(off)i.parentNode.dataset.tip=AI_STATE==='loading'?'Đang tải dữ liệu phân tích AI':'Chưa có dữ liệu phân tích AI';else delete i.parentNode.dataset.tip});
+ for(const k of ['r','t'])fm.querySelectorAll(`input[name=${k}]`).forEach(i=>i.checked=i.value===F[k]);
+ // AI labels: only "Tất cả" (game type) and "Đúng loại"/"Tất cả" (video kind) work until index.json has loaded.
+ const g=gtEff(),vk=vkEff(),aiOn=AI_STATE==='ready',why=AI_STATE==='loading'?'Đang tải dữ liệu phân tích AI':'Chưa có dữ liệu phân tích AI';
+ fm.querySelectorAll('input[name=vk]').forEach(i=>{const off=!aiOn&&!['fit','all'].includes(i.value);i.disabled=off;i.checked=i.value===vk;if(off)i.parentNode.dataset.tip=why;else delete i.parentNode.dataset.tip});
+ for(const k of VK_KEYS){const el=fm.querySelector(`[data-vcount="${k}"]`);if(el)el.textContent=aiOn||['fit','all'].includes(k)?rankList({...F,vk:k}).length:''}
+ fm.querySelectorAll('input[name=gt]').forEach(i=>{const off=!aiOn&&i.value!=='all';i.disabled=off;i.checked=i.value===g;if(off)i.parentNode.dataset.tip=why;else delete i.parentNode.dataset.tip});
  for(const k of GT_KEYS){const el=fm.querySelector(`[data-gcount="${k}"]`);if(el)el.textContent=aiOn?rankList({...F,gt:k}).length:''}
  const lab=(n,v)=>fm.querySelector(`input[name=${n}][value="${v}"]`)?.nextElementSibling?.textContent.trim();
- $('rankSummary').textContent=[ps.size===VPLATS.filter(p=>vAvail(p).ok).length?'Mọi nền tảng':[...ps].map(pname).join(', ')||'Chưa chọn nền tảng',lab('r',F.r),lab('f',F.f),g!=='all'?'AI: '+GT_VI[g]:'',lab('t',F.t)].filter(Boolean).join(', ');
+ $('rankSummary').textContent=[ps.size===VPLATS.filter(p=>vAvail(p).ok).length?'Mọi nền tảng':[...ps].map(pname).join(', ')||'Chưa chọn nền tảng',lab('r',F.r),vk==='all'?'Mọi loại video':'Video: '+VK_VI[vk],g!=='all'?'AI: '+GT_VI[g]:'',lab('t',F.t)].filter(Boolean).join(', ');
  // counts per platform under the other filters
  for(const p of VPLATS){const el=fm.querySelector(`[data-count="${p}"]`);if(el){const n=rankList({...F,p:new Set([p])}).length;el.textContent=vAvail(p).ok?n:''}}
  syncRankTriggers(ps);
@@ -984,8 +878,8 @@ function syncRankControls(){
 function syncRankTriggers(ps){
  const fm=$('rankFilters'),av=VPLATS.filter(p=>vAvail(p).ok),put=(k,t)=>{const el=fm.querySelector(`[data-val="${k}"]`);if(el)el.textContent=t};
  put('p',ps.size===av.length?`Tất cả (${av.length})`:ps.size?[...ps].map(pname).join(', '):'Chưa chọn');
- for(const k of ['r','f','t']){const i=fm.querySelector(`input[name=${k}]:checked`);put(k,i?i.nextElementSibling.textContent.trim():'—')}
- put('gt',GT_VI[gtEff()]);
+ for(const k of ['r','t']){const i=fm.querySelector(`input[name=${k}]:checked`);put(k,i?i.nextElementSibling.textContent.trim():'—')}
+ put('vk',VK_VI[vkEff()]);put('gt',GT_VI[gtEff()]);
 }
 function syncLiveControls(){
  const fm=$('liveFilters'),ps=selected(L.p,LPLATS,lAvail);
@@ -996,7 +890,7 @@ function syncLiveControls(){
  $('liveSummary').textContent=[ps.size===LPLATS.filter(p=>lAvail(p).ok).length?'Mọi nền tảng':[...ps].map(pname).join(', ')||'Chưa chọn nền tảng',L.r==='all'?'Tất cả khu vực':REG[L.r],L.m?'Chỉ mobile casual':''].filter(Boolean).join(', ');
 }
 function readSet(fm,list){const s=new Set([...fm.querySelectorAll('input[name=p]:checked')].map(i=>i.value));const all=list.filter(p=>(list===VPLATS?vAvail:lAvail)(p).ok);return all.every(p=>s.has(p))?null:s}
-function onRankChange(e){const fm=$('rankFilters'),n=e.target.name;if(n==='p')F.p=readSet(fm,VPLATS);else if(['r','f','gt','t'].includes(n))F[n]=e.target.value;more=false;renderRank();writeHash()}
+function onRankChange(e){const fm=$('rankFilters'),n=e.target.name;if(n==='p')F.p=readSet(fm,VPLATS);else if(['r','vk','gt','t'].includes(n))F[n]=e.target.value;more=false;renderRank();writeHash()}
 function onLiveChange(e){const fm=$('liveFilters'),n=e.target.name;if(n==='p')L.p=readSet(fm,LPLATS);else if(n==='r')L.r=e.target.value;else if(n==='m')L.m=e.target.checked;renderLive();writeHash()}
 
 /* ---------- rendering: shared bits ---------- */
@@ -1004,35 +898,37 @@ function thumb(v,extra=''){const src=safeImg(v.thumbnail);return `<div class="th
 const pbadge=p=>`<span class="pbadge" style="--pc:${pcol(p)}"><i></i>${esc(pname(p))}</span>`;
 const vlink=v=>`href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener noreferrer"`;
 const pad2=r=>String(r).padStart(2,'0');
-const label=(v,r)=>`Hạng ${r}: ${esc(v.title)}, ${esc(vn(v.views))} lượt xem, ${esc(pname(v.platform))}`+(aiType(v)?`, loại game (AI): ${esc(GT_VI[aiType(v)])}`:'');
-// Top 3: the chamfered face holds two parts, the video link and (when analysed) the AI report; <details> cannot live inside <a>.
+const label=(v,r)=>`Hạng ${r}: ${esc(v.title)}, ${esc(vn(v.views))} lượt xem, ${esc(pname(v.platform))}`+(aiKind(v)?`, loại video (AI): ${esc(VK_VI[aiKind(v)])}`:'')+(aiType(v)?`, loại game (AI): ${esc(GT_VI[aiType(v)])}`:'');
+// Top 3: the chamfered face holds the video link.
 // Hover and the focus ring are drawn on the tile (li), outside the clip, so they look as before.
 function podCard(v,i){
  const r=i+1;
- return `<li class="tile tile-${r}" data-id="${esc(v.id??'')}"><div class="tile-face"><div class="tile-in"><a class="tile-a" ${vlink(v)} aria-label="${label(v,r)}"><div class="tile-media">${thumb(v)}<span class="slab-badge" aria-hidden="true">#${pad2(r)}</span></div><div class="tile-body"><div class="tile-txt"><h3 class="clamp2">${esc(v.title)}</h3><div class="tile-meta">${pbadge(v.platform)}<span class="creator">${esc(v.creator||'Không rõ kênh')}</span>${v.is_short?'<span class="tshort">Short</span>':''}${gtBadge(v)}</div></div><div class="tile-views"><b title="${esc(full(v.views))} lượt xem">${esc(vn(v.views))}</b><small>lượt xem</small></div></div></a>${repBlock(v,r)}</div></div></li>`;
+ return `<li class="tile tile-${r}" data-id="${esc(v.id??'')}"><div class="tile-face"><div class="tile-in"><a class="tile-a" ${vlink(v)} aria-label="${label(v,r)}"><div class="tile-media">${thumb(v)}<span class="slab-badge" aria-hidden="true">#${pad2(r)}</span></div><div class="tile-body"><div class="tile-txt"><h3 class="clamp2">${esc(v.title)}</h3><div class="tile-meta">${pbadge(v.platform)}<span class="creator">${esc(v.creator||'Không rõ kênh')}</span>${v.is_short?'<span class="tshort">Short</span>':''}${gtBadge(v)}</div></div><div class="tile-views"><b title="${esc(full(v.views))} lượt xem">${esc(vn(v.views))}</b><small>lượt xem</small></div></div></a></div></div></li>`;
 }
 function rowCard(v,i){
  const r=i+1;
- return `<li class="row${r>10?' extra':''}" data-id="${esc(v.id??'')}"><a class="row-a" ${vlink(v)} aria-label="${label(v,r)}"><span class="rk" aria-hidden="true">${pad2(r)}</span>${thumb(v)}<div class="row-main"><h3 class="clamp2">${esc(v.title)}</h3><div class="row-meta">${pbadge(v.platform)}<span>${esc(v.creator||'Không rõ kênh')}</span><span class="region">${esc(REG[v.region_group]||'')}</span>${v.is_short?'<span class="tshort">Short</span>':''}${gtBadge(v)}<span class="ago">${esc(relative(v._t))}</span></div></div><div class="row-views"><b title="${esc(full(v.views))} lượt xem">${esc(vn(v.views))}</b><small>lượt xem</small></div></a>${repBlock(v,r)}</li>`;
+ return `<li class="row${r>10?' extra':''}" data-id="${esc(v.id??'')}"><a class="row-a" ${vlink(v)} aria-label="${label(v,r)}"><span class="rk" aria-hidden="true">${pad2(r)}</span>${thumb(v)}<div class="row-main"><h3 class="clamp2">${esc(v.title)}</h3><div class="row-meta">${pbadge(v.platform)}<span>${esc(v.creator||'Không rõ kênh')}</span><span class="region">${esc(REG[v.region_group]||'')}</span>${v.is_short?'<span class="tshort">Short</span>':''}${gtBadge(v)}<span class="ago">${esc(relative(v._t))}</span></div></div><div class="row-views"><b title="${esc(full(v.views))} lượt xem">${esc(vn(v.views))}</b><small>lượt xem</small></div></a></li>`;
 }
 const ARROW_DN='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8m0-6.5V12H5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>';
 const ARROW_UP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12 12L4 4m0 6.5V4h6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>';
 function emptyBox(title,text,hints){return `<div class="empty">${MASCOT.jelly('')}<b>${esc(title)}</b><p>${esc(text)}</p>${hints&&hints.length?`<div class="relax">${hints.map(h=>`<button class="btn small" type="button" data-relax="${h.k}" data-val="${h.v??''}">${esc(h.l)} (${h.n} video)</button>`).join('')}</div>`:''}</div>`}
 function relaxHints(){
- const tries=[['t','30d','Xem 30 ngày'],['gt','all','Tất cả loại game'],['f','all','Mọi định dạng'],['r','all','Mọi khu vực'],['p',null,'Mọi nền tảng']];
- return tries.filter(([k,v])=>k==='p'?F.p!==null:k==='gt'?gtEff()!=='all':F[k]!==v).map(([k,v,l])=>({k,v,l,n:rankList({...F,[k]:v}).length})).filter(x=>x.n>0);
+ const tries=[['t','30d','Xem 30 ngày'],['gt','all','Tất cả loại game'],['vk','all','Mọi loại video'],['r','all','Mọi khu vực'],['p',null,'Mọi nền tảng']];
+ return tries.filter(([k,v])=>k==='p'?F.p!==null:k==='gt'?gtEff()!=='all':k==='vk'?vkEff()!=='all':F[k]!==v).map(([k,v,l])=>({k,v,l,n:rankList({...F,[k]:v}).length})).filter(x=>x.n>0);
 }
 
 /* ---------- rank view ---------- */
 function renderRank(){
  syncRankControls();
- const list=rankList(),total=list.length,g=gtEff();
+ const o={...F,vk:vkEff(),gt:gtEff()},list=rankList(o),total=list.length,g=o.gt;
  const shown=list.slice(0,more?30:10);
- const wasOpen=new Set([...$('board').querySelectorAll('.ai-rep[open]')].map(d=>d.dataset.id));
  $('boardTitle').textContent=more&&total>10?`Top ${Math.min(30,total)} video`:'Top 10 video';
  $('boardSub').textContent=total?`${total} video khớp bộ lọc${g!=='all'?` (loại game AI: ${GT_VI[g]})`:''}, xếp theo lượt xem.`+(REF()!==Date.now()?' Dữ liệu đã cũ hơn 2 ngày, khung thời gian tính từ lần quét cuối.':''):'';
- const unk=g==='all'?0:rankList({...F,gt:'all'}).filter(v=>!aiType(v)).length;
- $('aiNote').hidden=!unk;$('aiNote').textContent=unk?`${unk} video chưa được AI phân tích hoặc không xem được nên không nằm trong bộ lọc này.`:'';
+ const unk=g==='all'?0:rankList({...o,gt:'all'}).filter(v=>!aiType(v)).length;
+ const hid=o.vk==='all'?0:rankList({...o,vk:'all'}).length-rankList({...o,vk:'fit'}).length;
+ const notes=[hid?`Đang ẩn ${hid} video dài hoặc không đúng loại (không phải game, game core, livestream). Chọn Loại video: Tất cả để xem.`:'',
+  unk?`${unk} video chưa được AI phân tích hoặc không xem được nên không nằm trong bộ lọc loại game.`:''].filter(Boolean);
+ $('aiNote').hidden=!notes.length;$('aiNote').textContent=notes.join(' ');
  let html='';
  if(!total){
   const hints=relaxHints();
@@ -1045,8 +941,6 @@ function renderRank(){
   if(total>10){const extra=Math.min(20,total-10);html+=`<div class="morebar"><button class="slab-btn" type="button" id="moreBtn" aria-expanded="${more}"><span>${more?'Thu gọn':`Xem thêm ${extra} video`}</span>${more?ARROW_UP:ARROW_DN}</button></div>`}
  }
  $('board').innerHTML=html;
- // "Xem thêm" / "Thu gọn" re-render the board: reports that were open stay open.
- if(wasOpen.size)$('board').querySelectorAll('.ai-rep').forEach(d=>{if(wasOpen.has(d.dataset.id))d.open=true});
  renderBars(list);renderDonut(list);
 }
 
@@ -1256,8 +1150,6 @@ $('board').addEventListener('click',e=>{
  const m=e.target.closest('#moreBtn');if(m){more=!more;renderRank();writeHash();if(!more){$('boardTitle').scrollIntoView({block:'start'});$('boardTitle').focus({preventScroll:true})}else document.querySelector('.row.extra .row-a')?.focus({preventScroll:true});return}
  const r=e.target.closest('[data-relax]');if(r){const k=r.dataset.relax;if(k==='p')F.p=null;else F[k]=r.dataset.val;renderRank();writeHash();$('boardTitle').focus({preventScroll:true})}
 });
-// AI reports: 'toggle' does not bubble, so listen in the capture phase.
-document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.tagName==='DETAILS'&&d.open&&(d.classList.contains('ai-rep')||d.id==='aiCross'))openAi(d)},true);
 // Rank filter dropdowns (desktop): one open at a time, Escape or an outside click closes.
 const DESK=matchMedia('(min-width:761px)');
 function closePops(except,refocus){$('rankFilters').querySelectorAll('.rk-group.open').forEach(g=>{if(g===except)return;g.classList.remove('open');const t=g.querySelector('.rk-trigger');t.setAttribute('aria-expanded','false');if(refocus)t.focus()})}

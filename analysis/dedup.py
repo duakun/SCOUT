@@ -11,7 +11,7 @@ Near-duplicates (re-uploads, the same ad cut several times) reuse the original's
 (a) normalised title equal AND |duration diff| ≤ 2 s, or (b) thumbnail dHash Hamming ≤ 4 AND
 |duration diff| ≤ 2 s. A duplicate gets ``duplicate_of`` and the original's labels, with no API
 call. Near-identical ad variants are therefore NOT counted as independent evidence: they do not
-raise confidence, and only originals enter the cross-video report.
+raise confidence.
 """
 import re
 import subprocess

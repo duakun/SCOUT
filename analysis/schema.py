@@ -1,15 +1,18 @@
-"""Constrained JSON schema of the per-video "observation record" (prompt scout-v3).
+"""Constrained JSON schema of the per-video "observation record" (prompt scout-v4).
 
-One multimodal call returns BOTH lanes:
-- Lane B facts: footage type, gameplay presence, five-dimension evidence, structured signals
-  that analysis/rules.py turns into a game type (the model never picks the class itself);
-- Lane A: Timeline Evidence + Template 02 sections.
+One multimodal call returns observed facts only: footage type, whether a person/creator is on
+screen, whether the game is a mobile casual game, gameplay presence, five-dimension evidence and
+structured signals. analysis/rules.py turns them into a video kind (for the #rank filter) and a
+game type; the model never picks either label itself.
 All timestamps are seconds of the ORIGINAL video. Free text is Vietnamese.
 The schema uses the OpenAPI subset accepted by Gemini ``responseSchema``.
 """
 
 FOOTAGE_TYPES = ['gameplay', 'ad_creative', 'trailer', 'reaction', 'livestream', 'non_game']
 GAMEPLAY_PRESENCE = ['observed', 'absent', 'unclear']
+CREATOR_PRESENCE = ['on_camera', 'voice_only', 'none', 'unclear']
+GAME_SCOPES = ['mobile_casual', 'core', 'no_game', 'unclear']
+VIDEO_KINDS = ['creator', 'gameplay', 'ad', 'other']
 DIMENSIONS = ['core_mechanic', 'gameplay_loop', 'progression', 'meta_systems', 'complexity']
 STATUSES = ['observed', 'inferred', 'unknown', 'absent_in_this_video']
 COMPLEXITY = ['low', 'medium', 'high', 'unknown']
@@ -18,7 +21,6 @@ META_KINDS = ['shop', 'equipment', 'build', 'skill_tree', 'inventory', 'resource
 META_INTERACTION = ['interacted', 'ui_only']
 GAME_TYPES = ['Hyper-casual', 'Hybrid-casual', 'Casual', 'Uncertain']
 CONFIDENCE = ['high', 'medium', 'low']
-METRICS_TEXT = 'Not provided'
 
 S, N, I, B, A, O = 'STRING', 'NUMBER', 'INTEGER', 'BOOLEAN', 'ARRAY', 'OBJECT'
 
@@ -71,6 +73,10 @@ CLAIM = _obj({
 
 OBSERVATION_SCHEMA = _obj({
   'footage_type': _str('Loại footage chủ đạo', FOOTAGE_TYPES),
+  'creator_presence': _str('Có người thật (creator/influencer) xuất hiện không: on_camera = thấy mặt/người trong khung hình '
+                           '(kể cả facecam); voice_only = chỉ nghe giọng người bình luận; none; unclear', CREATOR_PRESENCE),
+  'game_scope': _str('Game trong video: mobile_casual = game mobile casual/hyper/hybrid/puzzle; core = game core/midcore '
+                     'hoặc PC/console (bắn súng, MOBA, RPG nặng, Minecraft, Roblox, GTA...); no_game; unclear', GAME_SCOPES),
   'gameplay_presence': _str('Có gameplay thật trên hình không', GAMEPLAY_PRESENCE),
   'gameplay_seconds': _num('Tổng số giây gameplay thật nhìn thấy (ước lượng, trong các đoạn được xem)'),
   'promotional_suspected': {'type': B, 'description': 'Footage có dấu hiệu quảng cáo/dựng/giả lập gameplay'},
@@ -100,32 +106,5 @@ OBSERVATION_SCHEMA = _obj({
     'complexity': _str('Độ phức tạp nhìn thấy (không dựa vào đồ hoạ)', COMPLEXITY),
     'ui_only_elements': _arr(_str(), 'Yếu tố chỉ là nhãn UI: số level, bộ đếm tiền, skin, nút nâng cấp chưa thấy tác dụng', 10),
   }),
-  'timeline': _arr(_obj({
-    'start_s': _num(T_START), 'end_s': _num(T_END),
-    'seen_heard': _str('Điều thấy/nghe được'), 'technique': _str('Kỹ thuật sáng tạo'),
-    'viewer_effect_hypothesis': _str('Giả thuyết tác động tới người xem (không phải số liệu)'),
-  }), 'Timeline Evidence theo thứ tự thời gian', 30),
-  'lane_a': _obj({
-    'hook': _obj({'present': {'type': B}, 'timestamp_s': _num(T_START, nullable=True),
-                  'text': _str('Mô tả hook; ghi "Absent" nếu không có hook')}),
-    'keeps_watching': _str('What Keeps Viewers Watching'),
-    'improvements': _str('Areas for Improvement'),
-    'takeaway': _str('Overall Takeaway'),
-    'metrics': _str('Luôn là "Not provided"', [METRICS_TEXT]),
-  }),
   'limitations': _str('Giới hạn quan sát: không có âm thanh, chất lượng thấp, chỉ xem một phần...'),
-})
-
-CROSS_TITLES_01 = ['1. Content Overview', '2. Platform & Content Position', '3. Content Structure',
-                   '4. Value Proposition / Appeal', '5. Visual & Editing Analysis', '6. Audience Motivation',
-                   '7. Social Format & Distribution Cues', '8. Creative Pattern', '9. Viewer Engagement Hypotheses',
-                   '10. Creative Opportunities', '11. Iteration Strategy', '12. Final Research Summary']
-CROSS_TITLES_03 = ['1. Hook', '2. What Works Well', '3. Why Does It Work', '4. Points Needing Improvement',
-                   '5. Final Pattern Summary']
-
-CROSS_SCHEMA = _obj({
-  'context_01': {'type': A, 'items': _str(), 'minItems': 12, 'maxItems': 12,
-                 'description': 'Đúng 12 đoạn, theo thứ tự 12 mục Template 01'},
-  'template_03': {'type': A, 'items': _str(), 'minItems': 5, 'maxItems': 5,
-                  'description': 'Đúng 5 đoạn, theo thứ tự 5 mục Template 03'},
 })
