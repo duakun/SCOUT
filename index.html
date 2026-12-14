@@ -75,12 +75,6 @@ img{display:block}
 .btn.go:hover{background:#d8ff74}
 .btn:disabled{opacity:.55;cursor:wait}
 .btn svg{width:16px;height:16px}
-/* Xuất CSV: ghost button, 36px visible box inside a 44px hit area */
-#exportBtn{position:relative;border:0;background:transparent;color:var(--chalk-2);font-weight:600;padding:0 14px}
-#exportBtn::before{content:"";position:absolute;left:0;right:0;top:4px;bottom:4px;border:1px solid var(--rim-2);transition:border-color .15s}
-#exportBtn:hover{background:transparent;color:var(--chalk)}
-#exportBtn:hover::before{border-color:var(--chalk-3)}
-#exportBtn:focus-visible{border-radius:0}
 
 /* slab button: skewed outline (or lime) parallelogram, label skewed back */
 .slab-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 26px;border:1.5px solid var(--chalk-2);background:transparent;color:var(--chalk);font:700 18px/1 var(--display);letter-spacing:.01em;transform:skewX(-14deg);white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
@@ -102,23 +96,7 @@ img{display:block}
 .hero h1 span{display:block}
 .hero h1 span+span{color:var(--lime)}
 @media (min-width:761px){.hero h1 span{text-wrap:balance}}
-.hero-sub{margin:16px 0 0;color:var(--chalk-2);font-size:17px;max-width:470px;text-wrap:pretty}
-.hero-cta{margin-top:26px;padding-left:8px}
 /* status: one quiet line; the per-source chips open as a popover above it so the hero never changes height */
-.hero-status{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;max-width:min(470px,100%);margin-top:24px;font-size:13px;font-weight:500;line-height:1.4;color:var(--chalk-3)}
-.stamp{display:inline-flex;align-items:center;gap:8px}
-.stamp i,.src-sum i{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:none}
-.stamp.old i{background:var(--sun)}
-.stamp i{display:none}.stamp.old i{display:inline-block}
-.src-sum{display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.src-sum.warn i{background:var(--sun)}
-.srcinfo summary{display:inline-flex;align-items:center;gap:5px;min-height:32px;cursor:pointer;color:var(--chalk-3);list-style:none;text-decoration:underline;text-decoration-color:var(--rim-2);text-underline-offset:3px}
-.srcinfo summary::-webkit-details-marker{display:none}
-.srcinfo summary:hover,.srcinfo[open] summary{color:var(--chalk)}
-.srcinfo summary svg{width:12px;height:12px;transition:transform .15s}
-.srcinfo[open] summary svg{transform:rotate(180deg)}
-@media (pointer:coarse){.srcinfo summary{min-height:44px}}
-.health{list-style:none;margin:0;padding:10px;display:flex;flex-wrap:wrap;gap:6px;position:absolute;z-index:20;left:-10px;bottom:calc(100% + 6px);width:max-content;max-width:min(470px,calc(100vw - 24px));background:var(--deck-2);border:1px solid var(--rim-2);box-shadow:0 18px 44px rgba(0,0,0,.55)}
 .src{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--well);border:1px solid var(--rim);font-size:13px;color:var(--chalk-2);cursor:default}
 .src i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
 .src b{font-weight:600;color:var(--chalk-3)}
@@ -157,15 +135,12 @@ img{display:block}
 @media (min-width:901px) and (max-width:1180px){
  .hero{min-height:440px}
  .hero .mascots{width:64vw;height:auto;aspect-ratio:1011/480}
- .hero-sub,.hero-status{max-width:min(470px,38vw)}
 }
 /* 761-900: mascot, pink, bus and paper only */
 @media (min-width:761px) and (max-width:900px){
  .hero{min-height:420px}
  .hero .mascots{width:58vw;height:auto;aspect-ratio:1011/480}
  .hl-blue,.hl-purple{display:none}
- .hero-sub{max-width:40vw}
- .hero-status{max-width:44vw}
 }
 
 /* filter bar */
@@ -479,10 +454,6 @@ img{display:block}
 .btn.small{min-height:36px;padding:0 12px;font-size:13px}
 @media (pointer:coarse){.btn.small{min-height:44px}}
 
-.footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;color:var(--chalk-3);font-size:13px;margin-top:72px;padding-top:22px;padding-bottom:40px;border-top:1px solid var(--rim)}
-.foot-logo{display:inline-flex;align-items:center;gap:6px;padding-right:16px;border-right:1px solid var(--rim);color:var(--chalk)}
-.foot-logo picture{display:block}
-.foot-logo .logo-img{height:20px}
 .toast{position:fixed;bottom:22px;right:22px;max-width:420px;color:var(--ink);background:var(--lime);border-radius:0;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.45);font-size:14px;font-weight:700;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.show{opacity:1}
 .toast.error{background:var(--bubble);color:var(--ink)}
@@ -497,7 +468,7 @@ img{display:block}
  .row a{grid-template-columns:56px 104px minmax(0,1fr) auto;gap:14px}
 }
 @media (max-width:760px){
- /* nav: row 1 logo + CSV, row 2 tabs + Công cụ khác */
+ /* nav: row 1 logo (+ local sync), row 2 tabs + Công cụ khác */
  .topbar{gap:0 8px;padding-top:4px;padding-bottom:2px}
  .topbar::after{content:"";order:2;flex-basis:100%;height:0}
  .logo{order:0;padding-right:0;border-right:0}
@@ -516,11 +487,6 @@ img{display:block}
  .hl-mascot{left:auto;right:-18px;top:4px;width:270px}
  .hero-copy{padding-top:252px;padding-bottom:48px}
  .hero h1{font-size:clamp(38px,11.5vw,46px)}
- .hero-sub{font-size:15px;margin-top:12px}
- .hero-cta{margin-top:22px;padding:0 10px}
- .hero-cta .slab-btn{width:100%}
- .hero-status{margin-top:20px;gap:2px 14px}
- .health{left:0;max-width:100%}
  .filter-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;width:100%;background:var(--deck);border:1px solid var(--rim-2);border-radius:14px;padding:0 14px;font-weight:700;text-align:left}
  #rankToggle{border-radius:0}
  .filter-toggle b{flex:none}
@@ -594,7 +560,6 @@ img{display:block}
   </nav>
  </details>
  <div class="actions">
-  <button class="btn" id="exportBtn" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.5-3.5M8 10l3.5-3.5M2.5 13.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Xuất CSV</button>
   <button class="btn go" id="syncBtn" type="button">Quét dữ liệu mới</button>
  </div>
 </div></header>
@@ -614,13 +579,6 @@ img{display:block}
    </div>
    <div class="wrap hero-copy">
     <h1 id="heroTitle"><span>Video game casual</span><span>đang nổ nhất</span></h1>
-    <p class="hero-sub">Xếp theo lượt xem từ 4 nền tảng video. Bấm vào video để mở trang gốc.</p>
-    <div class="hero-cta"><button class="slab-btn lime" type="button" id="heroCta"><span>Xem Top 10</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8m0-6.5V12H5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></button></div>
-    <div class="hero-status">
-     <span class="src-sum" id="heroSrc"><i aria-hidden="true"></i>Nguồn dữ liệu</span>
-     <span class="stamp" id="heroUpdated"><i></i>Chưa có lần quét nào</span>
-     <details class="srcinfo" id="srcInfo"><summary>Chi tiết nguồn <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><ul class="health" id="health" aria-label="Tình trạng nguồn dữ liệu"></ul></details>
-    </div>
    </div>
   </div>
   <div class="filterbar" id="rankBar">
@@ -635,7 +593,7 @@ img{display:block}
     <div id="board"></div>
    </section>
    <section class="sec" aria-labelledby="hotTitle" id="hotSec" hidden>
-    <div class="hot-head"><div><h2 id="hotTitle" class="slab-title">Top game App Store</h2><p id="hotSub">Bảng xếp hạng miễn phí, gộp Mỹ, Hàn, Nhật, Việt Nam, Trung Quốc. Bấm để mở trang App Store.</p></div><div class="mkt" id="hotMkts" role="group" aria-label="Chọn thị trường App Store"></div></div>
+    <div class="hot-head"><div><h2 id="hotTitle" class="slab-title">Top game App Store</h2></div><div class="mkt" id="hotMkts" role="group" aria-label="Chọn thị trường App Store"></div></div>
     <ul class="hot" id="hotGames"></ul>
     <p class="hot-note" id="hotNote" hidden></p>
     <div class="hot-foot"><button class="slab-btn" type="button" id="hotMore" aria-controls="hotGames" aria-expanded="false" hidden><span>Xem đủ game</span></button></div>
@@ -698,7 +656,6 @@ img{display:block}
   </div>
  </section>
 
- <footer class="wrap footer"><span class="foot-logo"><picture><source type="image/webp" srcset="assets/brand/scout-logo.webp"><img class="logo-img" src="assets/brand/scout-logo.png" alt="SCOUT" width="694" height="120" decoding="async"></picture></span><span>Chỉ đọc dữ liệu công khai từ các nền tảng. Nhân vật minh hoạ là thiết kế riêng của SCOUT.</span></footer>
 </main>
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -737,9 +694,7 @@ const full=n=>(+n||0).toLocaleString('vi-VN');
 const pct=x=>(x*100>=10?Math.round(x*100):Math.round(x*1000)/10).toString().replace('.',',')+'%';
 const relative=d=>{const t=typeof d==='number'?d:Date.parse(d);if(!Number.isFinite(t))return 'Chưa rõ';const s=Math.round((Date.now()-t)/1000);if(s<60)return 'vừa xong';if(s<3600)return Math.max(1,Math.round(s/60))+' phút trước';if(s<86400)return Math.round(s/3600)+' giờ trước';if(s<86400*60)return Math.round(s/86400)+' ngày trước';return Math.round(s/86400/30)+' tháng trước'};
 const clock=d=>{const t=Date.parse(d);return Number.isFinite(t)?new Date(t).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):'—'};
-const csvCell=x=>'"'+String(x??'').replaceAll('"','""')+'"';
 const toast=(m,bad=false)=>{const el=$('toast');el.textContent=m;el.classList.toggle('error',bad);el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),4200)};
-const download=(name,text,type='text/plain;charset=utf-8')=>{const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 const countries=()=>state.countries||[],signals=()=>state.signals||[];
 const num=x=>{const n=+x;return Number.isFinite(n)?n:0};
 
@@ -872,19 +827,6 @@ function emptyBox(title,text,hints){return `<div class="empty">${MASCOT.jelly(''
 function relaxHints(){
  const tries=[['t','30d','Xem 30 ngày'],['g','all','Tất cả game'],['f','all','Mọi định dạng'],['r','all','Mọi khu vực'],['p',null,'Mọi nền tảng']];
  return tries.filter(([k,v])=>k==='p'?F.p!==null:F[k]!==v&&!(k==='g'&&!HAS_GENRE)).map(([k,v,l])=>({k,v,l,n:rankList({...F,[k]:v}).length})).filter(x=>x.n>0);
-}
-function renderHero(){
- const u=state.updated_at,st=$('heroUpdated'),old=Date.now()-Date.parse(u)>1728e5;
- st.className='stamp'+(old?' old':'');
- st.innerHTML=u?`<i aria-hidden="true"></i>Cập nhật ${esc(relative(u))}`+(state.run_number?`, lần quét thứ ${esc(state.run_number)}`:''):'<i></i>Chưa có lần quét nào';
- st.title=u?'Lần quét: '+new Date(u).toLocaleString('vi-VN'):'';
- const s=sources(),keys=[...SRC_ORDER.filter(k=>s[k]),...Object.keys(s).filter(k=>!SRC_ORDER.includes(k))];
- // One-line summary of the video sources; the per-source chips sit in the "Chi tiết nguồn" disclosure.
- const vk=VPLATS.filter(k=>s[k]),vok=vk.filter(k=>srcState(s[k])==='ok').length,sum=$('heroSrc');
- sum.className='src-sum'+(vk.length&&vok<vk.length?' warn':'');
- sum.innerHTML=`<i aria-hidden="true"></i>${vk.length?`${vok}/${vk.length} nguồn video hoạt động`:'Chưa có thông tin nguồn'}`;
- $('srcInfo').hidden=!keys.length;
- $('health').innerHTML=keys.length?keys.map(k=>{const x=s[k]||{},st=srcState(x),ok=st==='ok',tip=ok?`${SRC_NAMES[k]||k}: ${x.count??0} mục, kiểm tra ${relative(x.checked_at||u)}`:`${SRC_WHY[st]}${x.error?' ('+x.error+')':''}`;return `<li class="src${ok?'':' down'}" tabindex="0" data-tip="${esc(tip)}"><i aria-hidden="true"></i>${esc(SRC_NAMES[k]||k)}${ok&&x.count!=null?` <b class="num">${esc(x.count)}</b>`:''}<span class="sr">${ok?'đang hoạt động':SRC_WHY[st].toLowerCase()}</span></li>`}).join(''):'';
 }
 
 /* ---------- rank view ---------- */
@@ -1027,15 +969,6 @@ function renderSettings(){
 }
 function fillCountrySelect(){$('signalCountry').innerHTML='<option value="ALL">Tất cả quốc gia</option>'+catalog.map(c=>`<option value="${c.code}">${esc(c.name)} (${c.code})</option>`).join('')}
 
-/* ---------- export ---------- */
-function exportCSV(){
- let rows,name;
- if(view==='live'){rows=[['rank','platform','region','title','streamer','game','audience','audience_kind','url','captured_at']];liveList().forEach((v,i)=>rows.push([i+1,pname(v.platform),REG[v.region_group],v.title,v.streamer,v.game,v.viewers,HEAT.has(v.platform)?'heat_score':'viewers',v.url,v.captured_at]));name='live'}
- else if(view==='signals'){rows=[['country','title','approx_traffic','published_at','youtube_search','source']];signals().forEach(s=>rows.push([s.country,s.title,s.approx_traffic,s.published_at,s.youtube_search,s.source]));name='signals'}
- else{rows=[['rank','platform','region','title','creator','url','views','likes','comments','is_short','duration_seconds','genres','published_at']];rankList().forEach((v,i)=>rows.push([i+1,pname(v.platform),REG[v.region_group],v.title,v.creator,v.url,v.views,v.likes_global,v.comments_global,v.is_short?'short':'long',v.duration_seconds,v.genres.join(';'),v.published_at]));name='bang-xep-hang'}
- download(`SCOUT_${name}_${new Date().toISOString().slice(0,10)}.csv`,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv;charset=utf-8');
- toast(`Đã xuất ${rows.length-1} dòng`);
-}
 
 /* ---------- mascots (original SCOUT characters) ---------- */
 const INK='#0E0E10';
@@ -1077,7 +1010,6 @@ function renderHot(){
  const h=state.hot_games,cs=(h.countries||[]).filter(c=>typeof c==='string').slice().sort((a,b)=>(MKT_ORDER.indexOf(a)+1||99)-(MKT_ORDER.indexOf(b)+1||99));
  if(hotMkt!=='all'&&!cs.includes(hotMkt))hotMkt='all';
  const cname=c=>MKT_VI[c]||c.toUpperCase();
- $('hotSub').textContent=`Bảng xếp hạng miễn phí ${cs.map(c=>FLAG[c]||c.toUpperCase()).join(', ')}, chỉ giữ game casual, hyper và hybrid. Game lọt top ở nhiều nước đứng trước.`+(h.stale?` Đang dùng số liệu ${relative(h.captured_at)} vì lần quét này không đọc được App Store.`:'');
  $('hotMkts').innerHTML=[['all','Tổng hợp'],...cs.map(c=>[c,cname(c)])].map(([k,l])=>`<button type="button" data-mkt="${esc(k)}" aria-pressed="${k===hotMkt}"><span>${esc(l)}</span></button>`).join('');
  const c=hotMkt,list=c==='all'?games:games.filter(g=>Number.isFinite(+g.ranks?.[c])&&+g.ranks[c]>0).sort((a,b)=>a.ranks[c]-b.ranks[c]);
  const shown=hotAll?list:list.slice(0,10);
@@ -1133,7 +1065,6 @@ $('rankFilters').addEventListener('focusout',e=>{const g=e.target.closest('.rk-g
 document.addEventListener('click',e=>{const g=$('rankFilters').querySelector('.rk-group.open');if(g&&!g.contains(e.target))closePops()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('rankFilters').querySelector('.rk-group.open'))closePops(null,true)});
 DESK.addEventListener?.('change',()=>closePops());
-$('heroCta').onclick=()=>{$('rankFilters').classList.remove('open');$('rankToggle').setAttribute('aria-expanded','false');closePops();const h=$('boardTitle');h.scrollIntoView({block:'start'});h.focus({preventScroll:true})};
 $('hotSec').addEventListener('click',e=>{
  const m=e.target.closest('[data-mkt]');if(m){hotMkt=m.dataset.mkt;hotAll=false;renderHot();$('hotMkts').querySelector(`[data-mkt="${CSS.escape(hotMkt)}"]`)?.focus();return}
  if(e.target.closest('#hotMore')){hotAll=!hotAll;renderHot();if(!hotAll){$('hotSec').scrollIntoView({block:'start'});$('hotMore').focus({preventScroll:true})}else $('hotMore').focus()}
@@ -1142,14 +1073,9 @@ $('areaLegend').addEventListener('click',e=>{const b=e.target.closest('[data-ser
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG')return;const p=t.parentNode;if(p?.classList?.contains('thumb')){p.classList.add('broken');t.remove()}else if(p?.classList?.contains('ic')&&p.closest('.hot')){p.classList.add('noimg');t.remove()}},true);
 document.addEventListener('click',e=>{const d=$('moreMenu');if(d.open&&!d.contains(e.target))d.open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('moreMenu').open){$('moreMenu').open=false;$('moreMenu').querySelector('summary').focus()}});
-// "Chi tiết nguồn" popover: Escape or a click outside closes it.
-document.addEventListener('keydown',e=>{const d=$('srcInfo');if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus()}});
-document.addEventListener('click',e=>{const d=$('srcInfo');if(d.open&&!d.contains(e.target))d.open=false});
-$('srcInfo').addEventListener('focusout',e=>{const d=$('srcInfo');if(d.open&&e.relatedTarget&&!d.contains(e.relatedTarget))d.open=false});
 for(const x of ['countrySearch','regionFilter','countrySort'])$(x).addEventListener(x==='countrySearch'?'input':'change',renderCountries);
 $('signalSearch').oninput=renderSignals;$('signalCountry').onchange=renderSignals;
 $('marketClear').onclick=()=>{market='ALL';repaintMap();renderMarketSide()};
-$('exportBtn').onclick=exportCSV;
 if(window.ResizeObserver){let w=0;new ResizeObserver(en=>{const nw=Math.round(en[0].contentRect.width);if(nw!==w){w=nw;if(view==='rank')drawArea()}}).observe($('areaChart'))}
 
 /* ---------- local-only sync (removed on the public site) ---------- */
@@ -1160,7 +1086,7 @@ $('syncBtn').onclick=sync;
 if(!LOCAL)$('syncBtn').remove();
 
 /* ---------- boot ---------- */
-function boot(){normalize();buildRankFilters();buildLiveFilters();renderHero();paintMascots();renderHot();repaintMap();setView(readHash())}
+function boot(){normalize();buildRankFilters();buildLiveFilters();paintMascots();renderHot();repaintMap();setView(readHash())}
 async function start(){
  if(/[?&]sample=1\b/.test(location.search)){try{const r=await fetch('data/state.sample.json',{cache:'no-store'});if(!r.ok)throw Error(r.status);Object.assign(state,{lives:[],daily:null,sources_status:null,hot_games:null},await r.json())}catch(e){toast('Không đọc được data/state.sample.json ('+e.message+')',true)}}
  paintHero();fillCountrySelect();drawMap();boot();
