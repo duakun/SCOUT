@@ -18,5 +18,6 @@
   "min_lives_per_platform": 30,
   "youtube_search_results_per_country": 20,
   "hot_games": true,
-  "sources": {"bilibili": true, "acfun": true, "chzzk": true, "chzzk_live": true, "soop": true, "huya": true, "douyu": true}
+  "sources": {"bilibili": true, "acfun": true, "chzzk": true, "chzzk_live": true, "soop": true, "huya": true, "douyu": true},
+  "analysis": {"model": "gemini-3.8-flash", "model_note": "Chọn sau PoC 14/12/2026 (5/5 hợp lý). Free tier khoảng 20 request/ngày (số liệu cộng đồng); ID được kiểm tra lúc chạy bằng models.list", "rpm": 5, "max_calls": 15, "top_n": 30, "long_video_threshold_s": 600, "windows": {"head_s": 180, "mid_span_s": 120}, "max_trim_s": 300}
 }

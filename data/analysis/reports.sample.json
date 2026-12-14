@@ -1,0 +1,992 @@
+{
+ "_mock": "Hand-written test data for ?sample=1. Not real analysis.",
+ "schema": 1,
+ "updated_at": "2026-12-14T03:00:00Z",
+ "items": {
+  "yo-sample-001": {
+   "video_id": "yo-sample-001",
+   "url": "https://www.youtube.com/watch?v=sample001",
+   "platform": "youtube",
+   "title": "Block Blast nhưng mình chỉ có 1 ô trống cuối cùng 😱",
+   "duration_seconds": 20,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 20
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": "[MẪU] Block Blast",
+   "classification": {
+    "game_type": "Hyper-casual",
+    "confidence": "medium",
+    "alt_class": null,
+    "rationale": "[MẪU] Văn bản giả lập cho Hyper-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hyper: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-001"
+  },
+  "yo-sample-003": {
+   "video_id": "yo-sample-003",
+   "url": "https://www.youtube.com/watch?v=sample003",
+   "platform": "youtube",
+   "title": "Royal Match level 9999 — impossible board?",
+   "duration_seconds": 1075,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 90
+    },
+    {
+     "start_s": 500,
+     "end_s": 590
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": "[MẪU] Royal Match",
+   "classification": {
+    "game_type": "Casual",
+    "confidence": "medium",
+    "alt_class": "Hybrid-casual",
+    "rationale": "[MẪU] Văn bản giả lập cho Casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Casual: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-003"
+  },
+  "yo-sample-009": {
+   "video_id": "yo-sample-009",
+   "url": "https://www.youtube.com/watch?v=sample009",
+   "platform": "youtube",
+   "title": "Survivor.io-like game nhưng là rau củ 🥕",
+   "duration_seconds": 27,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 27
+    }
+   ],
+   "footage_type": "ad_creative",
+   "gameplay_presence": "observed",
+   "game_hint": null,
+   "classification": {
+    "game_type": "Hybrid-casual",
+    "confidence": "low",
+    "alt_class": null,
+    "rationale": "[MẪU] Văn bản giả lập cho Hybrid-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hybrid: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    },
+    {
+     "start_s": 18,
+     "end_s": 22,
+     "dimension": "meta_systems",
+     "status": "observed",
+     "observation": "[MẪU] Màn hình nâng cấp kỹ năng xuất hiện."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-009"
+  },
+  "yo-sample-004": {
+   "video_id": "yo-sample-004",
+   "url": "https://www.youtube.com/watch?v=sample004",
+   "platform": "youtube",
+   "title": "Thử thách Hole.io nuốt cả thành phố trong 2 phút",
+   "duration_seconds": 633,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 90
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": "[MẪU] Hole.io",
+   "classification": {
+    "game_type": "Hyper-casual",
+    "confidence": "medium",
+    "alt_class": "Casual",
+    "rationale": "[MẪU] Văn bản giả lập cho Hyper-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hyper: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-004"
+  },
+  "yo-sample-008": {
+   "video_id": "yo-sample-008",
+   "url": "https://www.youtube.com/watch?v=sample008",
+   "platform": "youtube",
+   "title": "Pixel Flow sand puzzle is weirdly addictive",
+   "duration_seconds": 1802,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 90
+    }
+   ],
+   "footage_type": "non_game",
+   "gameplay_presence": "absent",
+   "game_hint": null,
+   "classification": {
+    "game_type": "Uncertain",
+    "confidence": "low",
+    "alt_class": null,
+    "rationale": "[MẪU] Không thấy gameplay nên chưa kết luận được loại game (giả lập).",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 0,
+     "end_s": 30,
+     "dimension": "core_mechanic",
+     "status": "unknown",
+     "observation": "[MẪU] Video chỉ có người nói chuyện, không thấy gameplay."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 30,
+     "seen_heard": "[MẪU] Người dẫn nói trước camera.",
+     "technique": "Talking head",
+     "viewer_effect_hypothesis": "[MẪU] Tạo cảm giác gần gũi."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": false,
+     "timestamp_s": null,
+     "text": "Absent"
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-008"
+  },
+  "yo-sample-018": {
+   "video_id": "yo-sample-018",
+   "url": "https://www.youtube.com/watch?v=sample018",
+   "platform": "youtube",
+   "title": "Bus Escape traffic puzzle — 3 stars only",
+   "duration_seconds": 57,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 57
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": "[MẪU] Bus Escape",
+   "classification": {
+    "game_type": "Casual",
+    "confidence": "high",
+    "alt_class": null,
+    "rationale": "[MẪU] Văn bản giả lập cho Casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Casual: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-018"
+  },
+  "ac-sample-037": {
+   "video_id": "ac-sample-037",
+   "url": "https://www.acfun.cn/v/ac9000037",
+   "platform": "acfun",
+   "title": "【AcFun】解压小游戏合集 第12期",
+   "duration_seconds": 39,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 12
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": null,
+   "classification": {
+    "game_type": "Hyper-casual",
+    "confidence": "medium",
+    "alt_class": null,
+    "rationale": "[MẪU] Văn bản giả lập cho Hyper-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hyper: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-ac-sample-037"
+  },
+  "yo-sample-010": {
+   "video_id": "yo-sample-010",
+   "url": "https://www.youtube.com/watch?v=sample010",
+   "platform": "youtube",
+   "title": "Run Rich 3D: I became a billionaire runner",
+   "duration_seconds": 20,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 20
+    }
+   ],
+   "footage_type": "gameplay",
+   "gameplay_presence": "observed",
+   "game_hint": "[MẪU] Run Rich 3D",
+   "classification": {
+    "game_type": "Hybrid-casual",
+    "confidence": "medium",
+    "alt_class": "Hyper-casual",
+    "rationale": "[MẪU] Văn bản giả lập cho Hybrid-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hybrid: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-yo-sample-010"
+  },
+  "ch-sample-050": {
+   "video_id": "ch-sample-050",
+   "url": "https://chzzk.naver.com/video/100050",
+   "platform": "chzzk",
+   "title": "머지 게임 무과금 공략",
+   "duration_seconds": 1343,
+   "analyzed_windows": [
+    {
+     "start_s": 0,
+     "end_s": 60
+    },
+    {
+     "start_s": 600,
+     "end_s": 660
+    }
+   ],
+   "footage_type": "livestream",
+   "gameplay_presence": "observed",
+   "game_hint": null,
+   "classification": {
+    "game_type": "Hybrid-casual",
+    "confidence": "low",
+    "alt_class": "Casual",
+    "rationale": "[MẪU] Văn bản giả lập cho Hybrid-casual. Đây không phải phân tích thật.\n- Ý chính 1 (mẫu)\n- Ý chính 2 (mẫu)",
+    "missing_evidence": [
+     "[MẪU] Chưa thấy màn hình nâng cấp."
+    ],
+    "rule_trace": [
+     "R0: mẫu"
+    ]
+   },
+   "evidence": [
+    {
+     "start_s": 2,
+     "end_s": 5,
+     "dimension": "core_mechanic",
+     "status": "observed",
+     "observation": "[MẪU] Hybrid: thao tác chạm/kéo đơn giản."
+    },
+    {
+     "start_s": 5,
+     "end_s": 12,
+     "dimension": "gameplay_loop",
+     "status": "observed",
+     "observation": "[MẪU] Vòng chơi ngắn lặp lại."
+    },
+    {
+     "start_s": 12,
+     "end_s": 15,
+     "dimension": "progression",
+     "status": "inferred",
+     "observation": "[MẪU] Có thể có thanh tiến trình level."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "meta_systems",
+     "status": "absent_in_this_video",
+     "observation": "[MẪU] Không thấy hệ thống meta trong video."
+    },
+    {
+     "start_s": null,
+     "end_s": null,
+     "dimension": "complexity",
+     "status": "unknown",
+     "observation": "[MẪU] Không đủ thông tin để đánh giá độ phức tạp."
+    }
+   ],
+   "timeline": [
+    {
+     "start_s": 0,
+     "end_s": 3,
+     "seen_heard": "[MẪU] Cảnh mở đầu, chữ to trên màn hình.",
+     "technique": "Text overlay",
+     "viewer_effect_hypothesis": "[MẪU] Gây tò mò."
+    },
+    {
+     "start_s": 3,
+     "end_s": 10,
+     "seen_heard": "[MẪU] Gameplay chính, nhạc nhanh.",
+     "technique": "Cắt nhanh",
+     "viewer_effect_hypothesis": "[MẪU] Giữ nhịp."
+    },
+    {
+     "start_s": 10,
+     "end_s": 18,
+     "seen_heard": "[MẪU] Kết quả cuối, hiệu ứng nổ.",
+     "technique": "Payoff",
+     "viewer_effect_hypothesis": "[MẪU] Thoả mãn người xem."
+    }
+   ],
+   "lane_a": {
+    "hook": {
+     "present": true,
+     "timestamp_s": 0,
+     "text": "[MẪU] Câu hook giả lập ở giây đầu tiên."
+    },
+    "keeps_watching": "[MẪU] Lý do giữ chân người xem (giả lập).\n- Nhịp nhanh (mẫu)\n- Kết quả bất ngờ (mẫu)",
+    "improvements": "[MẪU] Gợi ý cải thiện (giả lập).",
+    "takeaway": "[MẪU] Kết luận ngắn (giả lập).",
+    "metrics": "Not provided"
+   },
+   "model": "mock-model",
+   "prompt_version": "scout-v1",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "source_fingerprint": "mock-ch-sample-050"
+  }
+ },
+ "cross": {
+  "video_ids": [
+   "yo-sample-001",
+   "yo-sample-003",
+   "yo-sample-009",
+   "yo-sample-004",
+   "yo-sample-008",
+   "yo-sample-018",
+   "ac-sample-037",
+   "yo-sample-010",
+   "ch-sample-050"
+  ],
+  "generated_at": "2026-12-14T03:00:00Z",
+  "model": "mock-model",
+  "context_01": [
+   {
+    "title": "1. Content Overview",
+    "body": "[MẪU] Nội dung giả lập cho mục \"1. Content Overview\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "2. Platform & Format",
+    "body": "[MẪU] Nội dung giả lập cho mục \"2. Platform & Format\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "3. Audience",
+    "body": "[MẪU] Nội dung giả lập cho mục \"3. Audience\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "4. Hook",
+    "body": "[MẪU] Nội dung giả lập cho mục \"4. Hook\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "5. Structure",
+    "body": "[MẪU] Nội dung giả lập cho mục \"5. Structure\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "6. Visuals",
+    "body": "[MẪU] Nội dung giả lập cho mục \"6. Visuals\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "7. Audio",
+    "body": "[MẪU] Nội dung giả lập cho mục \"7. Audio\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "8. Text & Captions",
+    "body": "[MẪU] Nội dung giả lập cho mục \"8. Text & Captions\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "9. Pacing",
+    "body": "[MẪU] Nội dung giả lập cho mục \"9. Pacing\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "10. Call to Action",
+    "body": "[MẪU] Nội dung giả lập cho mục \"10. Call to Action\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "11. Engagement Signals",
+    "body": "[MẪU] Nội dung giả lập cho mục \"11. Engagement Signals\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "12. Metrics",
+    "body": "[MẪU] Nội dung giả lập cho mục \"12. Metrics\".\n- Gạch đầu dòng mẫu\nUnknown"
+   }
+  ],
+  "template_03": [
+   {
+    "title": "1. Hook",
+    "body": "[MẪU] Nội dung giả lập cho mục \"1. Hook\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "2. What Works Well",
+    "body": "[MẪU] Nội dung giả lập cho mục \"2. What Works Well\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "3. Why Does It Work",
+    "body": "[MẪU] Nội dung giả lập cho mục \"3. Why Does It Work\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "4. Points Needing Improvement",
+    "body": "[MẪU] Nội dung giả lập cho mục \"4. Points Needing Improvement\".\n- Gạch đầu dòng mẫu\nUnknown"
+   },
+   {
+    "title": "5. Final Pattern Summary",
+    "body": "[MẪU] Nội dung giả lập cho mục \"5. Final Pattern Summary\".\n- Gạch đầu dòng mẫu\nUnknown"
+   }
+  ]
+ }
+}

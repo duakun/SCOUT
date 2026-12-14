@@ -17,7 +17,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -53,24 +53,77 @@ jobs:
               exit 1
             fi
           done
+          # AI video analysis (labels, reports, analyzer bookkeeping) also lives on the site.
+          mkdir -p data/analysis
+          for f in index.json reports.json jobs.json; do
+            code=$(curl -sS -o "/tmp/analysis-$f" -w '%{http_code}' "$BASE/data/analysis/$f?t=$(date +%s)") || code=000
+            if [ "$code" = 200 ]; then
+              python -c "import json,sys; json.load(open(sys.argv[1]))" "/tmp/analysis-$f"
+              cp "/tmp/analysis-$f" "data/analysis/$f"
+              echo "Restored analysis/$f"
+            elif [ "$code" = 404 ]; then
+              echo "No previous analysis/$f (first run)"
+            else
+              echo "Could not read previous analysis/$f (HTTP $code); stopping so analysis is not reset."
+              exit 1
+            fi
+          done
 
       - name: Scan public sources
         env:
           SCOUT_YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python collector.py
 
+      # Non-YouTube videos (Bilibili, AcFun, CHZZK) are downloaded and trimmed before upload;
+      # YouTube videos are sent to Gemini as links, nothing is downloaded.
+      - name: Install video tools
+        continue-on-error: true
+        env:
+          HAS_GEMINI_KEY: ${{ secrets.GEMINI_API_KEY != '' }}   # a boolean only; the key never reaches third-party installers
+        run: |
+          if [ "$HAS_GEMINI_KEY" != "true" ]; then echo "No GEMINI_API_KEY secret; skipping video tools."; exit 0; fi
+          python -m pip install --quiet "yt-dlp==2026.12.12"
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          yt-dlp --version && ffmpeg -version | head -1
+
+      # Gameplay classification + creative reports (see analysis/CONTRACT.md). Already-analysed and
+      # duplicate videos are skipped. A failure here never blocks publishing the scan.
+      - name: Analyze videos with AI
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python analyzer.py --skip-without-key
+
+      - name: Back up analysis
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: analysis-${{ github.run_number }}
+          path: data/analysis/*.json
+          retention-days: 30
+          if-no-files-found: ignore
+
       - name: Build static site
         env:
           SCOUT_YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           rm -rf _site
-          mkdir -p _site/data
+          mkdir -p _site/data/analysis
           cp index.html _site/
           cp data/bootstrap.js data/countries.js data/map_paths.js data/state.json data/history.json _site/data/
+          for f in index.json reports.json jobs.json last_run.json; do
+            if [ -f "data/analysis/$f" ]; then cp "data/analysis/$f" _site/data/analysis/; fi
+          done
           if [ -d assets ]; then cp -R assets _site/; fi
           touch _site/.nojekyll
           if [ -n "$SCOUT_YOUTUBE_API_KEY" ] && grep -rqF "$SCOUT_YOUTUBE_API_KEY" _site; then
             echo "The API key appeared in the site output; refusing to publish."
+            exit 1
+          fi
+          if [ -n "$GEMINI_API_KEY" ] && grep -rqF "$GEMINI_API_KEY" _site; then
+            echo "The Gemini API key appeared in the site output; refusing to publish."
             exit 1
           fi
           python - <<'PY'

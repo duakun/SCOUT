@@ -1,0 +1,174 @@
+{
+ "_mock": "Hand-written test data for ?sample=1. Not real analysis.",
+ "schema": 1,
+ "updated_at": "2026-12-14T03:00:00Z",
+ "prompt_version": "scout-v1",
+ "classifier_version": "1.0",
+ "model": "mock-model",
+ "counts": {
+  "completed": 10,
+  "blocked": 1,
+  "failed": 1,
+  "pending": 1
+ },
+ "items": {
+  "yo-sample-001": {
+   "status": "completed",
+   "game_type": "Hyper-casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-003": {
+   "status": "completed",
+   "game_type": "Casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": true,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-009": {
+   "status": "completed",
+   "game_type": "Hybrid-casual",
+   "confidence": "low",
+   "footage_type": "ad_creative",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "bi-sample-034": {
+   "status": "blocked",
+   "game_type": null,
+   "confidence": null,
+   "footage_type": null,
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": "[MẪU] Không tải được video (giả lập: video riêng tư).",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-004": {
+   "status": "completed",
+   "game_type": "Hyper-casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-008": {
+   "status": "completed",
+   "game_type": "Uncertain",
+   "confidence": "low",
+   "footage_type": "non_game",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-021": {
+   "status": "completed",
+   "game_type": "Hyper-casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": false,
+   "duplicate_of": "yo-sample-001",
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-017": {
+   "status": "failed",
+   "game_type": null,
+   "confidence": null,
+   "footage_type": null,
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": "[MẪU] Mô hình trả kết quả sai định dạng sau 3 lần thử (giả lập).",
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 3
+  },
+  "yo-sample-007": {
+   "status": "pending",
+   "game_type": null,
+   "confidence": null,
+   "footage_type": null,
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": null,
+   "attempts": 0
+  },
+  "yo-sample-018": {
+   "status": "completed",
+   "game_type": "Casual",
+   "confidence": "high",
+   "footage_type": "gameplay",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "ac-sample-037": {
+   "status": "completed",
+   "game_type": "Hyper-casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": true,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "yo-sample-010": {
+   "status": "completed",
+   "game_type": "Hybrid-casual",
+   "confidence": "medium",
+   "footage_type": "gameplay",
+   "limited_footage": false,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  },
+  "ch-sample-050": {
+   "status": "completed",
+   "game_type": "Hybrid-casual",
+   "confidence": "low",
+   "footage_type": "livestream",
+   "limited_footage": true,
+   "duplicate_of": null,
+   "reason": null,
+   "analyzed_at": "2026-12-14T03:00:00Z",
+   "attempts": 1
+  }
+ },
+ "cross": {
+  "available": true,
+  "video_ids": [
+   "yo-sample-001",
+   "yo-sample-003",
+   "yo-sample-009",
+   "yo-sample-004",
+   "yo-sample-008",
+   "yo-sample-018",
+   "ac-sample-037",
+   "yo-sample-010",
+   "ch-sample-050"
+  ],
+  "generated_at": "2026-12-14T03:00:00Z"
+ }
+}

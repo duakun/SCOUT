@@ -5,3 +5,5 @@ __pycache__/
 data/history.json
 data/scan.lock
 last_scan.json.tmp
+data/analysis/jobs.json
+data/analysis/last_run.json
