@@ -1,8 +1,8 @@
 {
- "updated_at": "2026-12-15T20:58:40+00:00",
- "run_number": 15,
+ "updated_at": "2026-12-16T12:58:43+00:00",
+ "run_number": 16,
  "mode": "Regional videos + public search signals + acfun, bilibili, chzzk, douyu, huya, soop",
- "countries_successful_this_run": 116,
+ "countries_successful_this_run": 113,
  "request_counts": {
   "google_trends": 80,
   "youtube_chart": 111,
@@ -11,6 +11,6 @@
   "youtube_metadata": 1
  },
  "videos": 1500,
- "signals": 15,
- "errors": 27
+ "signals": 17,
+ "errors": 31
 }
